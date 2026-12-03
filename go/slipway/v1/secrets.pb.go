@@ -510,6 +510,9 @@ type ListSecretsRequest struct {
 	EnvironmentId string                 `protobuf:"bytes,4,opt,name=environment_id,json=environmentId,proto3" json:"environment_id,omitempty"`
 	Kind          SecretKind             `protobuf:"varint,5,opt,name=kind,proto3,enum=slipway.v1.SecretKind" json:"kind,omitempty"`
 	NamePrefix    string                 `protobuf:"bytes,6,opt,name=name_prefix,json=namePrefix,proto3" json:"name_prefix,omitempty"`
+	// query, when set, keeps the secrets whose name contains it, ignoring case (at most 200 characters;
+	// % and _ match themselves).
+	Query         string `protobuf:"bytes,7,opt,name=query,proto3" json:"query,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -582,6 +585,13 @@ func (x *ListSecretsRequest) GetKind() SecretKind {
 func (x *ListSecretsRequest) GetNamePrefix() string {
 	if x != nil {
 		return x.NamePrefix
+	}
+	return ""
+}
+
+func (x *ListSecretsRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
 	}
 	return ""
 }
@@ -2899,7 +2909,7 @@ const file_slipway_v1_secrets_proto_rawDesc = "" +
 	"created_by\x18\a \x01(\tR\tcreatedBy\x129\n" +
 	"\n" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12;\n" +
-	"\x1aencrypted_with_retired_key\x18\t \x01(\bR\x17encryptedWithRetiredKey\"\x83\x02\n" +
+	"\x1aencrypted_with_retired_key\x18\t \x01(\bR\x17encryptedWithRetiredKey\"\x99\x02\n" +
 	"\x12ListSecretsRequest\x12+\n" +
 	"\x04page\x18\x01 \x01(\v2\x17.slipway.v1.PageRequestR\x04page\x12-\n" +
 	"\x05scope\x18\x02 \x01(\x0e2\x17.slipway.v1.SecretScopeR\x05scope\x12\x1d\n" +
@@ -2908,7 +2918,8 @@ const file_slipway_v1_secrets_proto_rawDesc = "" +
 	"\x0eenvironment_id\x18\x04 \x01(\tR\renvironmentId\x12*\n" +
 	"\x04kind\x18\x05 \x01(\x0e2\x16.slipway.v1.SecretKindR\x04kind\x12\x1f\n" +
 	"\vname_prefix\x18\x06 \x01(\tR\n" +
-	"namePrefix\"m\n" +
+	"namePrefix\x12\x14\n" +
+	"\x05query\x18\a \x01(\tR\x05query\"m\n" +
 	"\x13ListSecretsResponse\x12(\n" +
 	"\x05items\x18\x01 \x03(\v2\x12.slipway.v1.SecretR\x05items\x12,\n" +
 	"\x04page\x18\x02 \x01(\v2\x18.slipway.v1.PageResponseR\x04page\"\"\n" +

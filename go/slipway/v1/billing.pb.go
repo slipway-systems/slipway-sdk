@@ -56,8 +56,10 @@ type Entitlements struct {
 	// Pull-request preview environments that may hold infrastructure at once across the organisation; 0 = not included,
 	// -1 = unlimited.
 	PreviewEnvironments int64 `protobuf:"varint,27,opt,name=preview_environments,json=previewEnvironments,proto3" json:"preview_environments,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Maximum total bytes of stored artifacts and caches across the organisation; -1 = unlimited.
+	StorageBytes  int64 `protobuf:"varint,28,opt,name=storage_bytes,json=storageBytes,proto3" json:"storage_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Entitlements) Reset() {
@@ -275,6 +277,13 @@ func (x *Entitlements) GetHostedJobTimeoutMinutes() int64 {
 func (x *Entitlements) GetPreviewEnvironments() int64 {
 	if x != nil {
 		return x.PreviewEnvironments
+	}
+	return 0
+}
+
+func (x *Entitlements) GetStorageBytes() int64 {
+	if x != nil {
+		return x.StorageBytes
 	}
 	return 0
 }
@@ -1893,6 +1902,7 @@ type SetPlanRequest struct {
 	HostedOverageCapMinutes      *int64 `protobuf:"varint,11,opt,name=hosted_overage_cap_minutes,json=hostedOverageCapMinutes,proto3,oneof" json:"hosted_overage_cap_minutes,omitempty"` // spend guard; unset = no cap
 	ClearOverrides               bool   `protobuf:"varint,12,opt,name=clear_overrides,json=clearOverrides,proto3" json:"clear_overrides,omitempty"`
 	HostedJobTimeoutMinutes      *int64 `protobuf:"varint,13,opt,name=hosted_job_timeout_minutes,json=hostedJobTimeoutMinutes,proto3,oneof" json:"hosted_job_timeout_minutes,omitempty"`
+	StorageBytes                 *int64 `protobuf:"varint,14,opt,name=storage_bytes,json=storageBytes,proto3,oneof" json:"storage_bytes,omitempty"`
 	unknownFields                protoimpl.UnknownFields
 	sizeCache                    protoimpl.SizeCache
 }
@@ -2018,6 +2028,13 @@ func (x *SetPlanRequest) GetHostedJobTimeoutMinutes() int64 {
 	return 0
 }
 
+func (x *SetPlanRequest) GetStorageBytes() int64 {
+	if x != nil && x.StorageBytes != nil {
+		return *x.StorageBytes
+	}
+	return 0
+}
+
 type SetPlanResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Subscription  *BillingSubscription   `protobuf:"bytes,1,opt,name=subscription,proto3" json:"subscription,omitempty"`
@@ -2075,7 +2092,7 @@ var File_slipway_v1_billing_proto protoreflect.FileDescriptor
 const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\n" +
 	"\x18slipway/v1/billing.proto\x12\n" +
-	"slipway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbb\t\n" +
+	"slipway.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe0\t\n" +
 	"\fEntitlements\x126\n" +
 	"\x17hosted_minutes_included\x18\x01 \x01(\x03R\x15hostedMinutesIncluded\x12.\n" +
 	"\x13hosted_overage_mode\x18\x02 \x01(\tR\x11hostedOverageMode\x12F\n" +
@@ -2109,7 +2126,8 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"negotiated\x18\x19 \x01(\bR\n" +
 	"negotiated\x12;\n" +
 	"\x1ahosted_job_timeout_minutes\x18\x1a \x01(\x03R\x17hostedJobTimeoutMinutes\x121\n" +
-	"\x14preview_environments\x18\x1b \x01(\x03R\x13previewEnvironments\"\xae\x02\n" +
+	"\x14preview_environments\x18\x1b \x01(\x03R\x13previewEnvironments\x12#\n" +
+	"\rstorage_bytes\x18\x1c \x01(\x03R\fstorageBytes\"\xae\x02\n" +
 	"\x04Plan\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2241,7 +2259,7 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"page_token\x18\x02 \x01(\tR\tpageToken\"p\n" +
 	"\x14ListInvoicesResponse\x120\n" +
 	"\x05items\x18\x01 \x03(\v2\x1a.slipway.v1.BillingInvoiceR\x05items\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xbb\a\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xf7\a\n" +
 	"\x0eSetPlanRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x17\n" +
 	"\aplan_id\x18\x02 \x01(\tR\x06planId\x12\x16\n" +
@@ -2256,7 +2274,8 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	" \x01(\x03H\x06R\x12auditRetentionDays\x88\x01\x01\x12@\n" +
 	"\x1ahosted_overage_cap_minutes\x18\v \x01(\x03H\aR\x17hostedOverageCapMinutes\x88\x01\x01\x12'\n" +
 	"\x0fclear_overrides\x18\f \x01(\bR\x0eclearOverrides\x12@\n" +
-	"\x1ahosted_job_timeout_minutes\x18\r \x01(\x03H\bR\x17hostedJobTimeoutMinutes\x88\x01\x01B\x1a\n" +
+	"\x1ahosted_job_timeout_minutes\x18\r \x01(\x03H\bR\x17hostedJobTimeoutMinutes\x88\x01\x01\x12(\n" +
+	"\rstorage_bytes\x18\x0e \x01(\x03H\tR\fstorageBytes\x88\x01\x01B\x1a\n" +
 	"\x18_hosted_minutes_includedB#\n" +
 	"!_hosted_overage_micros_per_minuteB\x19\n" +
 	"\x17_concurrent_jobs_hostedB\x1e\n" +
@@ -2265,7 +2284,8 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\x18_artifact_retention_daysB\x17\n" +
 	"\x15_audit_retention_daysB\x1d\n" +
 	"\x1b_hosted_overage_cap_minutesB\x1d\n" +
-	"\x1b_hosted_job_timeout_minutes\"|\n" +
+	"\x1b_hosted_job_timeout_minutesB\x10\n" +
+	"\x0e_storage_bytes\"|\n" +
 	"\x0fSetPlanResponse\x12C\n" +
 	"\fsubscription\x18\x01 \x01(\v2\x1f.slipway.v1.BillingSubscriptionR\fsubscription\x12$\n" +
 	"\x04plan\x18\x02 \x01(\v2\x10.slipway.v1.PlanR\x04plan2\xf5\x06\n" +

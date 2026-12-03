@@ -45,6 +45,8 @@ message Entitlements {
   // Pull-request preview environments that may hold infrastructure at once across the organisation; 0 = not included,
   // -1 = unlimited.
   int64 preview_environments = 27;
+  // Maximum total bytes of stored artifacts and caches across the organisation; -1 = unlimited.
+  int64 storage_bytes = 28;
 }
 
 // Plan is one entry of the public catalogue.
@@ -208,6 +210,7 @@ message SetPlanRequest {
   optional int64 hosted_overage_cap_minutes = 11; // spend guard; unset = no cap
   bool clear_overrides = 12;
   optional int64 hosted_job_timeout_minutes = 13;
+  optional int64 storage_bytes = 14;
 }
 message SetPlanResponse {
   BillingSubscription subscription = 1;
