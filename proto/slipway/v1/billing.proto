@@ -60,6 +60,7 @@ message Plan {
   int32 trial_days = 7;                   // 0 = none
   Entitlements entitlements = 8;
   int32 rank = 9;                         // ordering, free = 0
+  int64 price_cents_annual = 10;          // 0 when annual self-serve billing is not offered (e.g. free, enterprise)
 }
 
 message BillingSubscription {
@@ -147,6 +148,7 @@ message ListPlansResponse {
   repeated Plan plans = 1;
   string current_plan_id = 2;
   bool online_billing = 3; // see GetSubscriptionResponse.online_billing
+  bool annual_billing = 4; // true when annual Stripe base prices are configured for self-serve checkout
 }
 
 message GetUsageRequest {
@@ -163,6 +165,7 @@ message CreateCheckoutSessionRequest {
   string plan_id = 1;      // team | business
   bool start_trial = 2;    // honoured only for plans with a trial and when the org has not used it
   string return_path = 3;  // optional app-relative path (must start with "/"); defaults to /billing
+  string interval = 4;     // "" or "month" (default) | "year"
 }
 message CreateCheckoutSessionResponse {
   string url = 1;

@@ -299,7 +299,8 @@ type Plan struct {
 	ContactSales      bool                   `protobuf:"varint,6,opt,name=contact_sales,json=contactSales,proto3" json:"contact_sales,omitempty"`                  // cannot be bought via checkout
 	TrialDays         int32                  `protobuf:"varint,7,opt,name=trial_days,json=trialDays,proto3" json:"trial_days,omitempty"`                           // 0 = none
 	Entitlements      *Entitlements          `protobuf:"bytes,8,opt,name=entitlements,proto3" json:"entitlements,omitempty"`
-	Rank              int32                  `protobuf:"varint,9,opt,name=rank,proto3" json:"rank,omitempty"` // ordering, free = 0
+	Rank              int32                  `protobuf:"varint,9,opt,name=rank,proto3" json:"rank,omitempty"`                                                    // ordering, free = 0
+	PriceCentsAnnual  int64                  `protobuf:"varint,10,opt,name=price_cents_annual,json=priceCentsAnnual,proto3" json:"price_cents_annual,omitempty"` // 0 when annual self-serve billing is not offered (e.g. free, enterprise)
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -393,6 +394,13 @@ func (x *Plan) GetEntitlements() *Entitlements {
 func (x *Plan) GetRank() int32 {
 	if x != nil {
 		return x.Rank
+	}
+	return 0
+}
+
+func (x *Plan) GetPriceCentsAnnual() int64 {
+	if x != nil {
+		return x.PriceCentsAnnual
 	}
 	return 0
 }
@@ -1316,6 +1324,7 @@ type ListPlansResponse struct {
 	Plans         []*Plan                `protobuf:"bytes,1,rep,name=plans,proto3" json:"plans,omitempty"`
 	CurrentPlanId string                 `protobuf:"bytes,2,opt,name=current_plan_id,json=currentPlanId,proto3" json:"current_plan_id,omitempty"`
 	OnlineBilling bool                   `protobuf:"varint,3,opt,name=online_billing,json=onlineBilling,proto3" json:"online_billing,omitempty"` // see GetSubscriptionResponse.online_billing
+	AnnualBilling bool                   `protobuf:"varint,4,opt,name=annual_billing,json=annualBilling,proto3" json:"annual_billing,omitempty"` // true when annual Stripe base prices are configured for self-serve checkout
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1367,6 +1376,13 @@ func (x *ListPlansResponse) GetCurrentPlanId() string {
 func (x *ListPlansResponse) GetOnlineBilling() bool {
 	if x != nil {
 		return x.OnlineBilling
+	}
+	return false
+}
+
+func (x *ListPlansResponse) GetAnnualBilling() bool {
+	if x != nil {
+		return x.AnnualBilling
 	}
 	return false
 }
@@ -1488,6 +1504,7 @@ type CreateCheckoutSessionRequest struct {
 	PlanId        string                 `protobuf:"bytes,1,opt,name=plan_id,json=planId,proto3" json:"plan_id,omitempty"`              // team | business
 	StartTrial    bool                   `protobuf:"varint,2,opt,name=start_trial,json=startTrial,proto3" json:"start_trial,omitempty"` // honoured only for plans with a trial and when the org has not used it
 	ReturnPath    string                 `protobuf:"bytes,3,opt,name=return_path,json=returnPath,proto3" json:"return_path,omitempty"`  // optional app-relative path (must start with "/"); defaults to /billing
+	Interval      string                 `protobuf:"bytes,4,opt,name=interval,proto3" json:"interval,omitempty"`                        // "" or "month" (default) | "year"
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1539,6 +1556,13 @@ func (x *CreateCheckoutSessionRequest) GetStartTrial() bool {
 func (x *CreateCheckoutSessionRequest) GetReturnPath() string {
 	if x != nil {
 		return x.ReturnPath
+	}
+	return ""
+}
+
+func (x *CreateCheckoutSessionRequest) GetInterval() string {
+	if x != nil {
+		return x.Interval
 	}
 	return ""
 }
@@ -2127,7 +2151,7 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"negotiated\x12;\n" +
 	"\x1ahosted_job_timeout_minutes\x18\x1a \x01(\x03R\x17hostedJobTimeoutMinutes\x121\n" +
 	"\x14preview_environments\x18\x1b \x01(\x03R\x13previewEnvironments\x12#\n" +
-	"\rstorage_bytes\x18\x1c \x01(\x03R\fstorageBytes\"\xae\x02\n" +
+	"\rstorage_bytes\x18\x1c \x01(\x03R\fstorageBytes\"\xdc\x02\n" +
 	"\x04Plan\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2138,7 +2162,9 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\n" +
 	"trial_days\x18\a \x01(\x05R\ttrialDays\x12<\n" +
 	"\fentitlements\x18\b \x01(\v2\x18.slipway.v1.EntitlementsR\fentitlements\x12\x12\n" +
-	"\x04rank\x18\t \x01(\x05R\x04rank\"\xcd\x03\n" +
+	"\x04rank\x18\t \x01(\x05R\x04rank\x12,\n" +
+	"\x12price_cents_annual\x18\n" +
+	" \x01(\x03R\x10priceCentsAnnual\"\xcd\x03\n" +
 	"\x13BillingSubscription\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x16\n" +
@@ -2221,24 +2247,26 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\aplan_id\x18\x01 \x01(\tR\x06planId\"7\n" +
 	"\x0fGetPlanResponse\x12$\n" +
 	"\x04plan\x18\x01 \x01(\v2\x10.slipway.v1.PlanR\x04plan\"\x12\n" +
-	"\x10ListPlansRequest\"\x8a\x01\n" +
+	"\x10ListPlansRequest\"\xb1\x01\n" +
 	"\x11ListPlansResponse\x12&\n" +
 	"\x05plans\x18\x01 \x03(\v2\x10.slipway.v1.PlanR\x05plans\x12&\n" +
 	"\x0fcurrent_plan_id\x18\x02 \x01(\tR\rcurrentPlanId\x12%\n" +
-	"\x0eonline_billing\x18\x03 \x01(\bR\ronlineBilling\"8\n" +
+	"\x0eonline_billing\x18\x03 \x01(\bR\ronlineBilling\x12%\n" +
+	"\x0eannual_billing\x18\x04 \x01(\bR\rannualBilling\"8\n" +
 	"\x0fGetUsageRequest\x12%\n" +
 	"\x0ehistory_months\x18\x01 \x01(\x05R\rhistoryMonths\"\xc1\x01\n" +
 	"\x10GetUsageResponse\x12\x17\n" +
 	"\aplan_id\x18\x01 \x01(\tR\x06planId\x121\n" +
 	"\acurrent\x18\x02 \x01(\v2\x17.slipway.v1.UsagePeriodR\acurrent\x121\n" +
 	"\ahistory\x18\x03 \x03(\v2\x17.slipway.v1.UsagePeriodR\ahistory\x12.\n" +
-	"\x06alerts\x18\x04 \x03(\v2\x16.slipway.v1.UsageAlertR\x06alerts\"y\n" +
+	"\x06alerts\x18\x04 \x03(\v2\x16.slipway.v1.UsageAlertR\x06alerts\"\x95\x01\n" +
 	"\x1cCreateCheckoutSessionRequest\x12\x17\n" +
 	"\aplan_id\x18\x01 \x01(\tR\x06planId\x12\x1f\n" +
 	"\vstart_trial\x18\x02 \x01(\bR\n" +
 	"startTrial\x12\x1f\n" +
 	"\vreturn_path\x18\x03 \x01(\tR\n" +
-	"returnPath\"P\n" +
+	"returnPath\x12\x1a\n" +
+	"\binterval\x18\x04 \x01(\tR\binterval\"P\n" +
 	"\x1dCreateCheckoutSessionResponse\x12\x10\n" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1d\n" +
 	"\n" +
