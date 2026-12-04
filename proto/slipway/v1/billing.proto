@@ -74,6 +74,7 @@ message BillingSubscription {
   bool trial_available = 8;               // org has never used its Business trial and has no live subscription
   string plan_source = 9;                 // default | stripe | admin
   bool has_billing_account = 10;          // a Stripe customer exists (portal available)
+  string billing_interval = 11;           // "" | "month" | "year" — derived from active Stripe price ids
 }
 
 message ProjectUsage {

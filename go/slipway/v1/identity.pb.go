@@ -10731,6 +10731,7 @@ type ListAuthProvidersResponse_Provider struct {
 	DisplayName   string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	StartUrl      string                 `protobuf:"bytes,3,opt,name=start_url,json=startUrl,proto3" json:"start_url,omitempty"`
 	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
+	AllowSignup   bool                   `protobuf:"varint,5,opt,name=allow_signup,json=allowSignup,proto3" json:"allow_signup,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -10791,6 +10792,13 @@ func (x *ListAuthProvidersResponse_Provider) GetKind() string {
 		return x.Kind
 	}
 	return ""
+}
+
+func (x *ListAuthProvidersResponse_Provider) GetAllowSignup() bool {
+	if x != nil {
+		return x.AllowSignup
+	}
+	return false
 }
 
 var File_slipway_v1_identity_proto protoreflect.FileDescriptor
@@ -11034,7 +11042,7 @@ const file_slipway_v1_identity_proto_rawDesc = "" +
 	"\x04user\x18\x01 \x01(\v2\x10.slipway.v1.UserR\x04user\x12<\n" +
 	"\forganization\x18\x02 \x01(\v2\x18.slipway.v1.OrganizationR\forganization\x12+\n" +
 	"\x11verification_sent\x18\x03 \x01(\bR\x10verificationSent\"\x1a\n" +
-	"\x18ListAuthProvidersRequest\"\x94\x03\n" +
+	"\x18ListAuthProvidersRequest\"\xb8\x03\n" +
 	"\x19ListAuthProvidersResponse\x12L\n" +
 	"\tproviders\x18\x01 \x03(\v2..slipway.v1.ListAuthProvidersResponse.ProviderR\tproviders\x12)\n" +
 	"\x10password_enabled\x18\x02 \x01(\bR\x0fpasswordEnabled\x12%\n" +
@@ -11042,12 +11050,13 @@ const file_slipway_v1_identity_proto_rawDesc = "" +
 	"\x10webauthn_enabled\x18\x04 \x01(\bR\x0fwebauthnEnabled\x12\x1b\n" +
 	"\tterms_url\x18\x05 \x01(\tR\btermsUrl\x12\x1f\n" +
 	"\vprivacy_url\x18\x06 \x01(\tR\n" +
-	"privacyUrl\x1an\n" +
+	"privacyUrl\x1a\x91\x01\n" +
 	"\bProvider\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x1b\n" +
 	"\tstart_url\x18\x03 \x01(\tR\bstartUrl\x12\x12\n" +
-	"\x04kind\x18\x04 \x01(\tR\x04kind\"*\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\x12!\n" +
+	"\fallow_signup\x18\x05 \x01(\bR\vallowSignup\"*\n" +
 	"\x12VerifyEmailRequest\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\"\x96\x01\n" +
 	"\x13VerifyEmailResponse\x12$\n" +

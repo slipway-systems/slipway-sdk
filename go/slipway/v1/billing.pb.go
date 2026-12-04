@@ -417,6 +417,7 @@ type BillingSubscription struct {
 	TrialAvailable     bool                   `protobuf:"varint,8,opt,name=trial_available,json=trialAvailable,proto3" json:"trial_available,omitempty"`             // org has never used its Business trial and has no live subscription
 	PlanSource         string                 `protobuf:"bytes,9,opt,name=plan_source,json=planSource,proto3" json:"plan_source,omitempty"`                          // default | stripe | admin
 	HasBillingAccount  bool                   `protobuf:"varint,10,opt,name=has_billing_account,json=hasBillingAccount,proto3" json:"has_billing_account,omitempty"` // a Stripe customer exists (portal available)
+	BillingInterval    string                 `protobuf:"bytes,11,opt,name=billing_interval,json=billingInterval,proto3" json:"billing_interval,omitempty"`          // "" | "month" | "year" — derived from active Stripe price ids
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -519,6 +520,13 @@ func (x *BillingSubscription) GetHasBillingAccount() bool {
 		return x.HasBillingAccount
 	}
 	return false
+}
+
+func (x *BillingSubscription) GetBillingInterval() string {
+	if x != nil {
+		return x.BillingInterval
+	}
+	return ""
 }
 
 type ProjectUsage struct {
@@ -2164,7 +2172,7 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\fentitlements\x18\b \x01(\v2\x18.slipway.v1.EntitlementsR\fentitlements\x12\x12\n" +
 	"\x04rank\x18\t \x01(\x05R\x04rank\x12,\n" +
 	"\x12price_cents_annual\x18\n" +
-	" \x01(\x03R\x10priceCentsAnnual\"\xcd\x03\n" +
+	" \x01(\x03R\x10priceCentsAnnual\"\xf8\x03\n" +
 	"\x13BillingSubscription\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04plan\x18\x02 \x01(\tR\x04plan\x12\x16\n" +
@@ -2177,7 +2185,8 @@ const file_slipway_v1_billing_proto_rawDesc = "" +
 	"\vplan_source\x18\t \x01(\tR\n" +
 	"planSource\x12.\n" +
 	"\x13has_billing_account\x18\n" +
-	" \x01(\bR\x11hasBillingAccount\"]\n" +
+	" \x01(\bR\x11hasBillingAccount\x12)\n" +
+	"\x10billing_interval\x18\v \x01(\tR\x0fbillingInterval\"]\n" +
 	"\fProjectUsage\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x1a\n" +

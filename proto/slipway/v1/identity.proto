@@ -215,7 +215,13 @@ message SignupRequest {
 message SignupResponse { User user = 1; Organization organization = 2; bool verification_sent = 3; }
 message ListAuthProvidersRequest {}
 message ListAuthProvidersResponse {
-  message Provider { string id = 1; string display_name = 2; string start_url = 3; string kind = 4; }
+  message Provider {
+    string id = 1;
+    string display_name = 2;
+    string start_url = 3;
+    string kind = 4;
+    bool allow_signup = 5;
+  }
   repeated Provider providers = 1;
   bool password_enabled = 2;
   bool signup_enabled = 3;
