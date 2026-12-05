@@ -75,6 +75,9 @@ const (
 	RunServiceListJobDurationsProcedure = "/slipway.v1.RunService/ListJobDurations"
 	// RunServiceListCacheStatsProcedure is the procedure name of the RunService's ListCacheStats RPC.
 	RunServiceListCacheStatsProcedure = "/slipway.v1.RunService/ListCacheStats"
+	// RunServiceGetOrgRunOverviewProcedure is the procedure name of the RunService's GetOrgRunOverview
+	// RPC.
+	RunServiceGetOrgRunOverviewProcedure = "/slipway.v1.RunService/GetOrgRunOverview"
 	// RunnerPoolServiceListRunnerPoolsProcedure is the procedure name of the RunnerPoolService's
 	// ListRunnerPools RPC.
 	RunnerPoolServiceListRunnerPoolsProcedure = "/slipway.v1.RunnerPoolService/ListRunnerPools"
@@ -325,6 +328,13 @@ var (
 			Procedure:  RunServiceListCacheStatsProcedure,
 		}
 	})
+	runServiceGetOrgRunOverviewSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("GetOrgRunOverview"),
+			Procedure:  RunServiceGetOrgRunOverviewProcedure,
+		}
+	})
 )
 
 // RunServiceClient is a client for the slipway.v1.RunService service.
@@ -363,6 +373,8 @@ type RunServiceClient interface {
 	ListJobDurations(context.Context, *v1.ListJobDurationsRequest) (*v1.ListJobDurationsResponse, error)
 	// ListCacheStats: cache lookups per pipeline, job and cache, by lookups (desc).
 	ListCacheStats(context.Context, *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error)
+	// GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
+	GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error)
 }
 
 // NewRunServiceClient constructs a client for the slipway.v1.RunService service. Multiple service
@@ -427,6 +439,8 @@ type RunServiceHandler interface {
 	ListJobDurations(context.Context, *v1.ListJobDurationsRequest) (*v1.ListJobDurationsResponse, error)
 	// ListCacheStats: cache lookups per pipeline, job and cache, by lookups (desc).
 	ListCacheStats(context.Context, *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error)
+	// GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
+	GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error)
 }
 
 // RegisterRunServiceHandler registers svc as the slipway.v1.RunService implementation on server.
@@ -453,6 +467,7 @@ func RegisterRunServiceHandler(server *connect.Server, svc RunServiceHandler) {
 		connect.Method{Spec: runServiceListSlowTestsSpec(), Handler: adapter.listSlowTests},
 		connect.Method{Spec: runServiceListJobDurationsSpec(), Handler: adapter.listJobDurations},
 		connect.Method{Spec: runServiceListCacheStatsSpec(), Handler: adapter.listCacheStats},
+		connect.Method{Spec: runServiceGetOrgRunOverviewSpec(), Handler: adapter.getOrgRunOverview},
 	)
 }
 
@@ -552,6 +567,10 @@ func (UnimplementedRunServiceHandler) ListJobDurations(context.Context, *v1.List
 
 func (UnimplementedRunServiceHandler) ListCacheStats(context.Context, *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.ListCacheStats is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.GetOrgRunOverview is not implemented")
 }
 
 type runServiceClient struct {
@@ -713,6 +732,14 @@ func (c *runServiceClient) ListJobDurations(ctx context.Context, req *v1.ListJob
 func (c *runServiceClient) ListCacheStats(ctx context.Context, req *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error) {
 	var res v1.ListCacheStatsResponse
 	if err := c.client.CallUnary(ctx, runServiceListCacheStatsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) GetOrgRunOverview(ctx context.Context, req *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error) {
+	var res v1.GetOrgRunOverviewResponse
+	if err := c.client.CallUnary(ctx, runServiceGetOrgRunOverviewSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -950,6 +977,18 @@ func (h runServiceHandler) listCacheStats(ctx context.Context, _ connect.Spec, s
 		return err
 	}
 	res, err := h.svc.ListCacheStats(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) getOrgRunOverview(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetOrgRunOverviewRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetOrgRunOverview(ctx, &req)
 	if err != nil {
 		return err
 	}

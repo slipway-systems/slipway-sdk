@@ -81,6 +81,9 @@ const (
 	// DeployServiceGetDoraMetricsProcedure is the procedure name of the DeployService's GetDoraMetrics
 	// RPC.
 	DeployServiceGetDoraMetricsProcedure = "/slipway.v1.DeployService/GetDoraMetrics"
+	// DeployServiceGetOrgDeployOverviewProcedure is the procedure name of the DeployService's
+	// GetOrgDeployOverview RPC.
+	DeployServiceGetOrgDeployOverviewProcedure = "/slipway.v1.DeployService/GetOrgDeployOverview"
 	// ReleaseServiceCreateReleaseProcedure is the procedure name of the ReleaseService's CreateRelease
 	// RPC.
 	ReleaseServiceCreateReleaseProcedure = "/slipway.v1.ReleaseService/CreateRelease"
@@ -383,6 +386,13 @@ var (
 			Procedure:  DeployServiceGetDoraMetricsProcedure,
 		}
 	})
+	deployServiceGetOrgDeployOverviewSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_deploy_proto.Services().ByName("DeployService").Methods().ByName("GetOrgDeployOverview"),
+			Procedure:  DeployServiceGetOrgDeployOverviewProcedure,
+		}
+	})
 )
 
 // DeployServiceClient is a client for the slipway.v1.DeployService service.
@@ -405,6 +415,8 @@ type DeployServiceClient interface {
 	WatchDeployment(context.Context, *v1.WatchDeploymentRequest) (DeployServiceWatchDeploymentClientStream, error)
 	ListVerificationRuns(context.Context, *v1.ListVerificationRunsRequest) (*v1.ListVerificationRunsResponse, error)
 	GetDoraMetrics(context.Context, *v1.GetDoraMetricsRequest) (*v1.GetDoraMetricsResponse, error)
+	// GetOrgDeployOverview returns org-wide deployment, approval, freeze and drift health across all projects.
+	GetOrgDeployOverview(context.Context, *v1.GetOrgDeployOverviewRequest) (*v1.GetOrgDeployOverviewResponse, error)
 }
 
 // NewDeployServiceClient constructs a client for the slipway.v1.DeployService service. Multiple
@@ -454,6 +466,8 @@ type DeployServiceHandler interface {
 	WatchDeployment(context.Context, *v1.WatchDeploymentRequest, DeployServiceWatchDeploymentServerStream) error
 	ListVerificationRuns(context.Context, *v1.ListVerificationRunsRequest) (*v1.ListVerificationRunsResponse, error)
 	GetDoraMetrics(context.Context, *v1.GetDoraMetricsRequest) (*v1.GetDoraMetricsResponse, error)
+	// GetOrgDeployOverview returns org-wide deployment, approval, freeze and drift health across all projects.
+	GetOrgDeployOverview(context.Context, *v1.GetOrgDeployOverviewRequest) (*v1.GetOrgDeployOverviewResponse, error)
 }
 
 // RegisterDeployServiceHandler registers svc as the slipway.v1.DeployService implementation on
@@ -478,6 +492,7 @@ func RegisterDeployServiceHandler(server *connect.Server, svc DeployServiceHandl
 		connect.Method{Spec: deployServiceWatchDeploymentSpec(), Handler: adapter.watchDeployment},
 		connect.Method{Spec: deployServiceListVerificationRunsSpec(), Handler: adapter.listVerificationRuns},
 		connect.Method{Spec: deployServiceGetDoraMetricsSpec(), Handler: adapter.getDoraMetrics},
+		connect.Method{Spec: deployServiceGetOrgDeployOverviewSpec(), Handler: adapter.getOrgDeployOverview},
 	)
 }
 
@@ -566,6 +581,10 @@ func (UnimplementedDeployServiceHandler) ListVerificationRuns(context.Context, *
 
 func (UnimplementedDeployServiceHandler) GetDoraMetrics(context.Context, *v1.GetDoraMetricsRequest) (*v1.GetDoraMetricsResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.DeployService.GetDoraMetrics is not implemented")
+}
+
+func (UnimplementedDeployServiceHandler) GetOrgDeployOverview(context.Context, *v1.GetOrgDeployOverviewRequest) (*v1.GetOrgDeployOverviewResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.DeployService.GetOrgDeployOverview is not implemented")
 }
 
 type deployServiceClient struct {
@@ -703,6 +722,14 @@ func (c *deployServiceClient) ListVerificationRuns(ctx context.Context, req *v1.
 func (c *deployServiceClient) GetDoraMetrics(ctx context.Context, req *v1.GetDoraMetricsRequest) (*v1.GetDoraMetricsResponse, error) {
 	var res v1.GetDoraMetricsResponse
 	if err := c.client.CallUnary(ctx, deployServiceGetDoraMetricsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *deployServiceClient) GetOrgDeployOverview(ctx context.Context, req *v1.GetOrgDeployOverviewRequest) (*v1.GetOrgDeployOverviewResponse, error) {
+	var res v1.GetOrgDeployOverviewResponse
+	if err := c.client.CallUnary(ctx, deployServiceGetOrgDeployOverviewSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -904,6 +931,18 @@ func (h deployServiceHandler) getDoraMetrics(ctx context.Context, _ connect.Spec
 		return err
 	}
 	res, err := h.svc.GetDoraMetrics(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h deployServiceHandler) getOrgDeployOverview(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetOrgDeployOverviewRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetOrgDeployOverview(ctx, &req)
 	if err != nil {
 		return err
 	}

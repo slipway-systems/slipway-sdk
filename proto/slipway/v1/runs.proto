@@ -379,6 +379,8 @@ service RunService {
   rpc ListJobDurations(ListJobDurationsRequest) returns (ListJobDurationsResponse);
   // ListCacheStats: cache lookups per pipeline, job and cache, by lookups (desc).
   rpc ListCacheStats(ListCacheStatsRequest) returns (ListCacheStatsResponse);
+  // GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
+  rpc GetOrgRunOverview(GetOrgRunOverviewRequest) returns (GetOrgRunOverviewResponse);
 }
 
 message ListRunsRequest {
@@ -588,6 +590,38 @@ message GetInsightsSummaryResponse {
   int64 cache_lookups = 11;
   double cache_hit_rate = 12; // exact hits / lookups
   repeated InsightsDay days = 13;
+}
+
+message GetOrgRunOverviewRequest {
+  int32 window_days = 1; // default 7, clamped to 1..90
+}
+
+message ProjectRunSummary {
+  string project_id = 1;
+  int32 pipeline_count = 2;
+  Run latest_run = 3;
+  // Up to the 10 most recent runs for the project, ordered oldest to newest, for an inline health sparkbar.
+  repeated RunStatus recent_statuses = 4;
+  int32 window_runs = 5;
+  int32 window_succeeded = 6;
+  int32 window_failed = 7;
+  int32 active_runs = 8; // queued + running
+  google.protobuf.Timestamp last_activity_at = 9;
+}
+
+message GetOrgRunOverviewResponse {
+  google.protobuf.Timestamp from = 1;
+  google.protobuf.Timestamp to = 2;
+  int32 runs_total = 3;
+  int32 runs_succeeded = 4;
+  int32 runs_failed = 5;
+  int32 runs_running = 6;
+  int32 runs_queued = 7;
+  double success_rate = 8; // succeeded / (succeeded + failed) in the window
+  int32 previous_runs_total = 9;
+  double previous_success_rate = 10;
+  repeated InsightsDay days = 11; // daily org-wide rollup (UTC) for trend sparkline
+  repeated ProjectRunSummary projects = 12;
 }
 
 message ListFlakyTestsRequest {

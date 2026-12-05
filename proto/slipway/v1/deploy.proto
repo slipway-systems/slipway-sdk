@@ -691,6 +691,8 @@ service DeployService {
 
   rpc ListVerificationRuns(ListVerificationRunsRequest) returns (ListVerificationRunsResponse);
   rpc GetDoraMetrics(GetDoraMetricsRequest) returns (GetDoraMetricsResponse);
+  // GetOrgDeployOverview returns org-wide deployment, approval, freeze and drift health across all projects.
+  rpc GetOrgDeployOverview(GetOrgDeployOverviewRequest) returns (GetOrgDeployOverviewResponse);
 }
 
 message CreateServiceRequest {
@@ -841,6 +843,52 @@ message GetDoraMetricsRequest {
   string time_zone = 8;
 }
 message GetDoraMetricsResponse { DoraMetrics metrics = 1; }
+
+message GetOrgDeployOverviewRequest {
+  int32 window_days = 1; // default 7, clamped to 1..90
+}
+
+message OrgProjectEnvironment {
+  string environment_id = 1;
+  string name = 2;
+  string kind = 3; // dev | staging | prod | custom | preview
+  int32 live_services = 4;
+  string latest_version = 5;
+  string in_flight_status = 6; // empty if none, else active deployment status
+  bool failed_latest = 7;
+  bool frozen = 8;
+  bool drifted = 9;
+}
+
+message ProjectDeploySummary {
+  string project_id = 1;
+  int32 service_count = 2;
+  int32 environment_count = 3;
+  int32 pending_approvals = 4;
+  int32 active_freezes = 5;
+  int32 drifted_environments = 6;
+  int32 in_flight_deployments = 7;
+  int32 window_deployments = 8;
+  int32 window_succeeded_deployments = 9;
+  int32 window_failed_deployments = 10;
+  Deployment latest_deployment = 11;
+  repeated OrgProjectEnvironment environments = 12;
+  google.protobuf.Timestamp last_deployed_at = 13;
+}
+
+message GetOrgDeployOverviewResponse {
+  google.protobuf.Timestamp from = 1;
+  google.protobuf.Timestamp to = 2;
+  int32 deployments_total = 3;
+  int32 deployments_succeeded = 4;
+  int32 deployments_failed = 5;
+  int32 deployments_rolled_back = 6;
+  int32 deployments_in_flight = 7;
+  int32 pending_approvals_total = 8;
+  int32 active_freezes_total = 9;
+  int32 drifted_environments_total = 10;
+  repeated ProjectDeploySummary projects = 11;
+}
 
 // ----------------------------------------------------------------------------------------------------------
 // ReleaseService: releases, lifecycles, channels, promotion
