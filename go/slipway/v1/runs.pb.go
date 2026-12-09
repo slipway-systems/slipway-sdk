@@ -798,6 +798,134 @@ func (JobDurationOrder) EnumDescriptor() ([]byte, []int) {
 	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{13}
 }
 
+type BisectStatus int32
+
+const (
+	BisectStatus_BISECT_STATUS_UNSPECIFIED  BisectStatus = 0
+	BisectStatus_BISECT_STATUS_RUNNING      BisectStatus = 1
+	BisectStatus_BISECT_STATUS_FOUND        BisectStatus = 2
+	BisectStatus_BISECT_STATUS_INCONCLUSIVE BisectStatus = 3
+	BisectStatus_BISECT_STATUS_CANCELLED    BisectStatus = 4
+	BisectStatus_BISECT_STATUS_FAILED       BisectStatus = 5
+)
+
+// Enum value maps for BisectStatus.
+var (
+	BisectStatus_name = map[int32]string{
+		0: "BISECT_STATUS_UNSPECIFIED",
+		1: "BISECT_STATUS_RUNNING",
+		2: "BISECT_STATUS_FOUND",
+		3: "BISECT_STATUS_INCONCLUSIVE",
+		4: "BISECT_STATUS_CANCELLED",
+		5: "BISECT_STATUS_FAILED",
+	}
+	BisectStatus_value = map[string]int32{
+		"BISECT_STATUS_UNSPECIFIED":  0,
+		"BISECT_STATUS_RUNNING":      1,
+		"BISECT_STATUS_FOUND":        2,
+		"BISECT_STATUS_INCONCLUSIVE": 3,
+		"BISECT_STATUS_CANCELLED":    4,
+		"BISECT_STATUS_FAILED":       5,
+	}
+)
+
+func (x BisectStatus) Enum() *BisectStatus {
+	p := new(BisectStatus)
+	*p = x
+	return p
+}
+
+func (x BisectStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BisectStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_slipway_v1_runs_proto_enumTypes[14].Descriptor()
+}
+
+func (BisectStatus) Type() protoreflect.EnumType {
+	return &file_slipway_v1_runs_proto_enumTypes[14]
+}
+
+func (x BisectStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BisectStatus.Descriptor instead.
+func (BisectStatus) EnumDescriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{14}
+}
+
+type DebugFrameKind int32
+
+const (
+	DebugFrameKind_DEBUG_FRAME_KIND_UNSPECIFIED DebugFrameKind = 0
+	DebugFrameKind_DEBUG_FRAME_KIND_OPEN        DebugFrameKind = 1
+	DebugFrameKind_DEBUG_FRAME_KIND_READY       DebugFrameKind = 2
+	DebugFrameKind_DEBUG_FRAME_KIND_STDIN       DebugFrameKind = 3
+	DebugFrameKind_DEBUG_FRAME_KIND_STDOUT      DebugFrameKind = 4
+	DebugFrameKind_DEBUG_FRAME_KIND_RESIZE      DebugFrameKind = 5
+	DebugFrameKind_DEBUG_FRAME_KIND_CLOSE       DebugFrameKind = 6
+	DebugFrameKind_DEBUG_FRAME_KIND_ERROR       DebugFrameKind = 7
+	DebugFrameKind_DEBUG_FRAME_KIND_RELEASE     DebugFrameKind = 8
+	DebugFrameKind_DEBUG_FRAME_KIND_HOLDING     DebugFrameKind = 9
+)
+
+// Enum value maps for DebugFrameKind.
+var (
+	DebugFrameKind_name = map[int32]string{
+		0: "DEBUG_FRAME_KIND_UNSPECIFIED",
+		1: "DEBUG_FRAME_KIND_OPEN",
+		2: "DEBUG_FRAME_KIND_READY",
+		3: "DEBUG_FRAME_KIND_STDIN",
+		4: "DEBUG_FRAME_KIND_STDOUT",
+		5: "DEBUG_FRAME_KIND_RESIZE",
+		6: "DEBUG_FRAME_KIND_CLOSE",
+		7: "DEBUG_FRAME_KIND_ERROR",
+		8: "DEBUG_FRAME_KIND_RELEASE",
+		9: "DEBUG_FRAME_KIND_HOLDING",
+	}
+	DebugFrameKind_value = map[string]int32{
+		"DEBUG_FRAME_KIND_UNSPECIFIED": 0,
+		"DEBUG_FRAME_KIND_OPEN":        1,
+		"DEBUG_FRAME_KIND_READY":       2,
+		"DEBUG_FRAME_KIND_STDIN":       3,
+		"DEBUG_FRAME_KIND_STDOUT":      4,
+		"DEBUG_FRAME_KIND_RESIZE":      5,
+		"DEBUG_FRAME_KIND_CLOSE":       6,
+		"DEBUG_FRAME_KIND_ERROR":       7,
+		"DEBUG_FRAME_KIND_RELEASE":     8,
+		"DEBUG_FRAME_KIND_HOLDING":     9,
+	}
+)
+
+func (x DebugFrameKind) Enum() *DebugFrameKind {
+	p := new(DebugFrameKind)
+	*p = x
+	return p
+}
+
+func (x DebugFrameKind) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (DebugFrameKind) Descriptor() protoreflect.EnumDescriptor {
+	return file_slipway_v1_runs_proto_enumTypes[15].Descriptor()
+}
+
+func (DebugFrameKind) Type() protoreflect.EnumType {
+	return &file_slipway_v1_runs_proto_enumTypes[15]
+}
+
+func (x DebugFrameKind) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use DebugFrameKind.Descriptor instead.
+func (DebugFrameKind) EnumDescriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{15}
+}
+
 // RunTrigger records why a run exists.
 type RunTrigger struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1137,6 +1265,8 @@ type RunJob struct {
 	MatrixGroup     string                 `protobuf:"bytes,27,opt,name=matrix_group,json=matrixGroup,proto3" json:"matrix_group,omitempty"`              // base job name shared by all matrix siblings
 	WaitingReason   string                 `protobuf:"bytes,28,opt,name=waiting_reason,json=waitingReason,proto3" json:"waiting_reason,omitempty"`        // why a pending or queued job is not running yet; empty once it runs
 	RunnerEphemeral bool                   `protobuf:"varint,29,opt,name=runner_ephemeral,json=runnerEphemeral,proto3" json:"runner_ephemeral,omitempty"` // the runner took only this job (`slipway runner --ephemeral`); it is gone once the job has ended
+	DebugHold       bool                   `protobuf:"varint,30,opt,name=debug_hold,json=debugHold,proto3" json:"debug_hold,omitempty"`                   // when true, the runner holds the failed environment open for interactive `slipway debug`
+	DebugHolding    bool                   `protobuf:"varint,31,opt,name=debug_holding,json=debugHolding,proto3" json:"debug_holding,omitempty"`          // true while the runner is actively holding the failed job open for a debug session
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1370,6 +1500,20 @@ func (x *RunJob) GetWaitingReason() string {
 func (x *RunJob) GetRunnerEphemeral() bool {
 	if x != nil {
 		return x.RunnerEphemeral
+	}
+	return false
+}
+
+func (x *RunJob) GetDebugHold() bool {
+	if x != nil {
+		return x.DebugHold
+	}
+	return false
+}
+
+func (x *RunJob) GetDebugHolding() bool {
+	if x != nil {
+		return x.DebugHolding
 	}
 	return false
 }
@@ -3189,6 +3333,7 @@ type TriggerRunRequest struct {
 	Sha            string                 `protobuf:"bytes,4,opt,name=sha,proto3" json:"sha,omitempty"` // optional, defaults to ref head
 	Inputs         []*RunInput            `protobuf:"bytes,5,rep,name=inputs,proto3" json:"inputs,omitempty"`
 	IdempotencyKey string                 `protobuf:"bytes,6,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
+	DebugHold      bool                   `protobuf:"varint,7,opt,name=debug_hold,json=debugHold,proto3" json:"debug_hold,omitempty"` // hold failed jobs open for interactive `slipway debug`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -3263,6 +3408,13 @@ func (x *TriggerRunRequest) GetIdempotencyKey() string {
 		return x.IdempotencyKey
 	}
 	return ""
+}
+
+func (x *TriggerRunRequest) GetDebugHold() bool {
+	if x != nil {
+		return x.DebugHold
+	}
+	return false
 }
 
 type TriggerRunResponse struct {
@@ -3409,7 +3561,8 @@ type RerunRunRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Mode          RerunMode              `protobuf:"varint,2,opt,name=mode,proto3,enum=slipway.v1.RerunMode" json:"mode,omitempty"`
-	JobId         string                 `protobuf:"bytes,3,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"` // required for FROM_JOB
+	JobId         string                 `protobuf:"bytes,3,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`              // required for FROM_JOB
+	DebugHold     bool                   `protobuf:"varint,4,opt,name=debug_hold,json=debugHold,proto3" json:"debug_hold,omitempty"` // hold failed jobs open for interactive `slipway debug`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3463,6 +3616,13 @@ func (x *RerunRunRequest) GetJobId() string {
 		return x.JobId
 	}
 	return ""
+}
+
+func (x *RerunRunRequest) GetDebugHold() bool {
+	if x != nil {
+		return x.DebugHold
+	}
+	return false
 }
 
 type RerunRunResponse struct {
@@ -6388,6 +6548,1198 @@ func (x *ListCacheStatsResponse) GetPage() *PageResponse {
 	return nil
 }
 
+type JobTelemetrySample struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Seq           int64                  `protobuf:"varint,1,opt,name=seq,proto3" json:"seq,omitempty"`
+	SampledAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=sampled_at,json=sampledAt,proto3" json:"sampled_at,omitempty"`
+	CpuPct        float64                `protobuf:"fixed64,3,opt,name=cpu_pct,json=cpuPct,proto3" json:"cpu_pct,omitempty"`
+	MemUsedMb     int64                  `protobuf:"varint,4,opt,name=mem_used_mb,json=memUsedMb,proto3" json:"mem_used_mb,omitempty"`
+	MemLimitMb    int64                  `protobuf:"varint,5,opt,name=mem_limit_mb,json=memLimitMb,proto3" json:"mem_limit_mb,omitempty"`
+	DiskUsedMb    int64                  `protobuf:"varint,6,opt,name=disk_used_mb,json=diskUsedMb,proto3" json:"disk_used_mb,omitempty"`
+	StepIndex     int32                  `protobuf:"varint,7,opt,name=step_index,json=stepIndex,proto3" json:"step_index,omitempty"` // -1 when outside a step
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JobTelemetrySample) Reset() {
+	*x = JobTelemetrySample{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[65]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JobTelemetrySample) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JobTelemetrySample) ProtoMessage() {}
+
+func (x *JobTelemetrySample) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[65]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JobTelemetrySample.ProtoReflect.Descriptor instead.
+func (*JobTelemetrySample) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{65}
+}
+
+func (x *JobTelemetrySample) GetSeq() int64 {
+	if x != nil {
+		return x.Seq
+	}
+	return 0
+}
+
+func (x *JobTelemetrySample) GetSampledAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.SampledAt
+	}
+	return nil
+}
+
+func (x *JobTelemetrySample) GetCpuPct() float64 {
+	if x != nil {
+		return x.CpuPct
+	}
+	return 0
+}
+
+func (x *JobTelemetrySample) GetMemUsedMb() int64 {
+	if x != nil {
+		return x.MemUsedMb
+	}
+	return 0
+}
+
+func (x *JobTelemetrySample) GetMemLimitMb() int64 {
+	if x != nil {
+		return x.MemLimitMb
+	}
+	return 0
+}
+
+func (x *JobTelemetrySample) GetDiskUsedMb() int64 {
+	if x != nil {
+		return x.DiskUsedMb
+	}
+	return 0
+}
+
+func (x *JobTelemetrySample) GetStepIndex() int32 {
+	if x != nil {
+		return x.StepIndex
+	}
+	return 0
+}
+
+type JobTelemetryBatch struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Job           *JobRef                `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
+	Samples       []*JobTelemetrySample  `protobuf:"bytes,2,rep,name=samples,proto3" json:"samples,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JobTelemetryBatch) Reset() {
+	*x = JobTelemetryBatch{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[66]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JobTelemetryBatch) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JobTelemetryBatch) ProtoMessage() {}
+
+func (x *JobTelemetryBatch) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[66]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JobTelemetryBatch.ProtoReflect.Descriptor instead.
+func (*JobTelemetryBatch) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{66}
+}
+
+func (x *JobTelemetryBatch) GetJob() *JobRef {
+	if x != nil {
+		return x.Job
+	}
+	return nil
+}
+
+func (x *JobTelemetryBatch) GetSamples() []*JobTelemetrySample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+type GetJobTelemetryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	Attempt       int32                  `protobuf:"varint,2,opt,name=attempt,proto3" json:"attempt,omitempty"` // 0 = latest attempt
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetJobTelemetryRequest) Reset() {
+	*x = GetJobTelemetryRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[67]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobTelemetryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobTelemetryRequest) ProtoMessage() {}
+
+func (x *GetJobTelemetryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[67]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobTelemetryRequest.ProtoReflect.Descriptor instead.
+func (*GetJobTelemetryRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{67}
+}
+
+func (x *GetJobTelemetryRequest) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+func (x *GetJobTelemetryRequest) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+type GetJobTelemetryResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Samples       []*JobTelemetrySample  `protobuf:"bytes,1,rep,name=samples,proto3" json:"samples,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetJobTelemetryResponse) Reset() {
+	*x = GetJobTelemetryResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[68]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetJobTelemetryResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetJobTelemetryResponse) ProtoMessage() {}
+
+func (x *GetJobTelemetryResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[68]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetJobTelemetryResponse.ProtoReflect.Descriptor instead.
+func (*GetJobTelemetryResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{68}
+}
+
+func (x *GetJobTelemetryResponse) GetSamples() []*JobTelemetrySample {
+	if x != nil {
+		return x.Samples
+	}
+	return nil
+}
+
+type BisectCommit struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sha           string                 `protobuf:"bytes,1,opt,name=sha,proto3" json:"sha,omitempty"`
+	Message       string                 `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	Author        string                 `protobuf:"bytes,3,opt,name=author,proto3" json:"author,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BisectCommit) Reset() {
+	*x = BisectCommit{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[69]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BisectCommit) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BisectCommit) ProtoMessage() {}
+
+func (x *BisectCommit) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[69]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BisectCommit.ProtoReflect.Descriptor instead.
+func (*BisectCommit) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{69}
+}
+
+func (x *BisectCommit) GetSha() string {
+	if x != nil {
+		return x.Sha
+	}
+	return ""
+}
+
+func (x *BisectCommit) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *BisectCommit) GetAuthor() string {
+	if x != nil {
+		return x.Author
+	}
+	return ""
+}
+
+type BisectProbe struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Index         int32                  `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
+	Sha           string                 `protobuf:"bytes,2,opt,name=sha,proto3" json:"sha,omitempty"`
+	RunId         string                 `protobuf:"bytes,3,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"`
+	Status        string                 `protobuf:"bytes,4,opt,name=status,proto3" json:"status,omitempty"` // running | passed | failed | cancelled | errored
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BisectProbe) Reset() {
+	*x = BisectProbe{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[70]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BisectProbe) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BisectProbe) ProtoMessage() {}
+
+func (x *BisectProbe) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[70]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BisectProbe.ProtoReflect.Descriptor instead.
+func (*BisectProbe) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{70}
+}
+
+func (x *BisectProbe) GetIndex() int32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *BisectProbe) GetSha() string {
+	if x != nil {
+		return x.Sha
+	}
+	return ""
+}
+
+func (x *BisectProbe) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+func (x *BisectProbe) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+type BisectSession struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // bsc_…
+	ProjectId      string                 `protobuf:"bytes,2,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	PipelineId     string                 `protobuf:"bytes,3,opt,name=pipeline_id,json=pipelineId,proto3" json:"pipeline_id,omitempty"`
+	Branch         string                 `protobuf:"bytes,4,opt,name=branch,proto3" json:"branch,omitempty"`
+	GoodSha        string                 `protobuf:"bytes,5,opt,name=good_sha,json=goodSha,proto3" json:"good_sha,omitempty"`
+	BadSha         string                 `protobuf:"bytes,6,opt,name=bad_sha,json=badSha,proto3" json:"bad_sha,omitempty"`
+	GoodRunId      string                 `protobuf:"bytes,7,opt,name=good_run_id,json=goodRunId,proto3" json:"good_run_id,omitempty"`
+	BadRunId       string                 `protobuf:"bytes,8,opt,name=bad_run_id,json=badRunId,proto3" json:"bad_run_id,omitempty"`
+	Commits        []*BisectCommit        `protobuf:"bytes,9,rep,name=commits,proto3" json:"commits,omitempty"`
+	Probes         []*BisectProbe         `protobuf:"bytes,10,rep,name=probes,proto3" json:"probes,omitempty"`
+	LowIdx         int32                  `protobuf:"varint,11,opt,name=low_idx,json=lowIdx,proto3" json:"low_idx,omitempty"`
+	HighIdx        int32                  `protobuf:"varint,12,opt,name=high_idx,json=highIdx,proto3" json:"high_idx,omitempty"`
+	CurrentIdx     int32                  `protobuf:"varint,13,opt,name=current_idx,json=currentIdx,proto3" json:"current_idx,omitempty"`
+	CurrentRunId   string                 `protobuf:"bytes,14,opt,name=current_run_id,json=currentRunId,proto3" json:"current_run_id,omitempty"`
+	CulpritSha     string                 `protobuf:"bytes,15,opt,name=culprit_sha,json=culpritSha,proto3" json:"culprit_sha,omitempty"`
+	CulpritMessage string                 `protobuf:"bytes,16,opt,name=culprit_message,json=culpritMessage,proto3" json:"culprit_message,omitempty"`
+	Status         BisectStatus           `protobuf:"varint,17,opt,name=status,proto3,enum=slipway.v1.BisectStatus" json:"status,omitempty"`
+	ErrorMessage   string                 `protobuf:"bytes,18,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	CreatedBy      string                 `protobuf:"bytes,19,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,21,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	FinishedAt     *timestamppb.Timestamp `protobuf:"bytes,22,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BisectSession) Reset() {
+	*x = BisectSession{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BisectSession) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BisectSession) ProtoMessage() {}
+
+func (x *BisectSession) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BisectSession.ProtoReflect.Descriptor instead.
+func (*BisectSession) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *BisectSession) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BisectSession) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+func (x *BisectSession) GetPipelineId() string {
+	if x != nil {
+		return x.PipelineId
+	}
+	return ""
+}
+
+func (x *BisectSession) GetBranch() string {
+	if x != nil {
+		return x.Branch
+	}
+	return ""
+}
+
+func (x *BisectSession) GetGoodSha() string {
+	if x != nil {
+		return x.GoodSha
+	}
+	return ""
+}
+
+func (x *BisectSession) GetBadSha() string {
+	if x != nil {
+		return x.BadSha
+	}
+	return ""
+}
+
+func (x *BisectSession) GetGoodRunId() string {
+	if x != nil {
+		return x.GoodRunId
+	}
+	return ""
+}
+
+func (x *BisectSession) GetBadRunId() string {
+	if x != nil {
+		return x.BadRunId
+	}
+	return ""
+}
+
+func (x *BisectSession) GetCommits() []*BisectCommit {
+	if x != nil {
+		return x.Commits
+	}
+	return nil
+}
+
+func (x *BisectSession) GetProbes() []*BisectProbe {
+	if x != nil {
+		return x.Probes
+	}
+	return nil
+}
+
+func (x *BisectSession) GetLowIdx() int32 {
+	if x != nil {
+		return x.LowIdx
+	}
+	return 0
+}
+
+func (x *BisectSession) GetHighIdx() int32 {
+	if x != nil {
+		return x.HighIdx
+	}
+	return 0
+}
+
+func (x *BisectSession) GetCurrentIdx() int32 {
+	if x != nil {
+		return x.CurrentIdx
+	}
+	return 0
+}
+
+func (x *BisectSession) GetCurrentRunId() string {
+	if x != nil {
+		return x.CurrentRunId
+	}
+	return ""
+}
+
+func (x *BisectSession) GetCulpritSha() string {
+	if x != nil {
+		return x.CulpritSha
+	}
+	return ""
+}
+
+func (x *BisectSession) GetCulpritMessage() string {
+	if x != nil {
+		return x.CulpritMessage
+	}
+	return ""
+}
+
+func (x *BisectSession) GetStatus() BisectStatus {
+	if x != nil {
+		return x.Status
+	}
+	return BisectStatus_BISECT_STATUS_UNSPECIFIED
+}
+
+func (x *BisectSession) GetErrorMessage() string {
+	if x != nil {
+		return x.ErrorMessage
+	}
+	return ""
+}
+
+func (x *BisectSession) GetCreatedBy() string {
+	if x != nil {
+		return x.CreatedBy
+	}
+	return ""
+}
+
+func (x *BisectSession) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *BisectSession) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *BisectSession) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+type StartBisectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	PipelineId    string                 `protobuf:"bytes,2,opt,name=pipeline_id,json=pipelineId,proto3" json:"pipeline_id,omitempty"`
+	GoodSha       string                 `protobuf:"bytes,3,opt,name=good_sha,json=goodSha,proto3" json:"good_sha,omitempty"`         // optional if bad_run_id is provided and an earlier green run exists
+	BadSha        string                 `protobuf:"bytes,4,opt,name=bad_sha,json=badSha,proto3" json:"bad_sha,omitempty"`            // optional if bad_run_id is provided
+	BadRunId      string                 `protobuf:"bytes,5,opt,name=bad_run_id,json=badRunId,proto3" json:"bad_run_id,omitempty"`    // optional failing run id; auto-fills pipeline_id, branch, bad_sha, and default good_sha
+	GoodRunId     string                 `protobuf:"bytes,6,opt,name=good_run_id,json=goodRunId,proto3" json:"good_run_id,omitempty"` // optional known-good run id
+	Branch        string                 `protobuf:"bytes,7,opt,name=branch,proto3" json:"branch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartBisectRequest) Reset() {
+	*x = StartBisectRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartBisectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartBisectRequest) ProtoMessage() {}
+
+func (x *StartBisectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartBisectRequest.ProtoReflect.Descriptor instead.
+func (*StartBisectRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *StartBisectRequest) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetPipelineId() string {
+	if x != nil {
+		return x.PipelineId
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetGoodSha() string {
+	if x != nil {
+		return x.GoodSha
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetBadSha() string {
+	if x != nil {
+		return x.BadSha
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetBadRunId() string {
+	if x != nil {
+		return x.BadRunId
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetGoodRunId() string {
+	if x != nil {
+		return x.GoodRunId
+	}
+	return ""
+}
+
+func (x *StartBisectRequest) GetBranch() string {
+	if x != nil {
+		return x.Branch
+	}
+	return ""
+}
+
+type StartBisectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Session       *BisectSession         `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartBisectResponse) Reset() {
+	*x = StartBisectResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartBisectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartBisectResponse) ProtoMessage() {}
+
+func (x *StartBisectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartBisectResponse.ProtoReflect.Descriptor instead.
+func (*StartBisectResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *StartBisectResponse) GetSession() *BisectSession {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+type GetBisectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                    // bsc_…
+	RunId         string                 `protobuf:"bytes,2,opt,name=run_id,json=runId,proto3" json:"run_id,omitempty"` // optional: look up the latest bisect session launched for this bad run_id
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBisectRequest) Reset() {
+	*x = GetBisectRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBisectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBisectRequest) ProtoMessage() {}
+
+func (x *GetBisectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBisectRequest.ProtoReflect.Descriptor instead.
+func (*GetBisectRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *GetBisectRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *GetBisectRequest) GetRunId() string {
+	if x != nil {
+		return x.RunId
+	}
+	return ""
+}
+
+type GetBisectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Session       *BisectSession         `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBisectResponse) Reset() {
+	*x = GetBisectResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBisectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBisectResponse) ProtoMessage() {}
+
+func (x *GetBisectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBisectResponse.ProtoReflect.Descriptor instead.
+func (*GetBisectResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *GetBisectResponse) GetSession() *BisectSession {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+type ListBisectsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
+	PipelineId    string                 `protobuf:"bytes,2,opt,name=pipeline_id,json=pipelineId,proto3" json:"pipeline_id,omitempty"`
+	Page          *PageRequest           `protobuf:"bytes,3,opt,name=page,proto3" json:"page,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBisectsRequest) Reset() {
+	*x = ListBisectsRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBisectsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBisectsRequest) ProtoMessage() {}
+
+func (x *ListBisectsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBisectsRequest.ProtoReflect.Descriptor instead.
+func (*ListBisectsRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *ListBisectsRequest) GetProjectId() string {
+	if x != nil {
+		return x.ProjectId
+	}
+	return ""
+}
+
+func (x *ListBisectsRequest) GetPipelineId() string {
+	if x != nil {
+		return x.PipelineId
+	}
+	return ""
+}
+
+func (x *ListBisectsRequest) GetPage() *PageRequest {
+	if x != nil {
+		return x.Page
+	}
+	return nil
+}
+
+type ListBisectsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*BisectSession       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page          *PageResponse          `protobuf:"bytes,2,opt,name=page,proto3" json:"page,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBisectsResponse) Reset() {
+	*x = ListBisectsResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[77]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBisectsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBisectsResponse) ProtoMessage() {}
+
+func (x *ListBisectsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[77]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBisectsResponse.ProtoReflect.Descriptor instead.
+func (*ListBisectsResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{77}
+}
+
+func (x *ListBisectsResponse) GetItems() []*BisectSession {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListBisectsResponse) GetPage() *PageResponse {
+	if x != nil {
+		return x.Page
+	}
+	return nil
+}
+
+type CancelBisectRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelBisectRequest) Reset() {
+	*x = CancelBisectRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[78]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelBisectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelBisectRequest) ProtoMessage() {}
+
+func (x *CancelBisectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[78]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelBisectRequest.ProtoReflect.Descriptor instead.
+func (*CancelBisectRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{78}
+}
+
+func (x *CancelBisectRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type CancelBisectResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Session       *BisectSession         `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelBisectResponse) Reset() {
+	*x = CancelBisectResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelBisectResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelBisectResponse) ProtoMessage() {}
+
+func (x *CancelBisectResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelBisectResponse.ProtoReflect.Descriptor instead.
+func (*CancelBisectResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *CancelBisectResponse) GetSession() *BisectSession {
+	if x != nil {
+		return x.Session
+	}
+	return nil
+}
+
+type DebugTerminalFrame struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SessionId     string                 `protobuf:"bytes,1,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
+	Job           *JobRef                `protobuf:"bytes,2,opt,name=job,proto3" json:"job,omitempty"`
+	Kind          DebugFrameKind         `protobuf:"varint,3,opt,name=kind,proto3,enum=slipway.v1.DebugFrameKind" json:"kind,omitempty"`
+	Data          []byte                 `protobuf:"bytes,4,opt,name=data,proto3" json:"data,omitempty"`
+	Cols          uint32                 `protobuf:"varint,5,opt,name=cols,proto3" json:"cols,omitempty"`
+	Rows          uint32                 `protobuf:"varint,6,opt,name=rows,proto3" json:"rows,omitempty"`
+	ExitCode      int32                  `protobuf:"varint,7,opt,name=exit_code,json=exitCode,proto3" json:"exit_code,omitempty"`
+	Message       string                 `protobuf:"bytes,8,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DebugTerminalFrame) Reset() {
+	*x = DebugTerminalFrame{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DebugTerminalFrame) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DebugTerminalFrame) ProtoMessage() {}
+
+func (x *DebugTerminalFrame) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DebugTerminalFrame.ProtoReflect.Descriptor instead.
+func (*DebugTerminalFrame) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *DebugTerminalFrame) GetSessionId() string {
+	if x != nil {
+		return x.SessionId
+	}
+	return ""
+}
+
+func (x *DebugTerminalFrame) GetJob() *JobRef {
+	if x != nil {
+		return x.Job
+	}
+	return nil
+}
+
+func (x *DebugTerminalFrame) GetKind() DebugFrameKind {
+	if x != nil {
+		return x.Kind
+	}
+	return DebugFrameKind_DEBUG_FRAME_KIND_UNSPECIFIED
+}
+
+func (x *DebugTerminalFrame) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DebugTerminalFrame) GetCols() uint32 {
+	if x != nil {
+		return x.Cols
+	}
+	return 0
+}
+
+func (x *DebugTerminalFrame) GetRows() uint32 {
+	if x != nil {
+		return x.Rows
+	}
+	return 0
+}
+
+func (x *DebugTerminalFrame) GetExitCode() int32 {
+	if x != nil {
+		return x.ExitCode
+	}
+	return 0
+}
+
+func (x *DebugTerminalFrame) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+type ReleaseDebugHoldRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobId         string                 `protobuf:"bytes,1,opt,name=job_id,json=jobId,proto3" json:"job_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReleaseDebugHoldRequest) Reset() {
+	*x = ReleaseDebugHoldRequest{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleaseDebugHoldRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleaseDebugHoldRequest) ProtoMessage() {}
+
+func (x *ReleaseDebugHoldRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleaseDebugHoldRequest.ProtoReflect.Descriptor instead.
+func (*ReleaseDebugHoldRequest) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *ReleaseDebugHoldRequest) GetJobId() string {
+	if x != nil {
+		return x.JobId
+	}
+	return ""
+}
+
+type ReleaseDebugHoldResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReleaseDebugHoldResponse) Reset() {
+	*x = ReleaseDebugHoldResponse{}
+	mi := &file_slipway_v1_runs_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReleaseDebugHoldResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReleaseDebugHoldResponse) ProtoMessage() {}
+
+func (x *ReleaseDebugHoldResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_slipway_v1_runs_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReleaseDebugHoldResponse.ProtoReflect.Descriptor instead.
+func (*ReleaseDebugHoldResponse) Descriptor() ([]byte, []int) {
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{82}
+}
+
 // HostedSuspension is an organisation's kill switch for Slipway-hosted runners.
 type HostedSuspension struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -6401,7 +7753,7 @@ type HostedSuspension struct {
 
 func (x *HostedSuspension) Reset() {
 	*x = HostedSuspension{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[65]
+	mi := &file_slipway_v1_runs_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6413,7 +7765,7 @@ func (x *HostedSuspension) String() string {
 func (*HostedSuspension) ProtoMessage() {}
 
 func (x *HostedSuspension) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[65]
+	mi := &file_slipway_v1_runs_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6426,7 +7778,7 @@ func (x *HostedSuspension) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HostedSuspension.ProtoReflect.Descriptor instead.
 func (*HostedSuspension) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{65}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *HostedSuspension) GetOrgId() string {
@@ -6466,7 +7818,7 @@ type GetHostedSuspensionRequest struct {
 
 func (x *GetHostedSuspensionRequest) Reset() {
 	*x = GetHostedSuspensionRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[66]
+	mi := &file_slipway_v1_runs_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6478,7 +7830,7 @@ func (x *GetHostedSuspensionRequest) String() string {
 func (*GetHostedSuspensionRequest) ProtoMessage() {}
 
 func (x *GetHostedSuspensionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[66]
+	mi := &file_slipway_v1_runs_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6491,7 +7843,7 @@ func (x *GetHostedSuspensionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHostedSuspensionRequest.ProtoReflect.Descriptor instead.
 func (*GetHostedSuspensionRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{66}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *GetHostedSuspensionRequest) GetOrgId() string {
@@ -6510,7 +7862,7 @@ type GetHostedSuspensionResponse struct {
 
 func (x *GetHostedSuspensionResponse) Reset() {
 	*x = GetHostedSuspensionResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[67]
+	mi := &file_slipway_v1_runs_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6522,7 +7874,7 @@ func (x *GetHostedSuspensionResponse) String() string {
 func (*GetHostedSuspensionResponse) ProtoMessage() {}
 
 func (x *GetHostedSuspensionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[67]
+	mi := &file_slipway_v1_runs_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6535,7 +7887,7 @@ func (x *GetHostedSuspensionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHostedSuspensionResponse.ProtoReflect.Descriptor instead.
 func (*GetHostedSuspensionResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{67}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *GetHostedSuspensionResponse) GetSuspension() *HostedSuspension {
@@ -6555,7 +7907,7 @@ type SuspendHostedRunnersRequest struct {
 
 func (x *SuspendHostedRunnersRequest) Reset() {
 	*x = SuspendHostedRunnersRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[68]
+	mi := &file_slipway_v1_runs_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6567,7 +7919,7 @@ func (x *SuspendHostedRunnersRequest) String() string {
 func (*SuspendHostedRunnersRequest) ProtoMessage() {}
 
 func (x *SuspendHostedRunnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[68]
+	mi := &file_slipway_v1_runs_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6580,7 +7932,7 @@ func (x *SuspendHostedRunnersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendHostedRunnersRequest.ProtoReflect.Descriptor instead.
 func (*SuspendHostedRunnersRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{68}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *SuspendHostedRunnersRequest) GetOrgId() string {
@@ -6607,7 +7959,7 @@ type SuspendHostedRunnersResponse struct {
 
 func (x *SuspendHostedRunnersResponse) Reset() {
 	*x = SuspendHostedRunnersResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[69]
+	mi := &file_slipway_v1_runs_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6619,7 +7971,7 @@ func (x *SuspendHostedRunnersResponse) String() string {
 func (*SuspendHostedRunnersResponse) ProtoMessage() {}
 
 func (x *SuspendHostedRunnersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[69]
+	mi := &file_slipway_v1_runs_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6632,7 +7984,7 @@ func (x *SuspendHostedRunnersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendHostedRunnersResponse.ProtoReflect.Descriptor instead.
 func (*SuspendHostedRunnersResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{69}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *SuspendHostedRunnersResponse) GetSuspension() *HostedSuspension {
@@ -6658,7 +8010,7 @@ type ResumeHostedRunnersRequest struct {
 
 func (x *ResumeHostedRunnersRequest) Reset() {
 	*x = ResumeHostedRunnersRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[70]
+	mi := &file_slipway_v1_runs_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6670,7 +8022,7 @@ func (x *ResumeHostedRunnersRequest) String() string {
 func (*ResumeHostedRunnersRequest) ProtoMessage() {}
 
 func (x *ResumeHostedRunnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[70]
+	mi := &file_slipway_v1_runs_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6683,7 +8035,7 @@ func (x *ResumeHostedRunnersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeHostedRunnersRequest.ProtoReflect.Descriptor instead.
 func (*ResumeHostedRunnersRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{70}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ResumeHostedRunnersRequest) GetOrgId() string {
@@ -6702,7 +8054,7 @@ type ResumeHostedRunnersResponse struct {
 
 func (x *ResumeHostedRunnersResponse) Reset() {
 	*x = ResumeHostedRunnersResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[71]
+	mi := &file_slipway_v1_runs_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6714,7 +8066,7 @@ func (x *ResumeHostedRunnersResponse) String() string {
 func (*ResumeHostedRunnersResponse) ProtoMessage() {}
 
 func (x *ResumeHostedRunnersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[71]
+	mi := &file_slipway_v1_runs_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6727,7 +8079,7 @@ func (x *ResumeHostedRunnersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeHostedRunnersResponse.ProtoReflect.Descriptor instead.
 func (*ResumeHostedRunnersResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{71}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *ResumeHostedRunnersResponse) GetWasSuspended() bool {
@@ -6747,7 +8099,7 @@ type ListRunnerPoolsRequest struct {
 
 func (x *ListRunnerPoolsRequest) Reset() {
 	*x = ListRunnerPoolsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[72]
+	mi := &file_slipway_v1_runs_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6759,7 +8111,7 @@ func (x *ListRunnerPoolsRequest) String() string {
 func (*ListRunnerPoolsRequest) ProtoMessage() {}
 
 func (x *ListRunnerPoolsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[72]
+	mi := &file_slipway_v1_runs_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6772,7 +8124,7 @@ func (x *ListRunnerPoolsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunnerPoolsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunnerPoolsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{72}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ListRunnerPoolsRequest) GetProjectId() string {
@@ -6799,7 +8151,7 @@ type ListRunnerPoolsResponse struct {
 
 func (x *ListRunnerPoolsResponse) Reset() {
 	*x = ListRunnerPoolsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[73]
+	mi := &file_slipway_v1_runs_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6811,7 +8163,7 @@ func (x *ListRunnerPoolsResponse) String() string {
 func (*ListRunnerPoolsResponse) ProtoMessage() {}
 
 func (x *ListRunnerPoolsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[73]
+	mi := &file_slipway_v1_runs_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6824,7 +8176,7 @@ func (x *ListRunnerPoolsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunnerPoolsResponse.ProtoReflect.Descriptor instead.
 func (*ListRunnerPoolsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{73}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ListRunnerPoolsResponse) GetItems() []*RunnerPool {
@@ -6850,7 +8202,7 @@ type GetRunnerPoolRequest struct {
 
 func (x *GetRunnerPoolRequest) Reset() {
 	*x = GetRunnerPoolRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[74]
+	mi := &file_slipway_v1_runs_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6862,7 +8214,7 @@ func (x *GetRunnerPoolRequest) String() string {
 func (*GetRunnerPoolRequest) ProtoMessage() {}
 
 func (x *GetRunnerPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[74]
+	mi := &file_slipway_v1_runs_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6875,7 +8227,7 @@ func (x *GetRunnerPoolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerPoolRequest.ProtoReflect.Descriptor instead.
 func (*GetRunnerPoolRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{74}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *GetRunnerPoolRequest) GetId() string {
@@ -6894,7 +8246,7 @@ type GetRunnerPoolResponse struct {
 
 func (x *GetRunnerPoolResponse) Reset() {
 	*x = GetRunnerPoolResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[75]
+	mi := &file_slipway_v1_runs_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6906,7 +8258,7 @@ func (x *GetRunnerPoolResponse) String() string {
 func (*GetRunnerPoolResponse) ProtoMessage() {}
 
 func (x *GetRunnerPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[75]
+	mi := &file_slipway_v1_runs_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6919,7 +8271,7 @@ func (x *GetRunnerPoolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerPoolResponse.ProtoReflect.Descriptor instead.
 func (*GetRunnerPoolResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{75}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GetRunnerPoolResponse) GetPool() *RunnerPool {
@@ -6947,7 +8299,7 @@ type CreateRunnerPoolRequest struct {
 
 func (x *CreateRunnerPoolRequest) Reset() {
 	*x = CreateRunnerPoolRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[76]
+	mi := &file_slipway_v1_runs_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6959,7 +8311,7 @@ func (x *CreateRunnerPoolRequest) String() string {
 func (*CreateRunnerPoolRequest) ProtoMessage() {}
 
 func (x *CreateRunnerPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[76]
+	mi := &file_slipway_v1_runs_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6972,7 +8324,7 @@ func (x *CreateRunnerPoolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRunnerPoolRequest.ProtoReflect.Descriptor instead.
 func (*CreateRunnerPoolRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{76}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *CreateRunnerPoolRequest) GetProjectId() string {
@@ -7047,7 +8399,7 @@ type CreateRunnerPoolResponse struct {
 
 func (x *CreateRunnerPoolResponse) Reset() {
 	*x = CreateRunnerPoolResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[77]
+	mi := &file_slipway_v1_runs_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7059,7 +8411,7 @@ func (x *CreateRunnerPoolResponse) String() string {
 func (*CreateRunnerPoolResponse) ProtoMessage() {}
 
 func (x *CreateRunnerPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[77]
+	mi := &file_slipway_v1_runs_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7072,7 +8424,7 @@ func (x *CreateRunnerPoolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRunnerPoolResponse.ProtoReflect.Descriptor instead.
 func (*CreateRunnerPoolResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{77}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *CreateRunnerPoolResponse) GetPool() *RunnerPool {
@@ -7101,7 +8453,7 @@ type UpdateRunnerPoolRequest struct {
 
 func (x *UpdateRunnerPoolRequest) Reset() {
 	*x = UpdateRunnerPoolRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[78]
+	mi := &file_slipway_v1_runs_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7113,7 +8465,7 @@ func (x *UpdateRunnerPoolRequest) String() string {
 func (*UpdateRunnerPoolRequest) ProtoMessage() {}
 
 func (x *UpdateRunnerPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[78]
+	mi := &file_slipway_v1_runs_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7126,7 +8478,7 @@ func (x *UpdateRunnerPoolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRunnerPoolRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRunnerPoolRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{78}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *UpdateRunnerPoolRequest) GetId() string {
@@ -7201,7 +8553,7 @@ type UpdateRunnerPoolResponse struct {
 
 func (x *UpdateRunnerPoolResponse) Reset() {
 	*x = UpdateRunnerPoolResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[79]
+	mi := &file_slipway_v1_runs_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7213,7 +8565,7 @@ func (x *UpdateRunnerPoolResponse) String() string {
 func (*UpdateRunnerPoolResponse) ProtoMessage() {}
 
 func (x *UpdateRunnerPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[79]
+	mi := &file_slipway_v1_runs_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7226,7 +8578,7 @@ func (x *UpdateRunnerPoolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRunnerPoolResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRunnerPoolResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{79}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *UpdateRunnerPoolResponse) GetPool() *RunnerPool {
@@ -7245,7 +8597,7 @@ type DeleteRunnerPoolRequest struct {
 
 func (x *DeleteRunnerPoolRequest) Reset() {
 	*x = DeleteRunnerPoolRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[80]
+	mi := &file_slipway_v1_runs_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7257,7 +8609,7 @@ func (x *DeleteRunnerPoolRequest) String() string {
 func (*DeleteRunnerPoolRequest) ProtoMessage() {}
 
 func (x *DeleteRunnerPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[80]
+	mi := &file_slipway_v1_runs_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7270,7 +8622,7 @@ func (x *DeleteRunnerPoolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRunnerPoolRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRunnerPoolRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{80}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *DeleteRunnerPoolRequest) GetId() string {
@@ -7288,7 +8640,7 @@ type DeleteRunnerPoolResponse struct {
 
 func (x *DeleteRunnerPoolResponse) Reset() {
 	*x = DeleteRunnerPoolResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[81]
+	mi := &file_slipway_v1_runs_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7300,7 +8652,7 @@ func (x *DeleteRunnerPoolResponse) String() string {
 func (*DeleteRunnerPoolResponse) ProtoMessage() {}
 
 func (x *DeleteRunnerPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[81]
+	mi := &file_slipway_v1_runs_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7313,7 +8665,7 @@ func (x *DeleteRunnerPoolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRunnerPoolResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRunnerPoolResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{81}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{99}
 }
 
 type CreateRegistrationTokenRequest struct {
@@ -7328,7 +8680,7 @@ type CreateRegistrationTokenRequest struct {
 
 func (x *CreateRegistrationTokenRequest) Reset() {
 	*x = CreateRegistrationTokenRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[82]
+	mi := &file_slipway_v1_runs_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7340,7 +8692,7 @@ func (x *CreateRegistrationTokenRequest) String() string {
 func (*CreateRegistrationTokenRequest) ProtoMessage() {}
 
 func (x *CreateRegistrationTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[82]
+	mi := &file_slipway_v1_runs_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7353,7 +8705,7 @@ func (x *CreateRegistrationTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRegistrationTokenRequest.ProtoReflect.Descriptor instead.
 func (*CreateRegistrationTokenRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{82}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *CreateRegistrationTokenRequest) GetPoolId() string {
@@ -7397,7 +8749,7 @@ type CreateRegistrationTokenResponse struct {
 
 func (x *CreateRegistrationTokenResponse) Reset() {
 	*x = CreateRegistrationTokenResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[83]
+	mi := &file_slipway_v1_runs_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7409,7 +8761,7 @@ func (x *CreateRegistrationTokenResponse) String() string {
 func (*CreateRegistrationTokenResponse) ProtoMessage() {}
 
 func (x *CreateRegistrationTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[83]
+	mi := &file_slipway_v1_runs_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7422,7 +8774,7 @@ func (x *CreateRegistrationTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRegistrationTokenResponse.ProtoReflect.Descriptor instead.
 func (*CreateRegistrationTokenResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{83}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CreateRegistrationTokenResponse) GetToken() *RegistrationToken {
@@ -7455,7 +8807,7 @@ type ListRegistrationTokensRequest struct {
 
 func (x *ListRegistrationTokensRequest) Reset() {
 	*x = ListRegistrationTokensRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[84]
+	mi := &file_slipway_v1_runs_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7467,7 +8819,7 @@ func (x *ListRegistrationTokensRequest) String() string {
 func (*ListRegistrationTokensRequest) ProtoMessage() {}
 
 func (x *ListRegistrationTokensRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[84]
+	mi := &file_slipway_v1_runs_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7480,7 +8832,7 @@ func (x *ListRegistrationTokensRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegistrationTokensRequest.ProtoReflect.Descriptor instead.
 func (*ListRegistrationTokensRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{84}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *ListRegistrationTokensRequest) GetPoolId() string {
@@ -7499,7 +8851,7 @@ type ListRegistrationTokensResponse struct {
 
 func (x *ListRegistrationTokensResponse) Reset() {
 	*x = ListRegistrationTokensResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[85]
+	mi := &file_slipway_v1_runs_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7511,7 +8863,7 @@ func (x *ListRegistrationTokensResponse) String() string {
 func (*ListRegistrationTokensResponse) ProtoMessage() {}
 
 func (x *ListRegistrationTokensResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[85]
+	mi := &file_slipway_v1_runs_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7524,7 +8876,7 @@ func (x *ListRegistrationTokensResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRegistrationTokensResponse.ProtoReflect.Descriptor instead.
 func (*ListRegistrationTokensResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{85}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *ListRegistrationTokensResponse) GetItems() []*RegistrationToken {
@@ -7543,7 +8895,7 @@ type RevokeRegistrationTokenRequest struct {
 
 func (x *RevokeRegistrationTokenRequest) Reset() {
 	*x = RevokeRegistrationTokenRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[86]
+	mi := &file_slipway_v1_runs_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7555,7 +8907,7 @@ func (x *RevokeRegistrationTokenRequest) String() string {
 func (*RevokeRegistrationTokenRequest) ProtoMessage() {}
 
 func (x *RevokeRegistrationTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[86]
+	mi := &file_slipway_v1_runs_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7568,7 +8920,7 @@ func (x *RevokeRegistrationTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRegistrationTokenRequest.ProtoReflect.Descriptor instead.
 func (*RevokeRegistrationTokenRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{86}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *RevokeRegistrationTokenRequest) GetId() string {
@@ -7586,7 +8938,7 @@ type RevokeRegistrationTokenResponse struct {
 
 func (x *RevokeRegistrationTokenResponse) Reset() {
 	*x = RevokeRegistrationTokenResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[87]
+	mi := &file_slipway_v1_runs_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7598,7 +8950,7 @@ func (x *RevokeRegistrationTokenResponse) String() string {
 func (*RevokeRegistrationTokenResponse) ProtoMessage() {}
 
 func (x *RevokeRegistrationTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[87]
+	mi := &file_slipway_v1_runs_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7611,7 +8963,7 @@ func (x *RevokeRegistrationTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeRegistrationTokenResponse.ProtoReflect.Descriptor instead.
 func (*RevokeRegistrationTokenResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{87}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{105}
 }
 
 type ListRunnersRequest struct {
@@ -7624,7 +8976,7 @@ type ListRunnersRequest struct {
 
 func (x *ListRunnersRequest) Reset() {
 	*x = ListRunnersRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[88]
+	mi := &file_slipway_v1_runs_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7636,7 +8988,7 @@ func (x *ListRunnersRequest) String() string {
 func (*ListRunnersRequest) ProtoMessage() {}
 
 func (x *ListRunnersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[88]
+	mi := &file_slipway_v1_runs_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7649,7 +9001,7 @@ func (x *ListRunnersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunnersRequest.ProtoReflect.Descriptor instead.
 func (*ListRunnersRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{88}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *ListRunnersRequest) GetPoolId() string {
@@ -7676,7 +9028,7 @@ type ListRunnersResponse struct {
 
 func (x *ListRunnersResponse) Reset() {
 	*x = ListRunnersResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[89]
+	mi := &file_slipway_v1_runs_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7688,7 +9040,7 @@ func (x *ListRunnersResponse) String() string {
 func (*ListRunnersResponse) ProtoMessage() {}
 
 func (x *ListRunnersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[89]
+	mi := &file_slipway_v1_runs_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7701,7 +9053,7 @@ func (x *ListRunnersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunnersResponse.ProtoReflect.Descriptor instead.
 func (*ListRunnersResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{89}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *ListRunnersResponse) GetItems() []*Runner {
@@ -7727,7 +9079,7 @@ type GetRunnerRequest struct {
 
 func (x *GetRunnerRequest) Reset() {
 	*x = GetRunnerRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[90]
+	mi := &file_slipway_v1_runs_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7739,7 +9091,7 @@ func (x *GetRunnerRequest) String() string {
 func (*GetRunnerRequest) ProtoMessage() {}
 
 func (x *GetRunnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[90]
+	mi := &file_slipway_v1_runs_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7752,7 +9104,7 @@ func (x *GetRunnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerRequest.ProtoReflect.Descriptor instead.
 func (*GetRunnerRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{90}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *GetRunnerRequest) GetId() string {
@@ -7772,7 +9124,7 @@ type GetRunnerResponse struct {
 
 func (x *GetRunnerResponse) Reset() {
 	*x = GetRunnerResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[91]
+	mi := &file_slipway_v1_runs_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7784,7 +9136,7 @@ func (x *GetRunnerResponse) String() string {
 func (*GetRunnerResponse) ProtoMessage() {}
 
 func (x *GetRunnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[91]
+	mi := &file_slipway_v1_runs_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7797,7 +9149,7 @@ func (x *GetRunnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerResponse.ProtoReflect.Descriptor instead.
 func (*GetRunnerResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{91}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *GetRunnerResponse) GetRunner() *Runner {
@@ -7827,7 +9179,7 @@ type UpdateRunnerRequest struct {
 
 func (x *UpdateRunnerRequest) Reset() {
 	*x = UpdateRunnerRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[92]
+	mi := &file_slipway_v1_runs_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7839,7 +9191,7 @@ func (x *UpdateRunnerRequest) String() string {
 func (*UpdateRunnerRequest) ProtoMessage() {}
 
 func (x *UpdateRunnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[92]
+	mi := &file_slipway_v1_runs_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7852,7 +9204,7 @@ func (x *UpdateRunnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRunnerRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRunnerRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{92}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *UpdateRunnerRequest) GetId() string {
@@ -7899,7 +9251,7 @@ type UpdateRunnerResponse struct {
 
 func (x *UpdateRunnerResponse) Reset() {
 	*x = UpdateRunnerResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[93]
+	mi := &file_slipway_v1_runs_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7911,7 +9263,7 @@ func (x *UpdateRunnerResponse) String() string {
 func (*UpdateRunnerResponse) ProtoMessage() {}
 
 func (x *UpdateRunnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[93]
+	mi := &file_slipway_v1_runs_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7924,7 +9276,7 @@ func (x *UpdateRunnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRunnerResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRunnerResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{93}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *UpdateRunnerResponse) GetRunner() *Runner {
@@ -7943,7 +9295,7 @@ type DeleteRunnerRequest struct {
 
 func (x *DeleteRunnerRequest) Reset() {
 	*x = DeleteRunnerRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[94]
+	mi := &file_slipway_v1_runs_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7955,7 +9307,7 @@ func (x *DeleteRunnerRequest) String() string {
 func (*DeleteRunnerRequest) ProtoMessage() {}
 
 func (x *DeleteRunnerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[94]
+	mi := &file_slipway_v1_runs_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7968,7 +9320,7 @@ func (x *DeleteRunnerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRunnerRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRunnerRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{94}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *DeleteRunnerRequest) GetId() string {
@@ -7986,7 +9338,7 @@ type DeleteRunnerResponse struct {
 
 func (x *DeleteRunnerResponse) Reset() {
 	*x = DeleteRunnerResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[95]
+	mi := &file_slipway_v1_runs_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7998,7 +9350,7 @@ func (x *DeleteRunnerResponse) String() string {
 func (*DeleteRunnerResponse) ProtoMessage() {}
 
 func (x *DeleteRunnerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[95]
+	mi := &file_slipway_v1_runs_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8011,7 +9363,7 @@ func (x *DeleteRunnerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRunnerResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRunnerResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{95}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{113}
 }
 
 type LogLine struct {
@@ -8026,7 +9378,7 @@ type LogLine struct {
 
 func (x *LogLine) Reset() {
 	*x = LogLine{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[96]
+	mi := &file_slipway_v1_runs_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8038,7 +9390,7 @@ func (x *LogLine) String() string {
 func (*LogLine) ProtoMessage() {}
 
 func (x *LogLine) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[96]
+	mi := &file_slipway_v1_runs_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8051,7 +9403,7 @@ func (x *LogLine) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogLine.ProtoReflect.Descriptor instead.
 func (*LogLine) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{96}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *LogLine) GetTs() *timestamppb.Timestamp {
@@ -8097,7 +9449,7 @@ type LogChunk struct {
 
 func (x *LogChunk) Reset() {
 	*x = LogChunk{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[97]
+	mi := &file_slipway_v1_runs_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8109,7 +9461,7 @@ func (x *LogChunk) String() string {
 func (*LogChunk) ProtoMessage() {}
 
 func (x *LogChunk) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[97]
+	mi := &file_slipway_v1_runs_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8122,7 +9474,7 @@ func (x *LogChunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogChunk.ProtoReflect.Descriptor instead.
 func (*LogChunk) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{97}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *LogChunk) GetJobId() string {
@@ -8180,7 +9532,7 @@ type TailRequest struct {
 
 func (x *TailRequest) Reset() {
 	*x = TailRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[98]
+	mi := &file_slipway_v1_runs_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8192,7 +9544,7 @@ func (x *TailRequest) String() string {
 func (*TailRequest) ProtoMessage() {}
 
 func (x *TailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[98]
+	mi := &file_slipway_v1_runs_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8205,7 +9557,7 @@ func (x *TailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TailRequest.ProtoReflect.Descriptor instead.
 func (*TailRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{98}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *TailRequest) GetJobId() string {
@@ -8255,7 +9607,7 @@ type TailResponse struct {
 
 func (x *TailResponse) Reset() {
 	*x = TailResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[99]
+	mi := &file_slipway_v1_runs_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8267,7 +9619,7 @@ func (x *TailResponse) String() string {
 func (*TailResponse) ProtoMessage() {}
 
 func (x *TailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[99]
+	mi := &file_slipway_v1_runs_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8280,7 +9632,7 @@ func (x *TailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TailResponse.ProtoReflect.Descriptor instead.
 func (*TailResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{99}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *TailResponse) GetStepIndex() int32 {
@@ -8324,7 +9676,7 @@ type GetLogsRequest struct {
 
 func (x *GetLogsRequest) Reset() {
 	*x = GetLogsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[100]
+	mi := &file_slipway_v1_runs_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8336,7 +9688,7 @@ func (x *GetLogsRequest) String() string {
 func (*GetLogsRequest) ProtoMessage() {}
 
 func (x *GetLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[100]
+	mi := &file_slipway_v1_runs_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8349,7 +9701,7 @@ func (x *GetLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogsRequest.ProtoReflect.Descriptor instead.
 func (*GetLogsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{100}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *GetLogsRequest) GetJobId() string {
@@ -8398,7 +9750,7 @@ type GetLogsResponse struct {
 
 func (x *GetLogsResponse) Reset() {
 	*x = GetLogsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[101]
+	mi := &file_slipway_v1_runs_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8410,7 +9762,7 @@ func (x *GetLogsResponse) String() string {
 func (*GetLogsResponse) ProtoMessage() {}
 
 func (x *GetLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[101]
+	mi := &file_slipway_v1_runs_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8423,7 +9775,7 @@ func (x *GetLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogsResponse.ProtoReflect.Descriptor instead.
 func (*GetLogsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{101}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *GetLogsResponse) GetLines() []*LogLine {
@@ -8461,7 +9813,7 @@ type SearchLogsRequest struct {
 
 func (x *SearchLogsRequest) Reset() {
 	*x = SearchLogsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[102]
+	mi := &file_slipway_v1_runs_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8473,7 +9825,7 @@ func (x *SearchLogsRequest) String() string {
 func (*SearchLogsRequest) ProtoMessage() {}
 
 func (x *SearchLogsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[102]
+	mi := &file_slipway_v1_runs_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8486,7 +9838,7 @@ func (x *SearchLogsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchLogsRequest.ProtoReflect.Descriptor instead.
 func (*SearchLogsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{102}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *SearchLogsRequest) GetJobId() string {
@@ -8543,7 +9895,7 @@ type LogMatch struct {
 
 func (x *LogMatch) Reset() {
 	*x = LogMatch{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[103]
+	mi := &file_slipway_v1_runs_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8555,7 +9907,7 @@ func (x *LogMatch) String() string {
 func (*LogMatch) ProtoMessage() {}
 
 func (x *LogMatch) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[103]
+	mi := &file_slipway_v1_runs_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8568,7 +9920,7 @@ func (x *LogMatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogMatch.ProtoReflect.Descriptor instead.
 func (*LogMatch) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{103}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *LogMatch) GetStepIndex() int32 {
@@ -8609,7 +9961,7 @@ type SearchLogsResponse struct {
 
 func (x *SearchLogsResponse) Reset() {
 	*x = SearchLogsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[104]
+	mi := &file_slipway_v1_runs_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8621,7 +9973,7 @@ func (x *SearchLogsResponse) String() string {
 func (*SearchLogsResponse) ProtoMessage() {}
 
 func (x *SearchLogsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[104]
+	mi := &file_slipway_v1_runs_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8634,7 +9986,7 @@ func (x *SearchLogsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchLogsResponse.ProtoReflect.Descriptor instead.
 func (*SearchLogsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{104}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *SearchLogsResponse) GetMatches() []*LogMatch {
@@ -8661,7 +10013,7 @@ type GetLogDownloadRequest struct {
 
 func (x *GetLogDownloadRequest) Reset() {
 	*x = GetLogDownloadRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[105]
+	mi := &file_slipway_v1_runs_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8673,7 +10025,7 @@ func (x *GetLogDownloadRequest) String() string {
 func (*GetLogDownloadRequest) ProtoMessage() {}
 
 func (x *GetLogDownloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[105]
+	mi := &file_slipway_v1_runs_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8686,7 +10038,7 @@ func (x *GetLogDownloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogDownloadRequest.ProtoReflect.Descriptor instead.
 func (*GetLogDownloadRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{105}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *GetLogDownloadRequest) GetJobId() string {
@@ -8713,7 +10065,7 @@ type GetLogDownloadResponse struct {
 
 func (x *GetLogDownloadResponse) Reset() {
 	*x = GetLogDownloadResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[106]
+	mi := &file_slipway_v1_runs_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8725,7 +10077,7 @@ func (x *GetLogDownloadResponse) String() string {
 func (*GetLogDownloadResponse) ProtoMessage() {}
 
 func (x *GetLogDownloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[106]
+	mi := &file_slipway_v1_runs_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8738,7 +10090,7 @@ func (x *GetLogDownloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLogDownloadResponse.ProtoReflect.Descriptor instead.
 func (*GetLogDownloadResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{106}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *GetLogDownloadResponse) GetUrl() string {
@@ -8767,7 +10119,7 @@ type ListArtifactsRequest struct {
 
 func (x *ListArtifactsRequest) Reset() {
 	*x = ListArtifactsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[107]
+	mi := &file_slipway_v1_runs_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8779,7 +10131,7 @@ func (x *ListArtifactsRequest) String() string {
 func (*ListArtifactsRequest) ProtoMessage() {}
 
 func (x *ListArtifactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[107]
+	mi := &file_slipway_v1_runs_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8792,7 +10144,7 @@ func (x *ListArtifactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListArtifactsRequest.ProtoReflect.Descriptor instead.
 func (*ListArtifactsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{107}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ListArtifactsRequest) GetRunId() string {
@@ -8833,7 +10185,7 @@ type ListArtifactsResponse struct {
 
 func (x *ListArtifactsResponse) Reset() {
 	*x = ListArtifactsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[108]
+	mi := &file_slipway_v1_runs_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8845,7 +10197,7 @@ func (x *ListArtifactsResponse) String() string {
 func (*ListArtifactsResponse) ProtoMessage() {}
 
 func (x *ListArtifactsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[108]
+	mi := &file_slipway_v1_runs_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8858,7 +10210,7 @@ func (x *ListArtifactsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListArtifactsResponse.ProtoReflect.Descriptor instead.
 func (*ListArtifactsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{108}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ListArtifactsResponse) GetItems() []*RunArtifact {
@@ -8884,7 +10236,7 @@ type GetArtifactRequest struct {
 
 func (x *GetArtifactRequest) Reset() {
 	*x = GetArtifactRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[109]
+	mi := &file_slipway_v1_runs_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8896,7 +10248,7 @@ func (x *GetArtifactRequest) String() string {
 func (*GetArtifactRequest) ProtoMessage() {}
 
 func (x *GetArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[109]
+	mi := &file_slipway_v1_runs_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8909,7 +10261,7 @@ func (x *GetArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactRequest.ProtoReflect.Descriptor instead.
 func (*GetArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{109}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *GetArtifactRequest) GetId() string {
@@ -8928,7 +10280,7 @@ type GetArtifactResponse struct {
 
 func (x *GetArtifactResponse) Reset() {
 	*x = GetArtifactResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[110]
+	mi := &file_slipway_v1_runs_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8940,7 +10292,7 @@ func (x *GetArtifactResponse) String() string {
 func (*GetArtifactResponse) ProtoMessage() {}
 
 func (x *GetArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[110]
+	mi := &file_slipway_v1_runs_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8953,7 +10305,7 @@ func (x *GetArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactResponse.ProtoReflect.Descriptor instead.
 func (*GetArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{110}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *GetArtifactResponse) GetArtifact() *RunArtifact {
@@ -8972,7 +10324,7 @@ type GetArtifactDownloadUrlRequest struct {
 
 func (x *GetArtifactDownloadUrlRequest) Reset() {
 	*x = GetArtifactDownloadUrlRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[111]
+	mi := &file_slipway_v1_runs_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8984,7 +10336,7 @@ func (x *GetArtifactDownloadUrlRequest) String() string {
 func (*GetArtifactDownloadUrlRequest) ProtoMessage() {}
 
 func (x *GetArtifactDownloadUrlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[111]
+	mi := &file_slipway_v1_runs_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8997,7 +10349,7 @@ func (x *GetArtifactDownloadUrlRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactDownloadUrlRequest.ProtoReflect.Descriptor instead.
 func (*GetArtifactDownloadUrlRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{111}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *GetArtifactDownloadUrlRequest) GetId() string {
@@ -9017,7 +10369,7 @@ type GetArtifactDownloadUrlResponse struct {
 
 func (x *GetArtifactDownloadUrlResponse) Reset() {
 	*x = GetArtifactDownloadUrlResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[112]
+	mi := &file_slipway_v1_runs_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9029,7 +10381,7 @@ func (x *GetArtifactDownloadUrlResponse) String() string {
 func (*GetArtifactDownloadUrlResponse) ProtoMessage() {}
 
 func (x *GetArtifactDownloadUrlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[112]
+	mi := &file_slipway_v1_runs_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9042,7 +10394,7 @@ func (x *GetArtifactDownloadUrlResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactDownloadUrlResponse.ProtoReflect.Descriptor instead.
 func (*GetArtifactDownloadUrlResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{112}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *GetArtifactDownloadUrlResponse) GetUrl() string {
@@ -9068,7 +10420,7 @@ type DeleteArtifactRequest struct {
 
 func (x *DeleteArtifactRequest) Reset() {
 	*x = DeleteArtifactRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[113]
+	mi := &file_slipway_v1_runs_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9080,7 +10432,7 @@ func (x *DeleteArtifactRequest) String() string {
 func (*DeleteArtifactRequest) ProtoMessage() {}
 
 func (x *DeleteArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[113]
+	mi := &file_slipway_v1_runs_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9093,7 +10445,7 @@ func (x *DeleteArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteArtifactRequest.ProtoReflect.Descriptor instead.
 func (*DeleteArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{113}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *DeleteArtifactRequest) GetId() string {
@@ -9111,7 +10463,7 @@ type DeleteArtifactResponse struct {
 
 func (x *DeleteArtifactResponse) Reset() {
 	*x = DeleteArtifactResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[114]
+	mi := &file_slipway_v1_runs_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9123,7 +10475,7 @@ func (x *DeleteArtifactResponse) String() string {
 func (*DeleteArtifactResponse) ProtoMessage() {}
 
 func (x *DeleteArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[114]
+	mi := &file_slipway_v1_runs_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9136,7 +10488,7 @@ func (x *DeleteArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteArtifactResponse.ProtoReflect.Descriptor instead.
 func (*DeleteArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{114}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{132}
 }
 
 type ListCacheEntriesRequest struct {
@@ -9149,7 +10501,7 @@ type ListCacheEntriesRequest struct {
 
 func (x *ListCacheEntriesRequest) Reset() {
 	*x = ListCacheEntriesRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[115]
+	mi := &file_slipway_v1_runs_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9161,7 +10513,7 @@ func (x *ListCacheEntriesRequest) String() string {
 func (*ListCacheEntriesRequest) ProtoMessage() {}
 
 func (x *ListCacheEntriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[115]
+	mi := &file_slipway_v1_runs_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9174,7 +10526,7 @@ func (x *ListCacheEntriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCacheEntriesRequest.ProtoReflect.Descriptor instead.
 func (*ListCacheEntriesRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{115}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *ListCacheEntriesRequest) GetProjectId() string {
@@ -9201,7 +10553,7 @@ type ListCacheEntriesResponse struct {
 
 func (x *ListCacheEntriesResponse) Reset() {
 	*x = ListCacheEntriesResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[116]
+	mi := &file_slipway_v1_runs_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9213,7 +10565,7 @@ func (x *ListCacheEntriesResponse) String() string {
 func (*ListCacheEntriesResponse) ProtoMessage() {}
 
 func (x *ListCacheEntriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[116]
+	mi := &file_slipway_v1_runs_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9226,7 +10578,7 @@ func (x *ListCacheEntriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCacheEntriesResponse.ProtoReflect.Descriptor instead.
 func (*ListCacheEntriesResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{116}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *ListCacheEntriesResponse) GetItems() []*CacheEntry {
@@ -9252,7 +10604,7 @@ type DeleteCacheEntryRequest struct {
 
 func (x *DeleteCacheEntryRequest) Reset() {
 	*x = DeleteCacheEntryRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[117]
+	mi := &file_slipway_v1_runs_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9264,7 +10616,7 @@ func (x *DeleteCacheEntryRequest) String() string {
 func (*DeleteCacheEntryRequest) ProtoMessage() {}
 
 func (x *DeleteCacheEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[117]
+	mi := &file_slipway_v1_runs_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9277,7 +10629,7 @@ func (x *DeleteCacheEntryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCacheEntryRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCacheEntryRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{117}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *DeleteCacheEntryRequest) GetId() string {
@@ -9295,7 +10647,7 @@ type DeleteCacheEntryResponse struct {
 
 func (x *DeleteCacheEntryResponse) Reset() {
 	*x = DeleteCacheEntryResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[118]
+	mi := &file_slipway_v1_runs_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9307,7 +10659,7 @@ func (x *DeleteCacheEntryResponse) String() string {
 func (*DeleteCacheEntryResponse) ProtoMessage() {}
 
 func (x *DeleteCacheEntryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[118]
+	mi := &file_slipway_v1_runs_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9320,7 +10672,7 @@ func (x *DeleteCacheEntryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCacheEntryResponse.ProtoReflect.Descriptor instead.
 func (*DeleteCacheEntryResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{118}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{136}
 }
 
 type DeregisterRequest struct {
@@ -9331,7 +10683,7 @@ type DeregisterRequest struct {
 
 func (x *DeregisterRequest) Reset() {
 	*x = DeregisterRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[119]
+	mi := &file_slipway_v1_runs_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9343,7 +10695,7 @@ func (x *DeregisterRequest) String() string {
 func (*DeregisterRequest) ProtoMessage() {}
 
 func (x *DeregisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[119]
+	mi := &file_slipway_v1_runs_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9356,7 +10708,7 @@ func (x *DeregisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeregisterRequest.ProtoReflect.Descriptor instead.
 func (*DeregisterRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{119}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{137}
 }
 
 type DeregisterResponse struct {
@@ -9367,7 +10719,7 @@ type DeregisterResponse struct {
 
 func (x *DeregisterResponse) Reset() {
 	*x = DeregisterResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[120]
+	mi := &file_slipway_v1_runs_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9379,7 +10731,7 @@ func (x *DeregisterResponse) String() string {
 func (*DeregisterResponse) ProtoMessage() {}
 
 func (x *DeregisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[120]
+	mi := &file_slipway_v1_runs_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9392,7 +10744,7 @@ func (x *DeregisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeregisterResponse.ProtoReflect.Descriptor instead.
 func (*DeregisterResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{120}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{138}
 }
 
 // GetRunnerDownloadRequest asks for the runner build to run: always the control plane's own version.
@@ -9406,7 +10758,7 @@ type GetRunnerDownloadRequest struct {
 
 func (x *GetRunnerDownloadRequest) Reset() {
 	*x = GetRunnerDownloadRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[121]
+	mi := &file_slipway_v1_runs_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9418,7 +10770,7 @@ func (x *GetRunnerDownloadRequest) String() string {
 func (*GetRunnerDownloadRequest) ProtoMessage() {}
 
 func (x *GetRunnerDownloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[121]
+	mi := &file_slipway_v1_runs_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9431,7 +10783,7 @@ func (x *GetRunnerDownloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerDownloadRequest.ProtoReflect.Descriptor instead.
 func (*GetRunnerDownloadRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{121}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *GetRunnerDownloadRequest) GetOs() string {
@@ -9460,7 +10812,7 @@ type GetRunnerDownloadResponse struct {
 
 func (x *GetRunnerDownloadResponse) Reset() {
 	*x = GetRunnerDownloadResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[122]
+	mi := &file_slipway_v1_runs_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9472,7 +10824,7 @@ func (x *GetRunnerDownloadResponse) String() string {
 func (*GetRunnerDownloadResponse) ProtoMessage() {}
 
 func (x *GetRunnerDownloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[122]
+	mi := &file_slipway_v1_runs_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9485,7 +10837,7 @@ func (x *GetRunnerDownloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunnerDownloadResponse.ProtoReflect.Descriptor instead.
 func (*GetRunnerDownloadResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{122}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *GetRunnerDownloadResponse) GetVersion() string {
@@ -9536,7 +10888,7 @@ type RegisterRequest struct {
 
 func (x *RegisterRequest) Reset() {
 	*x = RegisterRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[123]
+	mi := &file_slipway_v1_runs_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9548,7 +10900,7 @@ func (x *RegisterRequest) String() string {
 func (*RegisterRequest) ProtoMessage() {}
 
 func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[123]
+	mi := &file_slipway_v1_runs_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9561,7 +10913,7 @@ func (x *RegisterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterRequest.ProtoReflect.Descriptor instead.
 func (*RegisterRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{123}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *RegisterRequest) GetRegistrationToken() string {
@@ -9640,7 +10992,7 @@ type RegisterResponse struct {
 
 func (x *RegisterResponse) Reset() {
 	*x = RegisterResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[124]
+	mi := &file_slipway_v1_runs_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9652,7 +11004,7 @@ func (x *RegisterResponse) String() string {
 func (*RegisterResponse) ProtoMessage() {}
 
 func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[124]
+	mi := &file_slipway_v1_runs_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9665,7 +11017,7 @@ func (x *RegisterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterResponse.ProtoReflect.Descriptor instead.
 func (*RegisterResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{124}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *RegisterResponse) GetRunnerId() string {
@@ -9714,7 +11066,7 @@ type JobRef struct {
 
 func (x *JobRef) Reset() {
 	*x = JobRef{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[125]
+	mi := &file_slipway_v1_runs_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9726,7 +11078,7 @@ func (x *JobRef) String() string {
 func (*JobRef) ProtoMessage() {}
 
 func (x *JobRef) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[125]
+	mi := &file_slipway_v1_runs_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9739,7 +11091,7 @@ func (x *JobRef) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobRef.ProtoReflect.Descriptor instead.
 func (*JobRef) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{125}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *JobRef) GetJobId() string {
@@ -9767,6 +11119,8 @@ type ConnectRequest struct {
 	//	*ConnectRequest_LogChunk
 	//	*ConnectRequest_Result
 	//	*ConnectRequest_Rejected
+	//	*ConnectRequest_Telemetry
+	//	*ConnectRequest_DebugFrame
 	Msg           isConnectRequest_Msg `protobuf_oneof:"msg"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -9774,7 +11128,7 @@ type ConnectRequest struct {
 
 func (x *ConnectRequest) Reset() {
 	*x = ConnectRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[126]
+	mi := &file_slipway_v1_runs_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9786,7 +11140,7 @@ func (x *ConnectRequest) String() string {
 func (*ConnectRequest) ProtoMessage() {}
 
 func (x *ConnectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[126]
+	mi := &file_slipway_v1_runs_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9799,7 +11153,7 @@ func (x *ConnectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectRequest.ProtoReflect.Descriptor instead.
 func (*ConnectRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{126}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *ConnectRequest) GetMsg() isConnectRequest_Msg {
@@ -9872,6 +11226,24 @@ func (x *ConnectRequest) GetRejected() *JobRejected {
 	return nil
 }
 
+func (x *ConnectRequest) GetTelemetry() *JobTelemetryBatch {
+	if x != nil {
+		if x, ok := x.Msg.(*ConnectRequest_Telemetry); ok {
+			return x.Telemetry
+		}
+	}
+	return nil
+}
+
+func (x *ConnectRequest) GetDebugFrame() *DebugTerminalFrame {
+	if x != nil {
+		if x, ok := x.Msg.(*ConnectRequest_DebugFrame); ok {
+			return x.DebugFrame
+		}
+	}
+	return nil
+}
+
 type isConnectRequest_Msg interface {
 	isConnectRequest_Msg()
 }
@@ -9904,6 +11276,14 @@ type ConnectRequest_Rejected struct {
 	Rejected *JobRejected `protobuf:"bytes,7,opt,name=rejected,proto3,oneof"`
 }
 
+type ConnectRequest_Telemetry struct {
+	Telemetry *JobTelemetryBatch `protobuf:"bytes,8,opt,name=telemetry,proto3,oneof"`
+}
+
+type ConnectRequest_DebugFrame struct {
+	DebugFrame *DebugTerminalFrame `protobuf:"bytes,9,opt,name=debug_frame,json=debugFrame,proto3,oneof"`
+}
+
 func (*ConnectRequest_Hello) isConnectRequest_Msg() {}
 
 func (*ConnectRequest_Heartbeat) isConnectRequest_Msg() {}
@@ -9918,6 +11298,10 @@ func (*ConnectRequest_Result) isConnectRequest_Msg() {}
 
 func (*ConnectRequest_Rejected) isConnectRequest_Msg() {}
 
+func (*ConnectRequest_Telemetry) isConnectRequest_Msg() {}
+
+func (*ConnectRequest_DebugFrame) isConnectRequest_Msg() {}
+
 // JobRejected refuses an assignment the runner cannot take. The server requeues the job at once, without consuming a
 // retry. A runner that does not send it falls back to lease expiry.
 type JobRejected struct {
@@ -9930,7 +11314,7 @@ type JobRejected struct {
 
 func (x *JobRejected) Reset() {
 	*x = JobRejected{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[127]
+	mi := &file_slipway_v1_runs_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9942,7 +11326,7 @@ func (x *JobRejected) String() string {
 func (*JobRejected) ProtoMessage() {}
 
 func (x *JobRejected) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[127]
+	mi := &file_slipway_v1_runs_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9955,7 +11339,7 @@ func (x *JobRejected) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobRejected.ProtoReflect.Descriptor instead.
 func (*JobRejected) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{127}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *JobRejected) GetJob() *JobRef {
@@ -9986,7 +11370,7 @@ type Hello struct {
 
 func (x *Hello) Reset() {
 	*x = Hello{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[128]
+	mi := &file_slipway_v1_runs_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9998,7 +11382,7 @@ func (x *Hello) String() string {
 func (*Hello) ProtoMessage() {}
 
 func (x *Hello) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[128]
+	mi := &file_slipway_v1_runs_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10011,7 +11395,7 @@ func (x *Hello) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Hello.ProtoReflect.Descriptor instead.
 func (*Hello) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{128}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *Hello) GetRunnerToken() string {
@@ -10071,7 +11455,7 @@ type Heartbeat struct {
 
 func (x *Heartbeat) Reset() {
 	*x = Heartbeat{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[129]
+	mi := &file_slipway_v1_runs_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10083,7 +11467,7 @@ func (x *Heartbeat) String() string {
 func (*Heartbeat) ProtoMessage() {}
 
 func (x *Heartbeat) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[129]
+	mi := &file_slipway_v1_runs_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10096,7 +11480,7 @@ func (x *Heartbeat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Heartbeat.ProtoReflect.Descriptor instead.
 func (*Heartbeat) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{129}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *Heartbeat) GetRunning() []*JobRef {
@@ -10143,7 +11527,7 @@ type JobAccepted struct {
 
 func (x *JobAccepted) Reset() {
 	*x = JobAccepted{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[130]
+	mi := &file_slipway_v1_runs_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10155,7 +11539,7 @@ func (x *JobAccepted) String() string {
 func (*JobAccepted) ProtoMessage() {}
 
 func (x *JobAccepted) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[130]
+	mi := &file_slipway_v1_runs_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10168,7 +11552,7 @@ func (x *JobAccepted) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobAccepted.ProtoReflect.Descriptor instead.
 func (*JobAccepted) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{130}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *JobAccepted) GetJob() *JobRef {
@@ -10194,7 +11578,7 @@ type StepUpdate struct {
 
 func (x *StepUpdate) Reset() {
 	*x = StepUpdate{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[131]
+	mi := &file_slipway_v1_runs_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10206,7 +11590,7 @@ func (x *StepUpdate) String() string {
 func (*StepUpdate) ProtoMessage() {}
 
 func (x *StepUpdate) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[131]
+	mi := &file_slipway_v1_runs_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10219,7 +11603,7 @@ func (x *StepUpdate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StepUpdate.ProtoReflect.Descriptor instead.
 func (*StepUpdate) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{131}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *StepUpdate) GetJob() *JobRef {
@@ -10290,7 +11674,7 @@ type JobResult struct {
 
 func (x *JobResult) Reset() {
 	*x = JobResult{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[132]
+	mi := &file_slipway_v1_runs_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10302,7 +11686,7 @@ func (x *JobResult) String() string {
 func (*JobResult) ProtoMessage() {}
 
 func (x *JobResult) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[132]
+	mi := &file_slipway_v1_runs_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10315,7 +11699,7 @@ func (x *JobResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobResult.ProtoReflect.Descriptor instead.
 func (*JobResult) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{132}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *JobResult) GetJob() *JobRef {
@@ -10358,6 +11742,7 @@ type ConnectResponse struct {
 	//	*ConnectResponse_Drain
 	//	*ConnectResponse_JobAck
 	//	*ConnectResponse_Pong
+	//	*ConnectResponse_DebugFrame
 	Msg           isConnectResponse_Msg `protobuf_oneof:"msg"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -10365,7 +11750,7 @@ type ConnectResponse struct {
 
 func (x *ConnectResponse) Reset() {
 	*x = ConnectResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[133]
+	mi := &file_slipway_v1_runs_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10377,7 +11762,7 @@ func (x *ConnectResponse) String() string {
 func (*ConnectResponse) ProtoMessage() {}
 
 func (x *ConnectResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[133]
+	mi := &file_slipway_v1_runs_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10390,7 +11775,7 @@ func (x *ConnectResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConnectResponse.ProtoReflect.Descriptor instead.
 func (*ConnectResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{133}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *ConnectResponse) GetMsg() isConnectResponse_Msg {
@@ -10472,6 +11857,15 @@ func (x *ConnectResponse) GetPong() *Pong {
 	return nil
 }
 
+func (x *ConnectResponse) GetDebugFrame() *DebugTerminalFrame {
+	if x != nil {
+		if x, ok := x.Msg.(*ConnectResponse_DebugFrame); ok {
+			return x.DebugFrame
+		}
+	}
+	return nil
+}
+
 type isConnectResponse_Msg interface {
 	isConnectResponse_Msg()
 }
@@ -10508,6 +11902,10 @@ type ConnectResponse_Pong struct {
 	Pong *Pong `protobuf:"bytes,8,opt,name=pong,proto3,oneof"`
 }
 
+type ConnectResponse_DebugFrame struct {
+	DebugFrame *DebugTerminalFrame `protobuf:"bytes,9,opt,name=debug_frame,json=debugFrame,proto3,oneof"`
+}
+
 func (*ConnectResponse_Welcome) isConnectResponse_Msg() {}
 
 func (*ConnectResponse_Assignment) isConnectResponse_Msg() {}
@@ -10523,6 +11921,8 @@ func (*ConnectResponse_Drain) isConnectResponse_Msg() {}
 func (*ConnectResponse_JobAck) isConnectResponse_Msg() {}
 
 func (*ConnectResponse_Pong) isConnectResponse_Msg() {}
+
+func (*ConnectResponse_DebugFrame) isConnectResponse_Msg() {}
 
 type Welcome struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
@@ -10548,7 +11948,7 @@ type Welcome struct {
 
 func (x *Welcome) Reset() {
 	*x = Welcome{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[134]
+	mi := &file_slipway_v1_runs_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10560,7 +11960,7 @@ func (x *Welcome) String() string {
 func (*Welcome) ProtoMessage() {}
 
 func (x *Welcome) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[134]
+	mi := &file_slipway_v1_runs_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10573,7 +11973,7 @@ func (x *Welcome) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Welcome.ProtoReflect.Descriptor instead.
 func (*Welcome) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{134}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *Welcome) GetRunnerId() string {
@@ -10676,13 +12076,14 @@ type JobAssignment struct {
 	// only SLIPWAY_RUN_ATTEMPT in env, because a job's own env can shadow that variable on the runner. 0 from a control
 	// plane older than this field: the runner reads the server's env instead.
 	RunAttempt    int32 `protobuf:"varint,29,opt,name=run_attempt,json=runAttempt,proto3" json:"run_attempt,omitempty"`
+	DebugHold     bool  `protobuf:"varint,30,opt,name=debug_hold,json=debugHold,proto3" json:"debug_hold,omitempty"` // hold failed job environment open for interactive `slipway debug`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *JobAssignment) Reset() {
 	*x = JobAssignment{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[135]
+	mi := &file_slipway_v1_runs_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10694,7 +12095,7 @@ func (x *JobAssignment) String() string {
 func (*JobAssignment) ProtoMessage() {}
 
 func (x *JobAssignment) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[135]
+	mi := &file_slipway_v1_runs_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10707,7 +12108,7 @@ func (x *JobAssignment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobAssignment.ProtoReflect.Descriptor instead.
 func (*JobAssignment) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{135}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *JobAssignment) GetJob() *JobRef {
@@ -10913,6 +12314,13 @@ func (x *JobAssignment) GetRunAttempt() int32 {
 	return 0
 }
 
+func (x *JobAssignment) GetDebugHold() bool {
+	if x != nil {
+		return x.DebugHold
+	}
+	return false
+}
+
 type CancelJob struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	Job    *JobRef                `protobuf:"bytes,1,opt,name=job,proto3" json:"job,omitempty"`
@@ -10928,7 +12336,7 @@ type CancelJob struct {
 
 func (x *CancelJob) Reset() {
 	*x = CancelJob{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[136]
+	mi := &file_slipway_v1_runs_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10940,7 +12348,7 @@ func (x *CancelJob) String() string {
 func (*CancelJob) ProtoMessage() {}
 
 func (x *CancelJob) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[136]
+	mi := &file_slipway_v1_runs_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10953,7 +12361,7 @@ func (x *CancelJob) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelJob.ProtoReflect.Descriptor instead.
 func (*CancelJob) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{136}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *CancelJob) GetJob() *JobRef {
@@ -10995,7 +12403,7 @@ type LogAck struct {
 
 func (x *LogAck) Reset() {
 	*x = LogAck{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[137]
+	mi := &file_slipway_v1_runs_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11007,7 +12415,7 @@ func (x *LogAck) String() string {
 func (*LogAck) ProtoMessage() {}
 
 func (x *LogAck) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[137]
+	mi := &file_slipway_v1_runs_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11020,7 +12428,7 @@ func (x *LogAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogAck.ProtoReflect.Descriptor instead.
 func (*LogAck) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{137}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *LogAck) GetJob() *JobRef {
@@ -11060,7 +12468,7 @@ type ServerError struct {
 
 func (x *ServerError) Reset() {
 	*x = ServerError{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[138]
+	mi := &file_slipway_v1_runs_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11072,7 +12480,7 @@ func (x *ServerError) String() string {
 func (*ServerError) ProtoMessage() {}
 
 func (x *ServerError) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[138]
+	mi := &file_slipway_v1_runs_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11085,7 +12493,7 @@ func (x *ServerError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerError.ProtoReflect.Descriptor instead.
 func (*ServerError) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{138}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *ServerError) GetCode() string {
@@ -11138,7 +12546,7 @@ type Drain struct {
 
 func (x *Drain) Reset() {
 	*x = Drain{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[139]
+	mi := &file_slipway_v1_runs_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11150,7 +12558,7 @@ func (x *Drain) String() string {
 func (*Drain) ProtoMessage() {}
 
 func (x *Drain) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[139]
+	mi := &file_slipway_v1_runs_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11163,7 +12571,7 @@ func (x *Drain) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Drain.ProtoReflect.Descriptor instead.
 func (*Drain) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{139}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{157}
 }
 
 // JobAck confirms that a job-critical report (accepted, step update, result) was recorded, or that the server holds
@@ -11180,7 +12588,7 @@ type JobAck struct {
 
 func (x *JobAck) Reset() {
 	*x = JobAck{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[140]
+	mi := &file_slipway_v1_runs_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11192,7 +12600,7 @@ func (x *JobAck) String() string {
 func (*JobAck) ProtoMessage() {}
 
 func (x *JobAck) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[140]
+	mi := &file_slipway_v1_runs_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11205,7 +12613,7 @@ func (x *JobAck) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use JobAck.ProtoReflect.Descriptor instead.
 func (*JobAck) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{140}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *JobAck) GetJob() *JobRef {
@@ -11247,7 +12655,7 @@ type Pong struct {
 
 func (x *Pong) Reset() {
 	*x = Pong{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[141]
+	mi := &file_slipway_v1_runs_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11259,7 +12667,7 @@ func (x *Pong) String() string {
 func (*Pong) ProtoMessage() {}
 
 func (x *Pong) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[141]
+	mi := &file_slipway_v1_runs_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11272,7 +12680,7 @@ func (x *Pong) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pong.ProtoReflect.Descriptor instead.
 func (*Pong) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{141}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *Pong) GetNonce() string {
@@ -11302,7 +12710,7 @@ type CreateArtifactRequest struct {
 
 func (x *CreateArtifactRequest) Reset() {
 	*x = CreateArtifactRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[142]
+	mi := &file_slipway_v1_runs_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11314,7 +12722,7 @@ func (x *CreateArtifactRequest) String() string {
 func (*CreateArtifactRequest) ProtoMessage() {}
 
 func (x *CreateArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[142]
+	mi := &file_slipway_v1_runs_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11327,7 +12735,7 @@ func (x *CreateArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateArtifactRequest.ProtoReflect.Descriptor instead.
 func (*CreateArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{142}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *CreateArtifactRequest) GetJob() *JobRef {
@@ -11377,7 +12785,7 @@ type CreateArtifactResponse struct {
 
 func (x *CreateArtifactResponse) Reset() {
 	*x = CreateArtifactResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[143]
+	mi := &file_slipway_v1_runs_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11389,7 +12797,7 @@ func (x *CreateArtifactResponse) String() string {
 func (*CreateArtifactResponse) ProtoMessage() {}
 
 func (x *CreateArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[143]
+	mi := &file_slipway_v1_runs_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11402,7 +12810,7 @@ func (x *CreateArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateArtifactResponse.ProtoReflect.Descriptor instead.
 func (*CreateArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{143}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *CreateArtifactResponse) GetArtifactId() string {
@@ -11445,7 +12853,7 @@ type FinalizeArtifactRequest struct {
 
 func (x *FinalizeArtifactRequest) Reset() {
 	*x = FinalizeArtifactRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[144]
+	mi := &file_slipway_v1_runs_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11457,7 +12865,7 @@ func (x *FinalizeArtifactRequest) String() string {
 func (*FinalizeArtifactRequest) ProtoMessage() {}
 
 func (x *FinalizeArtifactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[144]
+	mi := &file_slipway_v1_runs_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11470,7 +12878,7 @@ func (x *FinalizeArtifactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizeArtifactRequest.ProtoReflect.Descriptor instead.
 func (*FinalizeArtifactRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{144}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *FinalizeArtifactRequest) GetJob() *JobRef {
@@ -11510,7 +12918,7 @@ type FinalizeArtifactResponse struct {
 
 func (x *FinalizeArtifactResponse) Reset() {
 	*x = FinalizeArtifactResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[145]
+	mi := &file_slipway_v1_runs_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11522,7 +12930,7 @@ func (x *FinalizeArtifactResponse) String() string {
 func (*FinalizeArtifactResponse) ProtoMessage() {}
 
 func (x *FinalizeArtifactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[145]
+	mi := &file_slipway_v1_runs_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11535,7 +12943,7 @@ func (x *FinalizeArtifactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FinalizeArtifactResponse.ProtoReflect.Descriptor instead.
 func (*FinalizeArtifactResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{145}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *FinalizeArtifactResponse) GetArtifact() *RunArtifact {
@@ -11557,7 +12965,7 @@ type GetArtifactDownloadRequest struct {
 
 func (x *GetArtifactDownloadRequest) Reset() {
 	*x = GetArtifactDownloadRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[146]
+	mi := &file_slipway_v1_runs_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11569,7 +12977,7 @@ func (x *GetArtifactDownloadRequest) String() string {
 func (*GetArtifactDownloadRequest) ProtoMessage() {}
 
 func (x *GetArtifactDownloadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[146]
+	mi := &file_slipway_v1_runs_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11582,7 +12990,7 @@ func (x *GetArtifactDownloadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactDownloadRequest.ProtoReflect.Descriptor instead.
 func (*GetArtifactDownloadRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{146}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *GetArtifactDownloadRequest) GetJob() *JobRef {
@@ -11626,7 +13034,7 @@ type GetArtifactDownloadResponse struct {
 
 func (x *GetArtifactDownloadResponse) Reset() {
 	*x = GetArtifactDownloadResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[147]
+	mi := &file_slipway_v1_runs_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11638,7 +13046,7 @@ func (x *GetArtifactDownloadResponse) String() string {
 func (*GetArtifactDownloadResponse) ProtoMessage() {}
 
 func (x *GetArtifactDownloadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[147]
+	mi := &file_slipway_v1_runs_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11651,7 +13059,7 @@ func (x *GetArtifactDownloadResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetArtifactDownloadResponse.ProtoReflect.Descriptor instead.
 func (*GetArtifactDownloadResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{147}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *GetArtifactDownloadResponse) GetArtifactId() string {
@@ -11701,7 +13109,7 @@ type ListRunArtifactsRequest struct {
 
 func (x *ListRunArtifactsRequest) Reset() {
 	*x = ListRunArtifactsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[148]
+	mi := &file_slipway_v1_runs_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11713,7 +13121,7 @@ func (x *ListRunArtifactsRequest) String() string {
 func (*ListRunArtifactsRequest) ProtoMessage() {}
 
 func (x *ListRunArtifactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[148]
+	mi := &file_slipway_v1_runs_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11726,7 +13134,7 @@ func (x *ListRunArtifactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunArtifactsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunArtifactsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{148}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *ListRunArtifactsRequest) GetJob() *JobRef {
@@ -11767,7 +13175,7 @@ type ListRunArtifactsResponse struct {
 
 func (x *ListRunArtifactsResponse) Reset() {
 	*x = ListRunArtifactsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[149]
+	mi := &file_slipway_v1_runs_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11779,7 +13187,7 @@ func (x *ListRunArtifactsResponse) String() string {
 func (*ListRunArtifactsResponse) ProtoMessage() {}
 
 func (x *ListRunArtifactsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[149]
+	mi := &file_slipway_v1_runs_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11792,7 +13200,7 @@ func (x *ListRunArtifactsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunArtifactsResponse.ProtoReflect.Descriptor instead.
 func (*ListRunArtifactsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{149}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *ListRunArtifactsResponse) GetItems() []*RunArtifactDownload {
@@ -11824,7 +13232,7 @@ type RunArtifactDownload struct {
 
 func (x *RunArtifactDownload) Reset() {
 	*x = RunArtifactDownload{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[150]
+	mi := &file_slipway_v1_runs_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11836,7 +13244,7 @@ func (x *RunArtifactDownload) String() string {
 func (*RunArtifactDownload) ProtoMessage() {}
 
 func (x *RunArtifactDownload) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[150]
+	mi := &file_slipway_v1_runs_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11849,7 +13257,7 @@ func (x *RunArtifactDownload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunArtifactDownload.ProtoReflect.Descriptor instead.
 func (*RunArtifactDownload) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{150}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *RunArtifactDownload) GetArtifactId() string {
@@ -11907,7 +13315,7 @@ type LookupCacheRequest struct {
 
 func (x *LookupCacheRequest) Reset() {
 	*x = LookupCacheRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[151]
+	mi := &file_slipway_v1_runs_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11919,7 +13327,7 @@ func (x *LookupCacheRequest) String() string {
 func (*LookupCacheRequest) ProtoMessage() {}
 
 func (x *LookupCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[151]
+	mi := &file_slipway_v1_runs_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11932,7 +13340,7 @@ func (x *LookupCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupCacheRequest.ProtoReflect.Descriptor instead.
 func (*LookupCacheRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{151}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *LookupCacheRequest) GetJob() *JobRef {
@@ -11984,7 +13392,7 @@ type LookupCacheResponse struct {
 
 func (x *LookupCacheResponse) Reset() {
 	*x = LookupCacheResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[152]
+	mi := &file_slipway_v1_runs_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11996,7 +13404,7 @@ func (x *LookupCacheResponse) String() string {
 func (*LookupCacheResponse) ProtoMessage() {}
 
 func (x *LookupCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[152]
+	mi := &file_slipway_v1_runs_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12009,7 +13417,7 @@ func (x *LookupCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LookupCacheResponse.ProtoReflect.Descriptor instead.
 func (*LookupCacheResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{152}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *LookupCacheResponse) GetHit() bool {
@@ -12067,7 +13475,7 @@ type ReserveCacheRequest struct {
 
 func (x *ReserveCacheRequest) Reset() {
 	*x = ReserveCacheRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[153]
+	mi := &file_slipway_v1_runs_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12079,7 +13487,7 @@ func (x *ReserveCacheRequest) String() string {
 func (*ReserveCacheRequest) ProtoMessage() {}
 
 func (x *ReserveCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[153]
+	mi := &file_slipway_v1_runs_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12092,7 +13500,7 @@ func (x *ReserveCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveCacheRequest.ProtoReflect.Descriptor instead.
 func (*ReserveCacheRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{153}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *ReserveCacheRequest) GetJob() *JobRef {
@@ -12143,7 +13551,7 @@ type ReserveCacheResponse struct {
 
 func (x *ReserveCacheResponse) Reset() {
 	*x = ReserveCacheResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[154]
+	mi := &file_slipway_v1_runs_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12155,7 +13563,7 @@ func (x *ReserveCacheResponse) String() string {
 func (*ReserveCacheResponse) ProtoMessage() {}
 
 func (x *ReserveCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[154]
+	mi := &file_slipway_v1_runs_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12168,7 +13576,7 @@ func (x *ReserveCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReserveCacheResponse.ProtoReflect.Descriptor instead.
 func (*ReserveCacheResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{154}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *ReserveCacheResponse) GetAlreadyExists() bool {
@@ -12218,7 +13626,7 @@ type CommitCacheRequest struct {
 
 func (x *CommitCacheRequest) Reset() {
 	*x = CommitCacheRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[155]
+	mi := &file_slipway_v1_runs_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12230,7 +13638,7 @@ func (x *CommitCacheRequest) String() string {
 func (*CommitCacheRequest) ProtoMessage() {}
 
 func (x *CommitCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[155]
+	mi := &file_slipway_v1_runs_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12243,7 +13651,7 @@ func (x *CommitCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitCacheRequest.ProtoReflect.Descriptor instead.
 func (*CommitCacheRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{155}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *CommitCacheRequest) GetJob() *JobRef {
@@ -12283,7 +13691,7 @@ type CommitCacheResponse struct {
 
 func (x *CommitCacheResponse) Reset() {
 	*x = CommitCacheResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[156]
+	mi := &file_slipway_v1_runs_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12295,7 +13703,7 @@ func (x *CommitCacheResponse) String() string {
 func (*CommitCacheResponse) ProtoMessage() {}
 
 func (x *CommitCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[156]
+	mi := &file_slipway_v1_runs_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12308,7 +13716,7 @@ func (x *CommitCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitCacheResponse.ProtoReflect.Descriptor instead.
 func (*CommitCacheResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{156}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *CommitCacheResponse) GetEntry() *CacheEntry {
@@ -12330,7 +13738,7 @@ type UploadTestReportRequest struct {
 
 func (x *UploadTestReportRequest) Reset() {
 	*x = UploadTestReportRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[157]
+	mi := &file_slipway_v1_runs_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12342,7 +13750,7 @@ func (x *UploadTestReportRequest) String() string {
 func (*UploadTestReportRequest) ProtoMessage() {}
 
 func (x *UploadTestReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[157]
+	mi := &file_slipway_v1_runs_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12355,7 +13763,7 @@ func (x *UploadTestReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTestReportRequest.ProtoReflect.Descriptor instead.
 func (*UploadTestReportRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{157}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *UploadTestReportRequest) GetJob() *JobRef {
@@ -12396,7 +13804,7 @@ type UploadTestReportResponse struct {
 
 func (x *UploadTestReportResponse) Reset() {
 	*x = UploadTestReportResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[158]
+	mi := &file_slipway_v1_runs_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12408,7 +13816,7 @@ func (x *UploadTestReportResponse) String() string {
 func (*UploadTestReportResponse) ProtoMessage() {}
 
 func (x *UploadTestReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[158]
+	mi := &file_slipway_v1_runs_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12421,7 +13829,7 @@ func (x *UploadTestReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTestReportResponse.ProtoReflect.Descriptor instead.
 func (*UploadTestReportResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{158}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *UploadTestReportResponse) GetReport() *RunTestReport {
@@ -12453,7 +13861,7 @@ type AnnotationInput struct {
 
 func (x *AnnotationInput) Reset() {
 	*x = AnnotationInput{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[159]
+	mi := &file_slipway_v1_runs_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12465,7 +13873,7 @@ func (x *AnnotationInput) String() string {
 func (*AnnotationInput) ProtoMessage() {}
 
 func (x *AnnotationInput) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[159]
+	mi := &file_slipway_v1_runs_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12478,7 +13886,7 @@ func (x *AnnotationInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnnotationInput.ProtoReflect.Descriptor instead.
 func (*AnnotationInput) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{159}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *AnnotationInput) GetStepIndex() int32 {
@@ -12540,7 +13948,7 @@ type AddAnnotationsRequest struct {
 
 func (x *AddAnnotationsRequest) Reset() {
 	*x = AddAnnotationsRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[160]
+	mi := &file_slipway_v1_runs_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12552,7 +13960,7 @@ func (x *AddAnnotationsRequest) String() string {
 func (*AddAnnotationsRequest) ProtoMessage() {}
 
 func (x *AddAnnotationsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[160]
+	mi := &file_slipway_v1_runs_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12565,7 +13973,7 @@ func (x *AddAnnotationsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnnotationsRequest.ProtoReflect.Descriptor instead.
 func (*AddAnnotationsRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{160}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *AddAnnotationsRequest) GetJob() *JobRef {
@@ -12591,7 +13999,7 @@ type AddAnnotationsResponse struct {
 
 func (x *AddAnnotationsResponse) Reset() {
 	*x = AddAnnotationsResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[161]
+	mi := &file_slipway_v1_runs_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12603,7 +14011,7 @@ func (x *AddAnnotationsResponse) String() string {
 func (*AddAnnotationsResponse) ProtoMessage() {}
 
 func (x *AddAnnotationsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[161]
+	mi := &file_slipway_v1_runs_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12616,7 +14024,7 @@ func (x *AddAnnotationsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnnotationsResponse.ProtoReflect.Descriptor instead.
 func (*AddAnnotationsResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{161}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *AddAnnotationsResponse) GetAccepted() int32 {
@@ -12636,7 +14044,7 @@ type IssueJobTokenRequest struct {
 
 func (x *IssueJobTokenRequest) Reset() {
 	*x = IssueJobTokenRequest{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[162]
+	mi := &file_slipway_v1_runs_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12648,7 +14056,7 @@ func (x *IssueJobTokenRequest) String() string {
 func (*IssueJobTokenRequest) ProtoMessage() {}
 
 func (x *IssueJobTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[162]
+	mi := &file_slipway_v1_runs_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12661,7 +14069,7 @@ func (x *IssueJobTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueJobTokenRequest.ProtoReflect.Descriptor instead.
 func (*IssueJobTokenRequest) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{162}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *IssueJobTokenRequest) GetJob() *JobRef {
@@ -12688,7 +14096,7 @@ type IssueJobTokenResponse struct {
 
 func (x *IssueJobTokenResponse) Reset() {
 	*x = IssueJobTokenResponse{}
-	mi := &file_slipway_v1_runs_proto_msgTypes[163]
+	mi := &file_slipway_v1_runs_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12700,7 +14108,7 @@ func (x *IssueJobTokenResponse) String() string {
 func (*IssueJobTokenResponse) ProtoMessage() {}
 
 func (x *IssueJobTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_slipway_v1_runs_proto_msgTypes[163]
+	mi := &file_slipway_v1_runs_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12713,7 +14121,7 @@ func (x *IssueJobTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use IssueJobTokenResponse.ProtoReflect.Descriptor instead.
 func (*IssueJobTokenResponse) Descriptor() ([]byte, []int) {
-	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{163}
+	return file_slipway_v1_runs_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *IssueJobTokenResponse) GetToken() string {
@@ -12775,7 +14183,7 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"jobsFailed\x12!\n" +
 	"\fjobs_running\x18\x18 \x01(\x05R\vjobsRunning\x12&\n" +
 	"\x04jobs\x18\x19 \x03(\v2\x12.slipway.v1.RunJobR\x04jobs\x12%\n" +
-	"\x0ewaiting_reason\x18\x1a \x01(\tR\rwaitingReason\"\xd5\b\n" +
+	"\x0ewaiting_reason\x18\x1a \x01(\tR\rwaitingReason\"\x99\t\n" +
 	"\x06RunJob\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
 	"\x06run_id\x18\x02 \x01(\tR\x05runId\x12\x12\n" +
@@ -12809,7 +14217,10 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x05steps\x18\x1a \x03(\v2\x13.slipway.v1.RunStepR\x05steps\x12!\n" +
 	"\fmatrix_group\x18\x1b \x01(\tR\vmatrixGroup\x12%\n" +
 	"\x0ewaiting_reason\x18\x1c \x01(\tR\rwaitingReason\x12)\n" +
-	"\x10runner_ephemeral\x18\x1d \x01(\bR\x0frunnerEphemeral\"\xe4\x03\n" +
+	"\x10runner_ephemeral\x18\x1d \x01(\bR\x0frunnerEphemeral\x12\x1d\n" +
+	"\n" +
+	"debug_hold\x18\x1e \x01(\bR\tdebugHold\x12#\n" +
+	"\rdebug_holding\x18\x1f \x01(\bR\fdebugHolding\"\xe4\x03\n" +
 	"\aRunStep\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
 	"\x06job_id\x18\x02 \x01(\tR\x05jobId\x12\x18\n" +
@@ -13002,7 +14413,7 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x02at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\"2\n" +
 	"\bRunInput\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\xce\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xed\x01\n" +
 	"\x11TriggerRunRequest\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x1f\n" +
@@ -13011,18 +14422,22 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x03ref\x18\x03 \x01(\tR\x03ref\x12\x10\n" +
 	"\x03sha\x18\x04 \x01(\tR\x03sha\x12,\n" +
 	"\x06inputs\x18\x05 \x03(\v2\x14.slipway.v1.RunInputR\x06inputs\x12'\n" +
-	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\"7\n" +
+	"\x0fidempotency_key\x18\x06 \x01(\tR\x0eidempotencyKey\x12\x1d\n" +
+	"\n" +
+	"debug_hold\x18\a \x01(\bR\tdebugHold\"7\n" +
 	"\x12TriggerRunResponse\x12!\n" +
 	"\x03run\x18\x01 \x01(\v2\x0f.slipway.v1.RunR\x03run\":\n" +
 	"\x10CancelRunRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"6\n" +
 	"\x11CancelRunResponse\x12!\n" +
-	"\x03run\x18\x01 \x01(\v2\x0f.slipway.v1.RunR\x03run\"c\n" +
+	"\x03run\x18\x01 \x01(\v2\x0f.slipway.v1.RunR\x03run\"\x82\x01\n" +
 	"\x0fRerunRunRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
 	"\x04mode\x18\x02 \x01(\x0e2\x15.slipway.v1.RerunModeR\x04mode\x12\x15\n" +
-	"\x06job_id\x18\x03 \x01(\tR\x05jobId\"5\n" +
+	"\x06job_id\x18\x03 \x01(\tR\x05jobId\x12\x1d\n" +
+	"\n" +
+	"debug_hold\x18\x04 \x01(\bR\tdebugHold\"5\n" +
 	"\x10RerunRunResponse\x12!\n" +
 	"\x03run\x18\x01 \x01(\v2\x0f.slipway.v1.RunR\x03run\":\n" +
 	"\x10CancelJobRequest\x12\x0e\n" +
@@ -13305,7 +14720,113 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x10job_display_name\x18\v \x01(\tR\x0ejobDisplayName\"s\n" +
 	"\x16ListCacheStatsResponse\x12+\n" +
 	"\x05items\x18\x01 \x03(\v2\x15.slipway.v1.CacheStatR\x05items\x12,\n" +
-	"\x04page\x18\x02 \x01(\v2\x18.slipway.v1.PageResponseR\x04page\"\xa3\x01\n" +
+	"\x04page\x18\x02 \x01(\v2\x18.slipway.v1.PageResponseR\x04page\"\xfd\x01\n" +
+	"\x12JobTelemetrySample\x12\x10\n" +
+	"\x03seq\x18\x01 \x01(\x03R\x03seq\x129\n" +
+	"\n" +
+	"sampled_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tsampledAt\x12\x17\n" +
+	"\acpu_pct\x18\x03 \x01(\x01R\x06cpuPct\x12\x1e\n" +
+	"\vmem_used_mb\x18\x04 \x01(\x03R\tmemUsedMb\x12 \n" +
+	"\fmem_limit_mb\x18\x05 \x01(\x03R\n" +
+	"memLimitMb\x12 \n" +
+	"\fdisk_used_mb\x18\x06 \x01(\x03R\n" +
+	"diskUsedMb\x12\x1d\n" +
+	"\n" +
+	"step_index\x18\a \x01(\x05R\tstepIndex\"s\n" +
+	"\x11JobTelemetryBatch\x12$\n" +
+	"\x03job\x18\x01 \x01(\v2\x12.slipway.v1.JobRefR\x03job\x128\n" +
+	"\asamples\x18\x02 \x03(\v2\x1e.slipway.v1.JobTelemetrySampleR\asamples\"I\n" +
+	"\x16GetJobTelemetryRequest\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x18\n" +
+	"\aattempt\x18\x02 \x01(\x05R\aattempt\"S\n" +
+	"\x17GetJobTelemetryResponse\x128\n" +
+	"\asamples\x18\x01 \x03(\v2\x1e.slipway.v1.JobTelemetrySampleR\asamples\"R\n" +
+	"\fBisectCommit\x12\x10\n" +
+	"\x03sha\x18\x01 \x01(\tR\x03sha\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x16\n" +
+	"\x06author\x18\x03 \x01(\tR\x06author\"d\n" +
+	"\vBisectProbe\x12\x14\n" +
+	"\x05index\x18\x01 \x01(\x05R\x05index\x12\x10\n" +
+	"\x03sha\x18\x02 \x01(\tR\x03sha\x12\x15\n" +
+	"\x06run_id\x18\x03 \x01(\tR\x05runId\x12\x16\n" +
+	"\x06status\x18\x04 \x01(\tR\x06status\"\xbc\x06\n" +
+	"\rBisectSession\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x02 \x01(\tR\tprojectId\x12\x1f\n" +
+	"\vpipeline_id\x18\x03 \x01(\tR\n" +
+	"pipelineId\x12\x16\n" +
+	"\x06branch\x18\x04 \x01(\tR\x06branch\x12\x19\n" +
+	"\bgood_sha\x18\x05 \x01(\tR\agoodSha\x12\x17\n" +
+	"\abad_sha\x18\x06 \x01(\tR\x06badSha\x12\x1e\n" +
+	"\vgood_run_id\x18\a \x01(\tR\tgoodRunId\x12\x1c\n" +
+	"\n" +
+	"bad_run_id\x18\b \x01(\tR\bbadRunId\x122\n" +
+	"\acommits\x18\t \x03(\v2\x18.slipway.v1.BisectCommitR\acommits\x12/\n" +
+	"\x06probes\x18\n" +
+	" \x03(\v2\x17.slipway.v1.BisectProbeR\x06probes\x12\x17\n" +
+	"\alow_idx\x18\v \x01(\x05R\x06lowIdx\x12\x19\n" +
+	"\bhigh_idx\x18\f \x01(\x05R\ahighIdx\x12\x1f\n" +
+	"\vcurrent_idx\x18\r \x01(\x05R\n" +
+	"currentIdx\x12$\n" +
+	"\x0ecurrent_run_id\x18\x0e \x01(\tR\fcurrentRunId\x12\x1f\n" +
+	"\vculprit_sha\x18\x0f \x01(\tR\n" +
+	"culpritSha\x12'\n" +
+	"\x0fculprit_message\x18\x10 \x01(\tR\x0eculpritMessage\x120\n" +
+	"\x06status\x18\x11 \x01(\x0e2\x18.slipway.v1.BisectStatusR\x06status\x12#\n" +
+	"\rerror_message\x18\x12 \x01(\tR\ferrorMessage\x12\x1d\n" +
+	"\n" +
+	"created_by\x18\x13 \x01(\tR\tcreatedBy\x129\n" +
+	"\n" +
+	"created_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12;\n" +
+	"\vfinished_at\x18\x16 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\"\xde\x01\n" +
+	"\x12StartBisectRequest\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x1f\n" +
+	"\vpipeline_id\x18\x02 \x01(\tR\n" +
+	"pipelineId\x12\x19\n" +
+	"\bgood_sha\x18\x03 \x01(\tR\agoodSha\x12\x17\n" +
+	"\abad_sha\x18\x04 \x01(\tR\x06badSha\x12\x1c\n" +
+	"\n" +
+	"bad_run_id\x18\x05 \x01(\tR\bbadRunId\x12\x1e\n" +
+	"\vgood_run_id\x18\x06 \x01(\tR\tgoodRunId\x12\x16\n" +
+	"\x06branch\x18\a \x01(\tR\x06branch\"J\n" +
+	"\x13StartBisectResponse\x123\n" +
+	"\asession\x18\x01 \x01(\v2\x19.slipway.v1.BisectSessionR\asession\"9\n" +
+	"\x10GetBisectRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x15\n" +
+	"\x06run_id\x18\x02 \x01(\tR\x05runId\"H\n" +
+	"\x11GetBisectResponse\x123\n" +
+	"\asession\x18\x01 \x01(\v2\x19.slipway.v1.BisectSessionR\asession\"\x81\x01\n" +
+	"\x12ListBisectsRequest\x12\x1d\n" +
+	"\n" +
+	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x1f\n" +
+	"\vpipeline_id\x18\x02 \x01(\tR\n" +
+	"pipelineId\x12+\n" +
+	"\x04page\x18\x03 \x01(\v2\x17.slipway.v1.PageRequestR\x04page\"t\n" +
+	"\x13ListBisectsResponse\x12/\n" +
+	"\x05items\x18\x01 \x03(\v2\x19.slipway.v1.BisectSessionR\x05items\x12,\n" +
+	"\x04page\x18\x02 \x01(\v2\x18.slipway.v1.PageResponseR\x04page\"%\n" +
+	"\x13CancelBisectRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"K\n" +
+	"\x14CancelBisectResponse\x123\n" +
+	"\asession\x18\x01 \x01(\v2\x19.slipway.v1.BisectSessionR\asession\"\xfc\x01\n" +
+	"\x12DebugTerminalFrame\x12\x1d\n" +
+	"\n" +
+	"session_id\x18\x01 \x01(\tR\tsessionId\x12$\n" +
+	"\x03job\x18\x02 \x01(\v2\x12.slipway.v1.JobRefR\x03job\x12.\n" +
+	"\x04kind\x18\x03 \x01(\x0e2\x1a.slipway.v1.DebugFrameKindR\x04kind\x12\x12\n" +
+	"\x04data\x18\x04 \x01(\fR\x04data\x12\x12\n" +
+	"\x04cols\x18\x05 \x01(\rR\x04cols\x12\x12\n" +
+	"\x04rows\x18\x06 \x01(\rR\x04rows\x12\x1b\n" +
+	"\texit_code\x18\a \x01(\x05R\bexitCode\x12\x18\n" +
+	"\amessage\x18\b \x01(\tR\amessage\"0\n" +
+	"\x17ReleaseDebugHoldRequest\x12\x15\n" +
+	"\x06job_id\x18\x01 \x01(\tR\x05jobId\"\x1a\n" +
+	"\x18ReleaseDebugHoldResponse\"\xa3\x01\n" +
 	"\x10HostedSuspension\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\x12!\n" +
@@ -13539,7 +15060,7 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\tlease_ttl\x18\x05 \x01(\v2\x19.google.protobuf.DurationR\bleaseTtl\"9\n" +
 	"\x06JobRef\x12\x15\n" +
 	"\x06job_id\x18\x01 \x01(\tR\x05jobId\x12\x18\n" +
-	"\aattempt\x18\x02 \x01(\x05R\aattempt\"\x88\x03\n" +
+	"\aattempt\x18\x02 \x01(\x05R\aattempt\"\x8a\x04\n" +
 	"\x0eConnectRequest\x12)\n" +
 	"\x05hello\x18\x01 \x01(\v2\x11.slipway.v1.HelloH\x00R\x05hello\x125\n" +
 	"\theartbeat\x18\x02 \x01(\v2\x15.slipway.v1.HeartbeatH\x00R\theartbeat\x125\n" +
@@ -13548,7 +15069,10 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"stepUpdate\x123\n" +
 	"\tlog_chunk\x18\x05 \x01(\v2\x14.slipway.v1.LogChunkH\x00R\blogChunk\x12/\n" +
 	"\x06result\x18\x06 \x01(\v2\x15.slipway.v1.JobResultH\x00R\x06result\x125\n" +
-	"\brejected\x18\a \x01(\v2\x17.slipway.v1.JobRejectedH\x00R\brejectedB\x05\n" +
+	"\brejected\x18\a \x01(\v2\x17.slipway.v1.JobRejectedH\x00R\brejected\x12=\n" +
+	"\ttelemetry\x18\b \x01(\v2\x1d.slipway.v1.JobTelemetryBatchH\x00R\ttelemetry\x12A\n" +
+	"\vdebug_frame\x18\t \x01(\v2\x1e.slipway.v1.DebugTerminalFrameH\x00R\n" +
+	"debugFrameB\x05\n" +
 	"\x03msg\"K\n" +
 	"\vJobRejected\x12$\n" +
 	"\x03job\x18\x01 \x01(\v2\x12.slipway.v1.JobRefR\x03job\x12\x16\n" +
@@ -13585,7 +15109,7 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x03job\x18\x01 \x01(\v2\x12.slipway.v1.JobRefR\x03job\x120\n" +
 	"\x06status\x18\x02 \x01(\x0e2\x18.slipway.v1.RunJobStatusR\x06status\x12%\n" +
 	"\x0efailure_reason\x18\x03 \x01(\tR\rfailureReason\x121\n" +
-	"\aoutputs\x18\x04 \x01(\v2\x17.google.protobuf.StructR\aoutputs\"\x99\x03\n" +
+	"\aoutputs\x18\x04 \x01(\v2\x17.google.protobuf.StructR\aoutputs\"\xdc\x03\n" +
 	"\x0fConnectResponse\x12/\n" +
 	"\awelcome\x18\x01 \x01(\v2\x13.slipway.v1.WelcomeH\x00R\awelcome\x12;\n" +
 	"\n" +
@@ -13596,7 +15120,9 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x05error\x18\x05 \x01(\v2\x17.slipway.v1.ServerErrorH\x00R\x05error\x12)\n" +
 	"\x05drain\x18\x06 \x01(\v2\x11.slipway.v1.DrainH\x00R\x05drain\x12-\n" +
 	"\ajob_ack\x18\a \x01(\v2\x12.slipway.v1.JobAckH\x00R\x06jobAck\x12&\n" +
-	"\x04pong\x18\b \x01(\v2\x10.slipway.v1.PongH\x00R\x04pongB\x05\n" +
+	"\x04pong\x18\b \x01(\v2\x10.slipway.v1.PongH\x00R\x04pong\x12A\n" +
+	"\vdebug_frame\x18\t \x01(\v2\x1e.slipway.v1.DebugTerminalFrameH\x00R\n" +
+	"debugFrameB\x05\n" +
 	"\x03msg\"\x97\x03\n" +
 	"\aWelcome\x12\x1b\n" +
 	"\trunner_id\x18\x01 \x01(\tR\brunnerId\x12\x17\n" +
@@ -13608,7 +15134,8 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\arevoked\x18\x06 \x03(\v2\x12.slipway.v1.JobRefR\arevoked\x12%\n" +
 	"\x0eserver_version\x18\a \x01(\tR\rserverVersion\x12$\n" +
 	"\x0ejob_logs_acked\x18\b \x01(\bR\fjobLogsAcked\x12\x1c\n" +
-	"\tephemeral\x18\t \x01(\bR\tephemeral\"\xf9\t\n" +
+	"\tephemeral\x18\t \x01(\bR\tephemeral\"\x98\n" +
+	"\n" +
 	"\rJobAssignment\x12$\n" +
 	"\x03job\x18\x01 \x01(\v2\x12.slipway.v1.JobRefR\x03job\x12\x19\n" +
 	"\blease_id\x18\x02 \x01(\tR\aleaseId\x12D\n" +
@@ -13644,7 +15171,9 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\aapi_url\x18\x1b \x01(\tR\x06apiUrl\x12:\n" +
 	"\feval_context\x18\x1c \x01(\v2\x17.google.protobuf.StructR\vevalContext\x12\x1f\n" +
 	"\vrun_attempt\x18\x1d \x01(\x05R\n" +
-	"runAttempt\x1a6\n" +
+	"runAttempt\x12\x1d\n" +
+	"\n" +
+	"debug_hold\x18\x1e \x01(\bR\tdebugHold\x1a6\n" +
 	"\bEnvEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a:\n" +
@@ -13887,7 +15416,25 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\x10JobDurationOrder\x12\"\n" +
 	"\x1eJOB_DURATION_ORDER_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16JOB_DURATION_ORDER_P95\x10\x01\x12\x1d\n" +
-	"\x19JOB_DURATION_ORDER_CHANGE\x10\x022\xc8\r\n" +
+	"\x19JOB_DURATION_ORDER_CHANGE\x10\x02*\xb8\x01\n" +
+	"\fBisectStatus\x12\x1d\n" +
+	"\x19BISECT_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15BISECT_STATUS_RUNNING\x10\x01\x12\x17\n" +
+	"\x13BISECT_STATUS_FOUND\x10\x02\x12\x1e\n" +
+	"\x1aBISECT_STATUS_INCONCLUSIVE\x10\x03\x12\x1b\n" +
+	"\x17BISECT_STATUS_CANCELLED\x10\x04\x12\x18\n" +
+	"\x14BISECT_STATUS_FAILED\x10\x05*\xb3\x02\n" +
+	"\x0eDebugFrameKind\x12 \n" +
+	"\x1cDEBUG_FRAME_KIND_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15DEBUG_FRAME_KIND_OPEN\x10\x01\x12\x1a\n" +
+	"\x16DEBUG_FRAME_KIND_READY\x10\x02\x12\x1a\n" +
+	"\x16DEBUG_FRAME_KIND_STDIN\x10\x03\x12\x1b\n" +
+	"\x17DEBUG_FRAME_KIND_STDOUT\x10\x04\x12\x1b\n" +
+	"\x17DEBUG_FRAME_KIND_RESIZE\x10\x05\x12\x1a\n" +
+	"\x16DEBUG_FRAME_KIND_CLOSE\x10\x06\x12\x1a\n" +
+	"\x16DEBUG_FRAME_KIND_ERROR\x10\a\x12\x1c\n" +
+	"\x18DEBUG_FRAME_KIND_RELEASE\x10\b\x12\x1c\n" +
+	"\x18DEBUG_FRAME_KIND_HOLDING\x10\t2\xc0\x11\n" +
 	"\n" +
 	"RunService\x12E\n" +
 	"\bListRuns\x12\x1b.slipway.v1.ListRunsRequest\x1a\x1c.slipway.v1.ListRunsResponse\x12?\n" +
@@ -13911,7 +15458,13 @@ const file_slipway_v1_runs_proto_rawDesc = "" +
 	"\rListSlowTests\x12 .slipway.v1.ListSlowTestsRequest\x1a!.slipway.v1.ListSlowTestsResponse\x12]\n" +
 	"\x10ListJobDurations\x12#.slipway.v1.ListJobDurationsRequest\x1a$.slipway.v1.ListJobDurationsResponse\x12W\n" +
 	"\x0eListCacheStats\x12!.slipway.v1.ListCacheStatsRequest\x1a\".slipway.v1.ListCacheStatsResponse\x12`\n" +
-	"\x11GetOrgRunOverview\x12$.slipway.v1.GetOrgRunOverviewRequest\x1a%.slipway.v1.GetOrgRunOverviewResponse2\xb6\v\n" +
+	"\x11GetOrgRunOverview\x12$.slipway.v1.GetOrgRunOverviewRequest\x1a%.slipway.v1.GetOrgRunOverviewResponse\x12Z\n" +
+	"\x0fGetJobTelemetry\x12\".slipway.v1.GetJobTelemetryRequest\x1a#.slipway.v1.GetJobTelemetryResponse\x12N\n" +
+	"\vStartBisect\x12\x1e.slipway.v1.StartBisectRequest\x1a\x1f.slipway.v1.StartBisectResponse\x12H\n" +
+	"\tGetBisect\x12\x1c.slipway.v1.GetBisectRequest\x1a\x1d.slipway.v1.GetBisectResponse\x12N\n" +
+	"\vListBisects\x12\x1e.slipway.v1.ListBisectsRequest\x1a\x1f.slipway.v1.ListBisectsResponse\x12Q\n" +
+	"\fCancelBisect\x12\x1f.slipway.v1.CancelBisectRequest\x1a .slipway.v1.CancelBisectResponse\x12]\n" +
+	"\x10ReleaseDebugHold\x12#.slipway.v1.ReleaseDebugHoldRequest\x1a$.slipway.v1.ReleaseDebugHoldResponse2\xb6\v\n" +
 	"\x11RunnerPoolService\x12Z\n" +
 	"\x0fListRunnerPools\x12\".slipway.v1.ListRunnerPoolsRequest\x1a#.slipway.v1.ListRunnerPoolsResponse\x12T\n" +
 	"\rGetRunnerPool\x12 .slipway.v1.GetRunnerPoolRequest\x1a!.slipway.v1.GetRunnerPoolResponse\x12]\n" +
@@ -13974,8 +15527,8 @@ func file_slipway_v1_runs_proto_rawDescGZIP() []byte {
 	return file_slipway_v1_runs_proto_rawDescData
 }
 
-var file_slipway_v1_runs_proto_enumTypes = make([]protoimpl.EnumInfo, 14)
-var file_slipway_v1_runs_proto_msgTypes = make([]protoimpl.MessageInfo, 168)
+var file_slipway_v1_runs_proto_enumTypes = make([]protoimpl.EnumInfo, 16)
+var file_slipway_v1_runs_proto_msgTypes = make([]protoimpl.MessageInfo, 186)
 var file_slipway_v1_runs_proto_goTypes = []any{
 	(RunStatus)(0),                          // 0: slipway.v1.RunStatus
 	(RunJobStatus)(0),                       // 1: slipway.v1.RunJobStatus
@@ -13991,561 +15544,614 @@ var file_slipway_v1_runs_proto_goTypes = []any{
 	(InsightsBranchScope)(0),                // 11: slipway.v1.InsightsBranchScope
 	(FlakeKind)(0),                          // 12: slipway.v1.FlakeKind
 	(JobDurationOrder)(0),                   // 13: slipway.v1.JobDurationOrder
-	(*RunTrigger)(nil),                      // 14: slipway.v1.RunTrigger
-	(*Run)(nil),                             // 15: slipway.v1.Run
-	(*RunJob)(nil),                          // 16: slipway.v1.RunJob
-	(*RunStep)(nil),                         // 17: slipway.v1.RunStep
-	(*RunArtifact)(nil),                     // 18: slipway.v1.RunArtifact
-	(*CacheEntry)(nil),                      // 19: slipway.v1.CacheEntry
-	(*RunTestReport)(nil),                   // 20: slipway.v1.RunTestReport
-	(*RunTestCase)(nil),                     // 21: slipway.v1.RunTestCase
-	(*RunCoverage)(nil),                     // 22: slipway.v1.RunCoverage
-	(*RunAnnotation)(nil),                   // 23: slipway.v1.RunAnnotation
-	(*RunnerPool)(nil),                      // 24: slipway.v1.RunnerPool
-	(*Runner)(nil),                          // 25: slipway.v1.Runner
-	(*RegistrationToken)(nil),               // 26: slipway.v1.RegistrationToken
-	(*ListRunsRequest)(nil),                 // 27: slipway.v1.ListRunsRequest
-	(*ListRunsResponse)(nil),                // 28: slipway.v1.ListRunsResponse
-	(*GetRunRequest)(nil),                   // 29: slipway.v1.GetRunRequest
-	(*GetRunResponse)(nil),                  // 30: slipway.v1.GetRunResponse
-	(*WatchRunRequest)(nil),                 // 31: slipway.v1.WatchRunRequest
-	(*WatchRunResponse)(nil),                // 32: slipway.v1.WatchRunResponse
-	(*RunDiff)(nil),                         // 33: slipway.v1.RunDiff
-	(*RunInput)(nil),                        // 34: slipway.v1.RunInput
-	(*TriggerRunRequest)(nil),               // 35: slipway.v1.TriggerRunRequest
-	(*TriggerRunResponse)(nil),              // 36: slipway.v1.TriggerRunResponse
-	(*CancelRunRequest)(nil),                // 37: slipway.v1.CancelRunRequest
-	(*CancelRunResponse)(nil),               // 38: slipway.v1.CancelRunResponse
-	(*RerunRunRequest)(nil),                 // 39: slipway.v1.RerunRunRequest
-	(*RerunRunResponse)(nil),                // 40: slipway.v1.RerunRunResponse
-	(*CancelJobRequest)(nil),                // 41: slipway.v1.CancelJobRequest
-	(*CancelJobResponse)(nil),               // 42: slipway.v1.CancelJobResponse
-	(*ListJobsRequest)(nil),                 // 43: slipway.v1.ListJobsRequest
-	(*ListJobsResponse)(nil),                // 44: slipway.v1.ListJobsResponse
-	(*GetJobRequest)(nil),                   // 45: slipway.v1.GetJobRequest
-	(*GetJobResponse)(nil),                  // 46: slipway.v1.GetJobResponse
-	(*ListTestReportsRequest)(nil),          // 47: slipway.v1.ListTestReportsRequest
-	(*ListTestReportsResponse)(nil),         // 48: slipway.v1.ListTestReportsResponse
-	(*ListTestCasesRequest)(nil),            // 49: slipway.v1.ListTestCasesRequest
-	(*ListTestCasesResponse)(nil),           // 50: slipway.v1.ListTestCasesResponse
-	(*ListCoverageRequest)(nil),             // 51: slipway.v1.ListCoverageRequest
-	(*ListCoverageResponse)(nil),            // 52: slipway.v1.ListCoverageResponse
-	(*ListAnnotationsRequest)(nil),          // 53: slipway.v1.ListAnnotationsRequest
-	(*ListAnnotationsResponse)(nil),         // 54: slipway.v1.ListAnnotationsResponse
-	(*GetBadgeRequest)(nil),                 // 55: slipway.v1.GetBadgeRequest
-	(*GetBadgeResponse)(nil),                // 56: slipway.v1.GetBadgeResponse
-	(*GetStepTimingStatsRequest)(nil),       // 57: slipway.v1.GetStepTimingStatsRequest
-	(*StepTimingStat)(nil),                  // 58: slipway.v1.StepTimingStat
-	(*GetStepTimingStatsResponse)(nil),      // 59: slipway.v1.GetStepTimingStatsResponse
-	(*GetInsightsSummaryRequest)(nil),       // 60: slipway.v1.GetInsightsSummaryRequest
-	(*InsightsDay)(nil),                     // 61: slipway.v1.InsightsDay
-	(*GetInsightsSummaryResponse)(nil),      // 62: slipway.v1.GetInsightsSummaryResponse
-	(*GetOrgRunOverviewRequest)(nil),        // 63: slipway.v1.GetOrgRunOverviewRequest
-	(*ProjectRunSummary)(nil),               // 64: slipway.v1.ProjectRunSummary
-	(*GetOrgRunOverviewResponse)(nil),       // 65: slipway.v1.GetOrgRunOverviewResponse
-	(*ListFlakyTestsRequest)(nil),           // 66: slipway.v1.ListFlakyTestsRequest
-	(*FlakeOccurrence)(nil),                 // 67: slipway.v1.FlakeOccurrence
-	(*FlakyTest)(nil),                       // 68: slipway.v1.FlakyTest
-	(*ListFlakyTestsResponse)(nil),          // 69: slipway.v1.ListFlakyTestsResponse
-	(*ListSlowTestsRequest)(nil),            // 70: slipway.v1.ListSlowTestsRequest
-	(*SlowTest)(nil),                        // 71: slipway.v1.SlowTest
-	(*ListSlowTestsResponse)(nil),           // 72: slipway.v1.ListSlowTestsResponse
-	(*ListJobDurationsRequest)(nil),         // 73: slipway.v1.ListJobDurationsRequest
-	(*JobDuration)(nil),                     // 74: slipway.v1.JobDuration
-	(*ListJobDurationsResponse)(nil),        // 75: slipway.v1.ListJobDurationsResponse
-	(*ListCacheStatsRequest)(nil),           // 76: slipway.v1.ListCacheStatsRequest
-	(*CacheStat)(nil),                       // 77: slipway.v1.CacheStat
-	(*ListCacheStatsResponse)(nil),          // 78: slipway.v1.ListCacheStatsResponse
-	(*HostedSuspension)(nil),                // 79: slipway.v1.HostedSuspension
-	(*GetHostedSuspensionRequest)(nil),      // 80: slipway.v1.GetHostedSuspensionRequest
-	(*GetHostedSuspensionResponse)(nil),     // 81: slipway.v1.GetHostedSuspensionResponse
-	(*SuspendHostedRunnersRequest)(nil),     // 82: slipway.v1.SuspendHostedRunnersRequest
-	(*SuspendHostedRunnersResponse)(nil),    // 83: slipway.v1.SuspendHostedRunnersResponse
-	(*ResumeHostedRunnersRequest)(nil),      // 84: slipway.v1.ResumeHostedRunnersRequest
-	(*ResumeHostedRunnersResponse)(nil),     // 85: slipway.v1.ResumeHostedRunnersResponse
-	(*ListRunnerPoolsRequest)(nil),          // 86: slipway.v1.ListRunnerPoolsRequest
-	(*ListRunnerPoolsResponse)(nil),         // 87: slipway.v1.ListRunnerPoolsResponse
-	(*GetRunnerPoolRequest)(nil),            // 88: slipway.v1.GetRunnerPoolRequest
-	(*GetRunnerPoolResponse)(nil),           // 89: slipway.v1.GetRunnerPoolResponse
-	(*CreateRunnerPoolRequest)(nil),         // 90: slipway.v1.CreateRunnerPoolRequest
-	(*CreateRunnerPoolResponse)(nil),        // 91: slipway.v1.CreateRunnerPoolResponse
-	(*UpdateRunnerPoolRequest)(nil),         // 92: slipway.v1.UpdateRunnerPoolRequest
-	(*UpdateRunnerPoolResponse)(nil),        // 93: slipway.v1.UpdateRunnerPoolResponse
-	(*DeleteRunnerPoolRequest)(nil),         // 94: slipway.v1.DeleteRunnerPoolRequest
-	(*DeleteRunnerPoolResponse)(nil),        // 95: slipway.v1.DeleteRunnerPoolResponse
-	(*CreateRegistrationTokenRequest)(nil),  // 96: slipway.v1.CreateRegistrationTokenRequest
-	(*CreateRegistrationTokenResponse)(nil), // 97: slipway.v1.CreateRegistrationTokenResponse
-	(*ListRegistrationTokensRequest)(nil),   // 98: slipway.v1.ListRegistrationTokensRequest
-	(*ListRegistrationTokensResponse)(nil),  // 99: slipway.v1.ListRegistrationTokensResponse
-	(*RevokeRegistrationTokenRequest)(nil),  // 100: slipway.v1.RevokeRegistrationTokenRequest
-	(*RevokeRegistrationTokenResponse)(nil), // 101: slipway.v1.RevokeRegistrationTokenResponse
-	(*ListRunnersRequest)(nil),              // 102: slipway.v1.ListRunnersRequest
-	(*ListRunnersResponse)(nil),             // 103: slipway.v1.ListRunnersResponse
-	(*GetRunnerRequest)(nil),                // 104: slipway.v1.GetRunnerRequest
-	(*GetRunnerResponse)(nil),               // 105: slipway.v1.GetRunnerResponse
-	(*UpdateRunnerRequest)(nil),             // 106: slipway.v1.UpdateRunnerRequest
-	(*UpdateRunnerResponse)(nil),            // 107: slipway.v1.UpdateRunnerResponse
-	(*DeleteRunnerRequest)(nil),             // 108: slipway.v1.DeleteRunnerRequest
-	(*DeleteRunnerResponse)(nil),            // 109: slipway.v1.DeleteRunnerResponse
-	(*LogLine)(nil),                         // 110: slipway.v1.LogLine
-	(*LogChunk)(nil),                        // 111: slipway.v1.LogChunk
-	(*TailRequest)(nil),                     // 112: slipway.v1.TailRequest
-	(*TailResponse)(nil),                    // 113: slipway.v1.TailResponse
-	(*GetLogsRequest)(nil),                  // 114: slipway.v1.GetLogsRequest
-	(*GetLogsResponse)(nil),                 // 115: slipway.v1.GetLogsResponse
-	(*SearchLogsRequest)(nil),               // 116: slipway.v1.SearchLogsRequest
-	(*LogMatch)(nil),                        // 117: slipway.v1.LogMatch
-	(*SearchLogsResponse)(nil),              // 118: slipway.v1.SearchLogsResponse
-	(*GetLogDownloadRequest)(nil),           // 119: slipway.v1.GetLogDownloadRequest
-	(*GetLogDownloadResponse)(nil),          // 120: slipway.v1.GetLogDownloadResponse
-	(*ListArtifactsRequest)(nil),            // 121: slipway.v1.ListArtifactsRequest
-	(*ListArtifactsResponse)(nil),           // 122: slipway.v1.ListArtifactsResponse
-	(*GetArtifactRequest)(nil),              // 123: slipway.v1.GetArtifactRequest
-	(*GetArtifactResponse)(nil),             // 124: slipway.v1.GetArtifactResponse
-	(*GetArtifactDownloadUrlRequest)(nil),   // 125: slipway.v1.GetArtifactDownloadUrlRequest
-	(*GetArtifactDownloadUrlResponse)(nil),  // 126: slipway.v1.GetArtifactDownloadUrlResponse
-	(*DeleteArtifactRequest)(nil),           // 127: slipway.v1.DeleteArtifactRequest
-	(*DeleteArtifactResponse)(nil),          // 128: slipway.v1.DeleteArtifactResponse
-	(*ListCacheEntriesRequest)(nil),         // 129: slipway.v1.ListCacheEntriesRequest
-	(*ListCacheEntriesResponse)(nil),        // 130: slipway.v1.ListCacheEntriesResponse
-	(*DeleteCacheEntryRequest)(nil),         // 131: slipway.v1.DeleteCacheEntryRequest
-	(*DeleteCacheEntryResponse)(nil),        // 132: slipway.v1.DeleteCacheEntryResponse
-	(*DeregisterRequest)(nil),               // 133: slipway.v1.DeregisterRequest
-	(*DeregisterResponse)(nil),              // 134: slipway.v1.DeregisterResponse
-	(*GetRunnerDownloadRequest)(nil),        // 135: slipway.v1.GetRunnerDownloadRequest
-	(*GetRunnerDownloadResponse)(nil),       // 136: slipway.v1.GetRunnerDownloadResponse
-	(*RegisterRequest)(nil),                 // 137: slipway.v1.RegisterRequest
-	(*RegisterResponse)(nil),                // 138: slipway.v1.RegisterResponse
-	(*JobRef)(nil),                          // 139: slipway.v1.JobRef
-	(*ConnectRequest)(nil),                  // 140: slipway.v1.ConnectRequest
-	(*JobRejected)(nil),                     // 141: slipway.v1.JobRejected
-	(*Hello)(nil),                           // 142: slipway.v1.Hello
-	(*Heartbeat)(nil),                       // 143: slipway.v1.Heartbeat
-	(*JobAccepted)(nil),                     // 144: slipway.v1.JobAccepted
-	(*StepUpdate)(nil),                      // 145: slipway.v1.StepUpdate
-	(*JobResult)(nil),                       // 146: slipway.v1.JobResult
-	(*ConnectResponse)(nil),                 // 147: slipway.v1.ConnectResponse
-	(*Welcome)(nil),                         // 148: slipway.v1.Welcome
-	(*JobAssignment)(nil),                   // 149: slipway.v1.JobAssignment
-	(*CancelJob)(nil),                       // 150: slipway.v1.CancelJob
-	(*LogAck)(nil),                          // 151: slipway.v1.LogAck
-	(*ServerError)(nil),                     // 152: slipway.v1.ServerError
-	(*Drain)(nil),                           // 153: slipway.v1.Drain
-	(*JobAck)(nil),                          // 154: slipway.v1.JobAck
-	(*Pong)(nil),                            // 155: slipway.v1.Pong
-	(*CreateArtifactRequest)(nil),           // 156: slipway.v1.CreateArtifactRequest
-	(*CreateArtifactResponse)(nil),          // 157: slipway.v1.CreateArtifactResponse
-	(*FinalizeArtifactRequest)(nil),         // 158: slipway.v1.FinalizeArtifactRequest
-	(*FinalizeArtifactResponse)(nil),        // 159: slipway.v1.FinalizeArtifactResponse
-	(*GetArtifactDownloadRequest)(nil),      // 160: slipway.v1.GetArtifactDownloadRequest
-	(*GetArtifactDownloadResponse)(nil),     // 161: slipway.v1.GetArtifactDownloadResponse
-	(*ListRunArtifactsRequest)(nil),         // 162: slipway.v1.ListRunArtifactsRequest
-	(*ListRunArtifactsResponse)(nil),        // 163: slipway.v1.ListRunArtifactsResponse
-	(*RunArtifactDownload)(nil),             // 164: slipway.v1.RunArtifactDownload
-	(*LookupCacheRequest)(nil),              // 165: slipway.v1.LookupCacheRequest
-	(*LookupCacheResponse)(nil),             // 166: slipway.v1.LookupCacheResponse
-	(*ReserveCacheRequest)(nil),             // 167: slipway.v1.ReserveCacheRequest
-	(*ReserveCacheResponse)(nil),            // 168: slipway.v1.ReserveCacheResponse
-	(*CommitCacheRequest)(nil),              // 169: slipway.v1.CommitCacheRequest
-	(*CommitCacheResponse)(nil),             // 170: slipway.v1.CommitCacheResponse
-	(*UploadTestReportRequest)(nil),         // 171: slipway.v1.UploadTestReportRequest
-	(*UploadTestReportResponse)(nil),        // 172: slipway.v1.UploadTestReportResponse
-	(*AnnotationInput)(nil),                 // 173: slipway.v1.AnnotationInput
-	(*AddAnnotationsRequest)(nil),           // 174: slipway.v1.AddAnnotationsRequest
-	(*AddAnnotationsResponse)(nil),          // 175: slipway.v1.AddAnnotationsResponse
-	(*IssueJobTokenRequest)(nil),            // 176: slipway.v1.IssueJobTokenRequest
-	(*IssueJobTokenResponse)(nil),           // 177: slipway.v1.IssueJobTokenResponse
-	nil,                                     // 178: slipway.v1.JobAssignment.EnvEntry
-	nil,                                     // 179: slipway.v1.JobAssignment.SecretsEntry
-	nil,                                     // 180: slipway.v1.CreateArtifactResponse.UploadHeadersEntry
-	nil,                                     // 181: slipway.v1.ReserveCacheResponse.UploadHeadersEntry
-	(*structpb.Struct)(nil),                 // 182: google.protobuf.Struct
-	(*Actor)(nil),                           // 183: slipway.v1.Actor
-	(*GitRef)(nil),                          // 184: slipway.v1.GitRef
-	(*timestamppb.Timestamp)(nil),           // 185: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),             // 186: google.protobuf.Duration
-	(*PageRequest)(nil),                     // 187: slipway.v1.PageRequest
-	(*PageResponse)(nil),                    // 188: slipway.v1.PageResponse
+	(BisectStatus)(0),                       // 14: slipway.v1.BisectStatus
+	(DebugFrameKind)(0),                     // 15: slipway.v1.DebugFrameKind
+	(*RunTrigger)(nil),                      // 16: slipway.v1.RunTrigger
+	(*Run)(nil),                             // 17: slipway.v1.Run
+	(*RunJob)(nil),                          // 18: slipway.v1.RunJob
+	(*RunStep)(nil),                         // 19: slipway.v1.RunStep
+	(*RunArtifact)(nil),                     // 20: slipway.v1.RunArtifact
+	(*CacheEntry)(nil),                      // 21: slipway.v1.CacheEntry
+	(*RunTestReport)(nil),                   // 22: slipway.v1.RunTestReport
+	(*RunTestCase)(nil),                     // 23: slipway.v1.RunTestCase
+	(*RunCoverage)(nil),                     // 24: slipway.v1.RunCoverage
+	(*RunAnnotation)(nil),                   // 25: slipway.v1.RunAnnotation
+	(*RunnerPool)(nil),                      // 26: slipway.v1.RunnerPool
+	(*Runner)(nil),                          // 27: slipway.v1.Runner
+	(*RegistrationToken)(nil),               // 28: slipway.v1.RegistrationToken
+	(*ListRunsRequest)(nil),                 // 29: slipway.v1.ListRunsRequest
+	(*ListRunsResponse)(nil),                // 30: slipway.v1.ListRunsResponse
+	(*GetRunRequest)(nil),                   // 31: slipway.v1.GetRunRequest
+	(*GetRunResponse)(nil),                  // 32: slipway.v1.GetRunResponse
+	(*WatchRunRequest)(nil),                 // 33: slipway.v1.WatchRunRequest
+	(*WatchRunResponse)(nil),                // 34: slipway.v1.WatchRunResponse
+	(*RunDiff)(nil),                         // 35: slipway.v1.RunDiff
+	(*RunInput)(nil),                        // 36: slipway.v1.RunInput
+	(*TriggerRunRequest)(nil),               // 37: slipway.v1.TriggerRunRequest
+	(*TriggerRunResponse)(nil),              // 38: slipway.v1.TriggerRunResponse
+	(*CancelRunRequest)(nil),                // 39: slipway.v1.CancelRunRequest
+	(*CancelRunResponse)(nil),               // 40: slipway.v1.CancelRunResponse
+	(*RerunRunRequest)(nil),                 // 41: slipway.v1.RerunRunRequest
+	(*RerunRunResponse)(nil),                // 42: slipway.v1.RerunRunResponse
+	(*CancelJobRequest)(nil),                // 43: slipway.v1.CancelJobRequest
+	(*CancelJobResponse)(nil),               // 44: slipway.v1.CancelJobResponse
+	(*ListJobsRequest)(nil),                 // 45: slipway.v1.ListJobsRequest
+	(*ListJobsResponse)(nil),                // 46: slipway.v1.ListJobsResponse
+	(*GetJobRequest)(nil),                   // 47: slipway.v1.GetJobRequest
+	(*GetJobResponse)(nil),                  // 48: slipway.v1.GetJobResponse
+	(*ListTestReportsRequest)(nil),          // 49: slipway.v1.ListTestReportsRequest
+	(*ListTestReportsResponse)(nil),         // 50: slipway.v1.ListTestReportsResponse
+	(*ListTestCasesRequest)(nil),            // 51: slipway.v1.ListTestCasesRequest
+	(*ListTestCasesResponse)(nil),           // 52: slipway.v1.ListTestCasesResponse
+	(*ListCoverageRequest)(nil),             // 53: slipway.v1.ListCoverageRequest
+	(*ListCoverageResponse)(nil),            // 54: slipway.v1.ListCoverageResponse
+	(*ListAnnotationsRequest)(nil),          // 55: slipway.v1.ListAnnotationsRequest
+	(*ListAnnotationsResponse)(nil),         // 56: slipway.v1.ListAnnotationsResponse
+	(*GetBadgeRequest)(nil),                 // 57: slipway.v1.GetBadgeRequest
+	(*GetBadgeResponse)(nil),                // 58: slipway.v1.GetBadgeResponse
+	(*GetStepTimingStatsRequest)(nil),       // 59: slipway.v1.GetStepTimingStatsRequest
+	(*StepTimingStat)(nil),                  // 60: slipway.v1.StepTimingStat
+	(*GetStepTimingStatsResponse)(nil),      // 61: slipway.v1.GetStepTimingStatsResponse
+	(*GetInsightsSummaryRequest)(nil),       // 62: slipway.v1.GetInsightsSummaryRequest
+	(*InsightsDay)(nil),                     // 63: slipway.v1.InsightsDay
+	(*GetInsightsSummaryResponse)(nil),      // 64: slipway.v1.GetInsightsSummaryResponse
+	(*GetOrgRunOverviewRequest)(nil),        // 65: slipway.v1.GetOrgRunOverviewRequest
+	(*ProjectRunSummary)(nil),               // 66: slipway.v1.ProjectRunSummary
+	(*GetOrgRunOverviewResponse)(nil),       // 67: slipway.v1.GetOrgRunOverviewResponse
+	(*ListFlakyTestsRequest)(nil),           // 68: slipway.v1.ListFlakyTestsRequest
+	(*FlakeOccurrence)(nil),                 // 69: slipway.v1.FlakeOccurrence
+	(*FlakyTest)(nil),                       // 70: slipway.v1.FlakyTest
+	(*ListFlakyTestsResponse)(nil),          // 71: slipway.v1.ListFlakyTestsResponse
+	(*ListSlowTestsRequest)(nil),            // 72: slipway.v1.ListSlowTestsRequest
+	(*SlowTest)(nil),                        // 73: slipway.v1.SlowTest
+	(*ListSlowTestsResponse)(nil),           // 74: slipway.v1.ListSlowTestsResponse
+	(*ListJobDurationsRequest)(nil),         // 75: slipway.v1.ListJobDurationsRequest
+	(*JobDuration)(nil),                     // 76: slipway.v1.JobDuration
+	(*ListJobDurationsResponse)(nil),        // 77: slipway.v1.ListJobDurationsResponse
+	(*ListCacheStatsRequest)(nil),           // 78: slipway.v1.ListCacheStatsRequest
+	(*CacheStat)(nil),                       // 79: slipway.v1.CacheStat
+	(*ListCacheStatsResponse)(nil),          // 80: slipway.v1.ListCacheStatsResponse
+	(*JobTelemetrySample)(nil),              // 81: slipway.v1.JobTelemetrySample
+	(*JobTelemetryBatch)(nil),               // 82: slipway.v1.JobTelemetryBatch
+	(*GetJobTelemetryRequest)(nil),          // 83: slipway.v1.GetJobTelemetryRequest
+	(*GetJobTelemetryResponse)(nil),         // 84: slipway.v1.GetJobTelemetryResponse
+	(*BisectCommit)(nil),                    // 85: slipway.v1.BisectCommit
+	(*BisectProbe)(nil),                     // 86: slipway.v1.BisectProbe
+	(*BisectSession)(nil),                   // 87: slipway.v1.BisectSession
+	(*StartBisectRequest)(nil),              // 88: slipway.v1.StartBisectRequest
+	(*StartBisectResponse)(nil),             // 89: slipway.v1.StartBisectResponse
+	(*GetBisectRequest)(nil),                // 90: slipway.v1.GetBisectRequest
+	(*GetBisectResponse)(nil),               // 91: slipway.v1.GetBisectResponse
+	(*ListBisectsRequest)(nil),              // 92: slipway.v1.ListBisectsRequest
+	(*ListBisectsResponse)(nil),             // 93: slipway.v1.ListBisectsResponse
+	(*CancelBisectRequest)(nil),             // 94: slipway.v1.CancelBisectRequest
+	(*CancelBisectResponse)(nil),            // 95: slipway.v1.CancelBisectResponse
+	(*DebugTerminalFrame)(nil),              // 96: slipway.v1.DebugTerminalFrame
+	(*ReleaseDebugHoldRequest)(nil),         // 97: slipway.v1.ReleaseDebugHoldRequest
+	(*ReleaseDebugHoldResponse)(nil),        // 98: slipway.v1.ReleaseDebugHoldResponse
+	(*HostedSuspension)(nil),                // 99: slipway.v1.HostedSuspension
+	(*GetHostedSuspensionRequest)(nil),      // 100: slipway.v1.GetHostedSuspensionRequest
+	(*GetHostedSuspensionResponse)(nil),     // 101: slipway.v1.GetHostedSuspensionResponse
+	(*SuspendHostedRunnersRequest)(nil),     // 102: slipway.v1.SuspendHostedRunnersRequest
+	(*SuspendHostedRunnersResponse)(nil),    // 103: slipway.v1.SuspendHostedRunnersResponse
+	(*ResumeHostedRunnersRequest)(nil),      // 104: slipway.v1.ResumeHostedRunnersRequest
+	(*ResumeHostedRunnersResponse)(nil),     // 105: slipway.v1.ResumeHostedRunnersResponse
+	(*ListRunnerPoolsRequest)(nil),          // 106: slipway.v1.ListRunnerPoolsRequest
+	(*ListRunnerPoolsResponse)(nil),         // 107: slipway.v1.ListRunnerPoolsResponse
+	(*GetRunnerPoolRequest)(nil),            // 108: slipway.v1.GetRunnerPoolRequest
+	(*GetRunnerPoolResponse)(nil),           // 109: slipway.v1.GetRunnerPoolResponse
+	(*CreateRunnerPoolRequest)(nil),         // 110: slipway.v1.CreateRunnerPoolRequest
+	(*CreateRunnerPoolResponse)(nil),        // 111: slipway.v1.CreateRunnerPoolResponse
+	(*UpdateRunnerPoolRequest)(nil),         // 112: slipway.v1.UpdateRunnerPoolRequest
+	(*UpdateRunnerPoolResponse)(nil),        // 113: slipway.v1.UpdateRunnerPoolResponse
+	(*DeleteRunnerPoolRequest)(nil),         // 114: slipway.v1.DeleteRunnerPoolRequest
+	(*DeleteRunnerPoolResponse)(nil),        // 115: slipway.v1.DeleteRunnerPoolResponse
+	(*CreateRegistrationTokenRequest)(nil),  // 116: slipway.v1.CreateRegistrationTokenRequest
+	(*CreateRegistrationTokenResponse)(nil), // 117: slipway.v1.CreateRegistrationTokenResponse
+	(*ListRegistrationTokensRequest)(nil),   // 118: slipway.v1.ListRegistrationTokensRequest
+	(*ListRegistrationTokensResponse)(nil),  // 119: slipway.v1.ListRegistrationTokensResponse
+	(*RevokeRegistrationTokenRequest)(nil),  // 120: slipway.v1.RevokeRegistrationTokenRequest
+	(*RevokeRegistrationTokenResponse)(nil), // 121: slipway.v1.RevokeRegistrationTokenResponse
+	(*ListRunnersRequest)(nil),              // 122: slipway.v1.ListRunnersRequest
+	(*ListRunnersResponse)(nil),             // 123: slipway.v1.ListRunnersResponse
+	(*GetRunnerRequest)(nil),                // 124: slipway.v1.GetRunnerRequest
+	(*GetRunnerResponse)(nil),               // 125: slipway.v1.GetRunnerResponse
+	(*UpdateRunnerRequest)(nil),             // 126: slipway.v1.UpdateRunnerRequest
+	(*UpdateRunnerResponse)(nil),            // 127: slipway.v1.UpdateRunnerResponse
+	(*DeleteRunnerRequest)(nil),             // 128: slipway.v1.DeleteRunnerRequest
+	(*DeleteRunnerResponse)(nil),            // 129: slipway.v1.DeleteRunnerResponse
+	(*LogLine)(nil),                         // 130: slipway.v1.LogLine
+	(*LogChunk)(nil),                        // 131: slipway.v1.LogChunk
+	(*TailRequest)(nil),                     // 132: slipway.v1.TailRequest
+	(*TailResponse)(nil),                    // 133: slipway.v1.TailResponse
+	(*GetLogsRequest)(nil),                  // 134: slipway.v1.GetLogsRequest
+	(*GetLogsResponse)(nil),                 // 135: slipway.v1.GetLogsResponse
+	(*SearchLogsRequest)(nil),               // 136: slipway.v1.SearchLogsRequest
+	(*LogMatch)(nil),                        // 137: slipway.v1.LogMatch
+	(*SearchLogsResponse)(nil),              // 138: slipway.v1.SearchLogsResponse
+	(*GetLogDownloadRequest)(nil),           // 139: slipway.v1.GetLogDownloadRequest
+	(*GetLogDownloadResponse)(nil),          // 140: slipway.v1.GetLogDownloadResponse
+	(*ListArtifactsRequest)(nil),            // 141: slipway.v1.ListArtifactsRequest
+	(*ListArtifactsResponse)(nil),           // 142: slipway.v1.ListArtifactsResponse
+	(*GetArtifactRequest)(nil),              // 143: slipway.v1.GetArtifactRequest
+	(*GetArtifactResponse)(nil),             // 144: slipway.v1.GetArtifactResponse
+	(*GetArtifactDownloadUrlRequest)(nil),   // 145: slipway.v1.GetArtifactDownloadUrlRequest
+	(*GetArtifactDownloadUrlResponse)(nil),  // 146: slipway.v1.GetArtifactDownloadUrlResponse
+	(*DeleteArtifactRequest)(nil),           // 147: slipway.v1.DeleteArtifactRequest
+	(*DeleteArtifactResponse)(nil),          // 148: slipway.v1.DeleteArtifactResponse
+	(*ListCacheEntriesRequest)(nil),         // 149: slipway.v1.ListCacheEntriesRequest
+	(*ListCacheEntriesResponse)(nil),        // 150: slipway.v1.ListCacheEntriesResponse
+	(*DeleteCacheEntryRequest)(nil),         // 151: slipway.v1.DeleteCacheEntryRequest
+	(*DeleteCacheEntryResponse)(nil),        // 152: slipway.v1.DeleteCacheEntryResponse
+	(*DeregisterRequest)(nil),               // 153: slipway.v1.DeregisterRequest
+	(*DeregisterResponse)(nil),              // 154: slipway.v1.DeregisterResponse
+	(*GetRunnerDownloadRequest)(nil),        // 155: slipway.v1.GetRunnerDownloadRequest
+	(*GetRunnerDownloadResponse)(nil),       // 156: slipway.v1.GetRunnerDownloadResponse
+	(*RegisterRequest)(nil),                 // 157: slipway.v1.RegisterRequest
+	(*RegisterResponse)(nil),                // 158: slipway.v1.RegisterResponse
+	(*JobRef)(nil),                          // 159: slipway.v1.JobRef
+	(*ConnectRequest)(nil),                  // 160: slipway.v1.ConnectRequest
+	(*JobRejected)(nil),                     // 161: slipway.v1.JobRejected
+	(*Hello)(nil),                           // 162: slipway.v1.Hello
+	(*Heartbeat)(nil),                       // 163: slipway.v1.Heartbeat
+	(*JobAccepted)(nil),                     // 164: slipway.v1.JobAccepted
+	(*StepUpdate)(nil),                      // 165: slipway.v1.StepUpdate
+	(*JobResult)(nil),                       // 166: slipway.v1.JobResult
+	(*ConnectResponse)(nil),                 // 167: slipway.v1.ConnectResponse
+	(*Welcome)(nil),                         // 168: slipway.v1.Welcome
+	(*JobAssignment)(nil),                   // 169: slipway.v1.JobAssignment
+	(*CancelJob)(nil),                       // 170: slipway.v1.CancelJob
+	(*LogAck)(nil),                          // 171: slipway.v1.LogAck
+	(*ServerError)(nil),                     // 172: slipway.v1.ServerError
+	(*Drain)(nil),                           // 173: slipway.v1.Drain
+	(*JobAck)(nil),                          // 174: slipway.v1.JobAck
+	(*Pong)(nil),                            // 175: slipway.v1.Pong
+	(*CreateArtifactRequest)(nil),           // 176: slipway.v1.CreateArtifactRequest
+	(*CreateArtifactResponse)(nil),          // 177: slipway.v1.CreateArtifactResponse
+	(*FinalizeArtifactRequest)(nil),         // 178: slipway.v1.FinalizeArtifactRequest
+	(*FinalizeArtifactResponse)(nil),        // 179: slipway.v1.FinalizeArtifactResponse
+	(*GetArtifactDownloadRequest)(nil),      // 180: slipway.v1.GetArtifactDownloadRequest
+	(*GetArtifactDownloadResponse)(nil),     // 181: slipway.v1.GetArtifactDownloadResponse
+	(*ListRunArtifactsRequest)(nil),         // 182: slipway.v1.ListRunArtifactsRequest
+	(*ListRunArtifactsResponse)(nil),        // 183: slipway.v1.ListRunArtifactsResponse
+	(*RunArtifactDownload)(nil),             // 184: slipway.v1.RunArtifactDownload
+	(*LookupCacheRequest)(nil),              // 185: slipway.v1.LookupCacheRequest
+	(*LookupCacheResponse)(nil),             // 186: slipway.v1.LookupCacheResponse
+	(*ReserveCacheRequest)(nil),             // 187: slipway.v1.ReserveCacheRequest
+	(*ReserveCacheResponse)(nil),            // 188: slipway.v1.ReserveCacheResponse
+	(*CommitCacheRequest)(nil),              // 189: slipway.v1.CommitCacheRequest
+	(*CommitCacheResponse)(nil),             // 190: slipway.v1.CommitCacheResponse
+	(*UploadTestReportRequest)(nil),         // 191: slipway.v1.UploadTestReportRequest
+	(*UploadTestReportResponse)(nil),        // 192: slipway.v1.UploadTestReportResponse
+	(*AnnotationInput)(nil),                 // 193: slipway.v1.AnnotationInput
+	(*AddAnnotationsRequest)(nil),           // 194: slipway.v1.AddAnnotationsRequest
+	(*AddAnnotationsResponse)(nil),          // 195: slipway.v1.AddAnnotationsResponse
+	(*IssueJobTokenRequest)(nil),            // 196: slipway.v1.IssueJobTokenRequest
+	(*IssueJobTokenResponse)(nil),           // 197: slipway.v1.IssueJobTokenResponse
+	nil,                                     // 198: slipway.v1.JobAssignment.EnvEntry
+	nil,                                     // 199: slipway.v1.JobAssignment.SecretsEntry
+	nil,                                     // 200: slipway.v1.CreateArtifactResponse.UploadHeadersEntry
+	nil,                                     // 201: slipway.v1.ReserveCacheResponse.UploadHeadersEntry
+	(*structpb.Struct)(nil),                 // 202: google.protobuf.Struct
+	(*Actor)(nil),                           // 203: slipway.v1.Actor
+	(*GitRef)(nil),                          // 204: slipway.v1.GitRef
+	(*timestamppb.Timestamp)(nil),           // 205: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),             // 206: google.protobuf.Duration
+	(*PageRequest)(nil),                     // 207: slipway.v1.PageRequest
+	(*PageResponse)(nil),                    // 208: slipway.v1.PageResponse
 }
 var file_slipway_v1_runs_proto_depIdxs = []int32{
-	182, // 0: slipway.v1.RunTrigger.payload:type_name -> google.protobuf.Struct
+	202, // 0: slipway.v1.RunTrigger.payload:type_name -> google.protobuf.Struct
 	0,   // 1: slipway.v1.Run.status:type_name -> slipway.v1.RunStatus
-	14,  // 2: slipway.v1.Run.trigger:type_name -> slipway.v1.RunTrigger
-	183, // 3: slipway.v1.Run.actor:type_name -> slipway.v1.Actor
-	184, // 4: slipway.v1.Run.git:type_name -> slipway.v1.GitRef
-	182, // 5: slipway.v1.Run.inputs:type_name -> google.protobuf.Struct
-	185, // 6: slipway.v1.Run.created_at:type_name -> google.protobuf.Timestamp
-	185, // 7: slipway.v1.Run.started_at:type_name -> google.protobuf.Timestamp
-	185, // 8: slipway.v1.Run.finished_at:type_name -> google.protobuf.Timestamp
-	186, // 9: slipway.v1.Run.duration:type_name -> google.protobuf.Duration
-	16,  // 10: slipway.v1.Run.jobs:type_name -> slipway.v1.RunJob
+	16,  // 2: slipway.v1.Run.trigger:type_name -> slipway.v1.RunTrigger
+	203, // 3: slipway.v1.Run.actor:type_name -> slipway.v1.Actor
+	204, // 4: slipway.v1.Run.git:type_name -> slipway.v1.GitRef
+	202, // 5: slipway.v1.Run.inputs:type_name -> google.protobuf.Struct
+	205, // 6: slipway.v1.Run.created_at:type_name -> google.protobuf.Timestamp
+	205, // 7: slipway.v1.Run.started_at:type_name -> google.protobuf.Timestamp
+	205, // 8: slipway.v1.Run.finished_at:type_name -> google.protobuf.Timestamp
+	206, // 9: slipway.v1.Run.duration:type_name -> google.protobuf.Duration
+	18,  // 10: slipway.v1.Run.jobs:type_name -> slipway.v1.RunJob
 	1,   // 11: slipway.v1.RunJob.status:type_name -> slipway.v1.RunJobStatus
-	182, // 12: slipway.v1.RunJob.matrix:type_name -> google.protobuf.Struct
-	182, // 13: slipway.v1.RunJob.outputs:type_name -> google.protobuf.Struct
-	185, // 14: slipway.v1.RunJob.queued_at:type_name -> google.protobuf.Timestamp
-	185, // 15: slipway.v1.RunJob.started_at:type_name -> google.protobuf.Timestamp
-	185, // 16: slipway.v1.RunJob.finished_at:type_name -> google.protobuf.Timestamp
-	186, // 17: slipway.v1.RunJob.duration:type_name -> google.protobuf.Duration
-	186, // 18: slipway.v1.RunJob.timeout:type_name -> google.protobuf.Duration
-	17,  // 19: slipway.v1.RunJob.steps:type_name -> slipway.v1.RunStep
+	202, // 12: slipway.v1.RunJob.matrix:type_name -> google.protobuf.Struct
+	202, // 13: slipway.v1.RunJob.outputs:type_name -> google.protobuf.Struct
+	205, // 14: slipway.v1.RunJob.queued_at:type_name -> google.protobuf.Timestamp
+	205, // 15: slipway.v1.RunJob.started_at:type_name -> google.protobuf.Timestamp
+	205, // 16: slipway.v1.RunJob.finished_at:type_name -> google.protobuf.Timestamp
+	206, // 17: slipway.v1.RunJob.duration:type_name -> google.protobuf.Duration
+	206, // 18: slipway.v1.RunJob.timeout:type_name -> google.protobuf.Duration
+	19,  // 19: slipway.v1.RunJob.steps:type_name -> slipway.v1.RunStep
 	2,   // 20: slipway.v1.RunStep.status:type_name -> slipway.v1.RunStepStatus
-	185, // 21: slipway.v1.RunStep.started_at:type_name -> google.protobuf.Timestamp
-	185, // 22: slipway.v1.RunStep.finished_at:type_name -> google.protobuf.Timestamp
-	186, // 23: slipway.v1.RunStep.duration:type_name -> google.protobuf.Duration
-	185, // 24: slipway.v1.RunArtifact.retention_until:type_name -> google.protobuf.Timestamp
-	185, // 25: slipway.v1.RunArtifact.created_at:type_name -> google.protobuf.Timestamp
-	185, // 26: slipway.v1.CacheEntry.created_at:type_name -> google.protobuf.Timestamp
-	185, // 27: slipway.v1.CacheEntry.last_hit_at:type_name -> google.protobuf.Timestamp
+	205, // 21: slipway.v1.RunStep.started_at:type_name -> google.protobuf.Timestamp
+	205, // 22: slipway.v1.RunStep.finished_at:type_name -> google.protobuf.Timestamp
+	206, // 23: slipway.v1.RunStep.duration:type_name -> google.protobuf.Duration
+	205, // 24: slipway.v1.RunArtifact.retention_until:type_name -> google.protobuf.Timestamp
+	205, // 25: slipway.v1.RunArtifact.created_at:type_name -> google.protobuf.Timestamp
+	205, // 26: slipway.v1.CacheEntry.created_at:type_name -> google.protobuf.Timestamp
+	205, // 27: slipway.v1.CacheEntry.last_hit_at:type_name -> google.protobuf.Timestamp
 	8,   // 28: slipway.v1.RunTestReport.format:type_name -> slipway.v1.ReportFormat
-	186, // 29: slipway.v1.RunTestReport.duration:type_name -> google.protobuf.Duration
-	185, // 30: slipway.v1.RunTestReport.created_at:type_name -> google.protobuf.Timestamp
+	206, // 29: slipway.v1.RunTestReport.duration:type_name -> google.protobuf.Duration
+	205, // 30: slipway.v1.RunTestReport.created_at:type_name -> google.protobuf.Timestamp
 	7,   // 31: slipway.v1.RunTestCase.status:type_name -> slipway.v1.TestStatus
-	186, // 32: slipway.v1.RunTestCase.duration:type_name -> google.protobuf.Duration
+	206, // 32: slipway.v1.RunTestCase.duration:type_name -> google.protobuf.Duration
 	8,   // 33: slipway.v1.RunCoverage.format:type_name -> slipway.v1.ReportFormat
-	185, // 34: slipway.v1.RunCoverage.created_at:type_name -> google.protobuf.Timestamp
+	205, // 34: slipway.v1.RunCoverage.created_at:type_name -> google.protobuf.Timestamp
 	9,   // 35: slipway.v1.RunAnnotation.level:type_name -> slipway.v1.AnnotationLevel
-	185, // 36: slipway.v1.RunAnnotation.created_at:type_name -> google.protobuf.Timestamp
+	205, // 36: slipway.v1.RunAnnotation.created_at:type_name -> google.protobuf.Timestamp
 	4,   // 37: slipway.v1.RunnerPool.kind:type_name -> slipway.v1.RunnerPoolKind
 	5,   // 38: slipway.v1.RunnerPool.executor:type_name -> slipway.v1.RunnerExecutor
-	185, // 39: slipway.v1.RunnerPool.created_at:type_name -> google.protobuf.Timestamp
-	186, // 40: slipway.v1.RunnerPool.no_runner_timeout:type_name -> google.protobuf.Duration
+	205, // 39: slipway.v1.RunnerPool.created_at:type_name -> google.protobuf.Timestamp
+	206, // 40: slipway.v1.RunnerPool.no_runner_timeout:type_name -> google.protobuf.Duration
 	3,   // 41: slipway.v1.Runner.status:type_name -> slipway.v1.RunnerStatus
-	185, // 42: slipway.v1.Runner.last_seen_at:type_name -> google.protobuf.Timestamp
-	185, // 43: slipway.v1.Runner.created_at:type_name -> google.protobuf.Timestamp
-	185, // 44: slipway.v1.RegistrationToken.expires_at:type_name -> google.protobuf.Timestamp
-	185, // 45: slipway.v1.RegistrationToken.created_at:type_name -> google.protobuf.Timestamp
-	187, // 46: slipway.v1.ListRunsRequest.page:type_name -> slipway.v1.PageRequest
-	15,  // 47: slipway.v1.ListRunsResponse.items:type_name -> slipway.v1.Run
-	188, // 48: slipway.v1.ListRunsResponse.page:type_name -> slipway.v1.PageResponse
-	15,  // 49: slipway.v1.GetRunResponse.run:type_name -> slipway.v1.Run
-	15,  // 50: slipway.v1.WatchRunResponse.snapshot:type_name -> slipway.v1.Run
-	33,  // 51: slipway.v1.WatchRunResponse.diff:type_name -> slipway.v1.RunDiff
-	15,  // 52: slipway.v1.RunDiff.run:type_name -> slipway.v1.Run
-	16,  // 53: slipway.v1.RunDiff.jobs:type_name -> slipway.v1.RunJob
-	17,  // 54: slipway.v1.RunDiff.steps:type_name -> slipway.v1.RunStep
-	185, // 55: slipway.v1.RunDiff.at:type_name -> google.protobuf.Timestamp
-	34,  // 56: slipway.v1.TriggerRunRequest.inputs:type_name -> slipway.v1.RunInput
-	15,  // 57: slipway.v1.TriggerRunResponse.run:type_name -> slipway.v1.Run
-	15,  // 58: slipway.v1.CancelRunResponse.run:type_name -> slipway.v1.Run
+	205, // 42: slipway.v1.Runner.last_seen_at:type_name -> google.protobuf.Timestamp
+	205, // 43: slipway.v1.Runner.created_at:type_name -> google.protobuf.Timestamp
+	205, // 44: slipway.v1.RegistrationToken.expires_at:type_name -> google.protobuf.Timestamp
+	205, // 45: slipway.v1.RegistrationToken.created_at:type_name -> google.protobuf.Timestamp
+	207, // 46: slipway.v1.ListRunsRequest.page:type_name -> slipway.v1.PageRequest
+	17,  // 47: slipway.v1.ListRunsResponse.items:type_name -> slipway.v1.Run
+	208, // 48: slipway.v1.ListRunsResponse.page:type_name -> slipway.v1.PageResponse
+	17,  // 49: slipway.v1.GetRunResponse.run:type_name -> slipway.v1.Run
+	17,  // 50: slipway.v1.WatchRunResponse.snapshot:type_name -> slipway.v1.Run
+	35,  // 51: slipway.v1.WatchRunResponse.diff:type_name -> slipway.v1.RunDiff
+	17,  // 52: slipway.v1.RunDiff.run:type_name -> slipway.v1.Run
+	18,  // 53: slipway.v1.RunDiff.jobs:type_name -> slipway.v1.RunJob
+	19,  // 54: slipway.v1.RunDiff.steps:type_name -> slipway.v1.RunStep
+	205, // 55: slipway.v1.RunDiff.at:type_name -> google.protobuf.Timestamp
+	36,  // 56: slipway.v1.TriggerRunRequest.inputs:type_name -> slipway.v1.RunInput
+	17,  // 57: slipway.v1.TriggerRunResponse.run:type_name -> slipway.v1.Run
+	17,  // 58: slipway.v1.CancelRunResponse.run:type_name -> slipway.v1.Run
 	10,  // 59: slipway.v1.RerunRunRequest.mode:type_name -> slipway.v1.RerunMode
-	15,  // 60: slipway.v1.RerunRunResponse.run:type_name -> slipway.v1.Run
-	16,  // 61: slipway.v1.CancelJobResponse.job:type_name -> slipway.v1.RunJob
-	187, // 62: slipway.v1.ListJobsRequest.page:type_name -> slipway.v1.PageRequest
-	16,  // 63: slipway.v1.ListJobsResponse.items:type_name -> slipway.v1.RunJob
-	188, // 64: slipway.v1.ListJobsResponse.page:type_name -> slipway.v1.PageResponse
-	16,  // 65: slipway.v1.GetJobResponse.job:type_name -> slipway.v1.RunJob
-	187, // 66: slipway.v1.ListTestReportsRequest.page:type_name -> slipway.v1.PageRequest
-	20,  // 67: slipway.v1.ListTestReportsResponse.items:type_name -> slipway.v1.RunTestReport
-	188, // 68: slipway.v1.ListTestReportsResponse.page:type_name -> slipway.v1.PageResponse
-	187, // 69: slipway.v1.ListTestCasesRequest.page:type_name -> slipway.v1.PageRequest
-	21,  // 70: slipway.v1.ListTestCasesResponse.items:type_name -> slipway.v1.RunTestCase
-	188, // 71: slipway.v1.ListTestCasesResponse.page:type_name -> slipway.v1.PageResponse
-	187, // 72: slipway.v1.ListCoverageRequest.page:type_name -> slipway.v1.PageRequest
-	22,  // 73: slipway.v1.ListCoverageResponse.items:type_name -> slipway.v1.RunCoverage
-	188, // 74: slipway.v1.ListCoverageResponse.page:type_name -> slipway.v1.PageResponse
-	187, // 75: slipway.v1.ListAnnotationsRequest.page:type_name -> slipway.v1.PageRequest
-	23,  // 76: slipway.v1.ListAnnotationsResponse.items:type_name -> slipway.v1.RunAnnotation
-	188, // 77: slipway.v1.ListAnnotationsResponse.page:type_name -> slipway.v1.PageResponse
+	17,  // 60: slipway.v1.RerunRunResponse.run:type_name -> slipway.v1.Run
+	18,  // 61: slipway.v1.CancelJobResponse.job:type_name -> slipway.v1.RunJob
+	207, // 62: slipway.v1.ListJobsRequest.page:type_name -> slipway.v1.PageRequest
+	18,  // 63: slipway.v1.ListJobsResponse.items:type_name -> slipway.v1.RunJob
+	208, // 64: slipway.v1.ListJobsResponse.page:type_name -> slipway.v1.PageResponse
+	18,  // 65: slipway.v1.GetJobResponse.job:type_name -> slipway.v1.RunJob
+	207, // 66: slipway.v1.ListTestReportsRequest.page:type_name -> slipway.v1.PageRequest
+	22,  // 67: slipway.v1.ListTestReportsResponse.items:type_name -> slipway.v1.RunTestReport
+	208, // 68: slipway.v1.ListTestReportsResponse.page:type_name -> slipway.v1.PageResponse
+	207, // 69: slipway.v1.ListTestCasesRequest.page:type_name -> slipway.v1.PageRequest
+	23,  // 70: slipway.v1.ListTestCasesResponse.items:type_name -> slipway.v1.RunTestCase
+	208, // 71: slipway.v1.ListTestCasesResponse.page:type_name -> slipway.v1.PageResponse
+	207, // 72: slipway.v1.ListCoverageRequest.page:type_name -> slipway.v1.PageRequest
+	24,  // 73: slipway.v1.ListCoverageResponse.items:type_name -> slipway.v1.RunCoverage
+	208, // 74: slipway.v1.ListCoverageResponse.page:type_name -> slipway.v1.PageResponse
+	207, // 75: slipway.v1.ListAnnotationsRequest.page:type_name -> slipway.v1.PageRequest
+	25,  // 76: slipway.v1.ListAnnotationsResponse.items:type_name -> slipway.v1.RunAnnotation
+	208, // 77: slipway.v1.ListAnnotationsResponse.page:type_name -> slipway.v1.PageResponse
 	0,   // 78: slipway.v1.GetBadgeResponse.status:type_name -> slipway.v1.RunStatus
-	185, // 79: slipway.v1.GetBadgeResponse.finished_at:type_name -> google.protobuf.Timestamp
-	186, // 80: slipway.v1.GetBadgeResponse.duration:type_name -> google.protobuf.Duration
-	186, // 81: slipway.v1.StepTimingStat.p50:type_name -> google.protobuf.Duration
-	186, // 82: slipway.v1.StepTimingStat.p95:type_name -> google.protobuf.Duration
-	186, // 83: slipway.v1.StepTimingStat.mean:type_name -> google.protobuf.Duration
-	186, // 84: slipway.v1.StepTimingStat.latest:type_name -> google.protobuf.Duration
-	58,  // 85: slipway.v1.GetStepTimingStatsResponse.items:type_name -> slipway.v1.StepTimingStat
+	205, // 79: slipway.v1.GetBadgeResponse.finished_at:type_name -> google.protobuf.Timestamp
+	206, // 80: slipway.v1.GetBadgeResponse.duration:type_name -> google.protobuf.Duration
+	206, // 81: slipway.v1.StepTimingStat.p50:type_name -> google.protobuf.Duration
+	206, // 82: slipway.v1.StepTimingStat.p95:type_name -> google.protobuf.Duration
+	206, // 83: slipway.v1.StepTimingStat.mean:type_name -> google.protobuf.Duration
+	206, // 84: slipway.v1.StepTimingStat.latest:type_name -> google.protobuf.Duration
+	60,  // 85: slipway.v1.GetStepTimingStatsResponse.items:type_name -> slipway.v1.StepTimingStat
 	11,  // 86: slipway.v1.GetInsightsSummaryRequest.branch_scope:type_name -> slipway.v1.InsightsBranchScope
-	185, // 87: slipway.v1.InsightsDay.day:type_name -> google.protobuf.Timestamp
-	186, // 88: slipway.v1.InsightsDay.p50:type_name -> google.protobuf.Duration
-	186, // 89: slipway.v1.InsightsDay.p95:type_name -> google.protobuf.Duration
-	185, // 90: slipway.v1.GetInsightsSummaryResponse.from:type_name -> google.protobuf.Timestamp
-	185, // 91: slipway.v1.GetInsightsSummaryResponse.to:type_name -> google.protobuf.Timestamp
-	186, // 92: slipway.v1.GetInsightsSummaryResponse.p50:type_name -> google.protobuf.Duration
-	186, // 93: slipway.v1.GetInsightsSummaryResponse.p95:type_name -> google.protobuf.Duration
-	186, // 94: slipway.v1.GetInsightsSummaryResponse.p50_previous:type_name -> google.protobuf.Duration
-	61,  // 95: slipway.v1.GetInsightsSummaryResponse.days:type_name -> slipway.v1.InsightsDay
-	15,  // 96: slipway.v1.ProjectRunSummary.latest_run:type_name -> slipway.v1.Run
+	205, // 87: slipway.v1.InsightsDay.day:type_name -> google.protobuf.Timestamp
+	206, // 88: slipway.v1.InsightsDay.p50:type_name -> google.protobuf.Duration
+	206, // 89: slipway.v1.InsightsDay.p95:type_name -> google.protobuf.Duration
+	205, // 90: slipway.v1.GetInsightsSummaryResponse.from:type_name -> google.protobuf.Timestamp
+	205, // 91: slipway.v1.GetInsightsSummaryResponse.to:type_name -> google.protobuf.Timestamp
+	206, // 92: slipway.v1.GetInsightsSummaryResponse.p50:type_name -> google.protobuf.Duration
+	206, // 93: slipway.v1.GetInsightsSummaryResponse.p95:type_name -> google.protobuf.Duration
+	206, // 94: slipway.v1.GetInsightsSummaryResponse.p50_previous:type_name -> google.protobuf.Duration
+	63,  // 95: slipway.v1.GetInsightsSummaryResponse.days:type_name -> slipway.v1.InsightsDay
+	17,  // 96: slipway.v1.ProjectRunSummary.latest_run:type_name -> slipway.v1.Run
 	0,   // 97: slipway.v1.ProjectRunSummary.recent_statuses:type_name -> slipway.v1.RunStatus
-	185, // 98: slipway.v1.ProjectRunSummary.last_activity_at:type_name -> google.protobuf.Timestamp
-	185, // 99: slipway.v1.GetOrgRunOverviewResponse.from:type_name -> google.protobuf.Timestamp
-	185, // 100: slipway.v1.GetOrgRunOverviewResponse.to:type_name -> google.protobuf.Timestamp
-	61,  // 101: slipway.v1.GetOrgRunOverviewResponse.days:type_name -> slipway.v1.InsightsDay
-	64,  // 102: slipway.v1.GetOrgRunOverviewResponse.projects:type_name -> slipway.v1.ProjectRunSummary
-	187, // 103: slipway.v1.ListFlakyTestsRequest.page:type_name -> slipway.v1.PageRequest
+	205, // 98: slipway.v1.ProjectRunSummary.last_activity_at:type_name -> google.protobuf.Timestamp
+	205, // 99: slipway.v1.GetOrgRunOverviewResponse.from:type_name -> google.protobuf.Timestamp
+	205, // 100: slipway.v1.GetOrgRunOverviewResponse.to:type_name -> google.protobuf.Timestamp
+	63,  // 101: slipway.v1.GetOrgRunOverviewResponse.days:type_name -> slipway.v1.InsightsDay
+	66,  // 102: slipway.v1.GetOrgRunOverviewResponse.projects:type_name -> slipway.v1.ProjectRunSummary
+	207, // 103: slipway.v1.ListFlakyTestsRequest.page:type_name -> slipway.v1.PageRequest
 	12,  // 104: slipway.v1.FlakeOccurrence.kind:type_name -> slipway.v1.FlakeKind
-	185, // 105: slipway.v1.FlakeOccurrence.at:type_name -> google.protobuf.Timestamp
-	185, // 106: slipway.v1.FlakyTest.first_flaky_at:type_name -> google.protobuf.Timestamp
-	185, // 107: slipway.v1.FlakyTest.last_flaky_at:type_name -> google.protobuf.Timestamp
-	185, // 108: slipway.v1.FlakyTest.last_seen_at:type_name -> google.protobuf.Timestamp
+	205, // 105: slipway.v1.FlakeOccurrence.at:type_name -> google.protobuf.Timestamp
+	205, // 106: slipway.v1.FlakyTest.first_flaky_at:type_name -> google.protobuf.Timestamp
+	205, // 107: slipway.v1.FlakyTest.last_flaky_at:type_name -> google.protobuf.Timestamp
+	205, // 108: slipway.v1.FlakyTest.last_seen_at:type_name -> google.protobuf.Timestamp
 	7,   // 109: slipway.v1.FlakyTest.last_status:type_name -> slipway.v1.TestStatus
-	67,  // 110: slipway.v1.FlakyTest.recent:type_name -> slipway.v1.FlakeOccurrence
-	68,  // 111: slipway.v1.ListFlakyTestsResponse.items:type_name -> slipway.v1.FlakyTest
-	188, // 112: slipway.v1.ListFlakyTestsResponse.page:type_name -> slipway.v1.PageResponse
-	187, // 113: slipway.v1.ListSlowTestsRequest.page:type_name -> slipway.v1.PageRequest
-	186, // 114: slipway.v1.SlowTest.avg_duration:type_name -> google.protobuf.Duration
-	186, // 115: slipway.v1.SlowTest.last_duration:type_name -> google.protobuf.Duration
-	186, // 116: slipway.v1.SlowTest.max_duration:type_name -> google.protobuf.Duration
-	185, // 117: slipway.v1.SlowTest.last_seen_at:type_name -> google.protobuf.Timestamp
-	71,  // 118: slipway.v1.ListSlowTestsResponse.items:type_name -> slipway.v1.SlowTest
-	188, // 119: slipway.v1.ListSlowTestsResponse.page:type_name -> slipway.v1.PageResponse
+	69,  // 110: slipway.v1.FlakyTest.recent:type_name -> slipway.v1.FlakeOccurrence
+	70,  // 111: slipway.v1.ListFlakyTestsResponse.items:type_name -> slipway.v1.FlakyTest
+	208, // 112: slipway.v1.ListFlakyTestsResponse.page:type_name -> slipway.v1.PageResponse
+	207, // 113: slipway.v1.ListSlowTestsRequest.page:type_name -> slipway.v1.PageRequest
+	206, // 114: slipway.v1.SlowTest.avg_duration:type_name -> google.protobuf.Duration
+	206, // 115: slipway.v1.SlowTest.last_duration:type_name -> google.protobuf.Duration
+	206, // 116: slipway.v1.SlowTest.max_duration:type_name -> google.protobuf.Duration
+	205, // 117: slipway.v1.SlowTest.last_seen_at:type_name -> google.protobuf.Timestamp
+	73,  // 118: slipway.v1.ListSlowTestsResponse.items:type_name -> slipway.v1.SlowTest
+	208, // 119: slipway.v1.ListSlowTestsResponse.page:type_name -> slipway.v1.PageResponse
 	11,  // 120: slipway.v1.ListJobDurationsRequest.branch_scope:type_name -> slipway.v1.InsightsBranchScope
 	13,  // 121: slipway.v1.ListJobDurationsRequest.order:type_name -> slipway.v1.JobDurationOrder
-	187, // 122: slipway.v1.ListJobDurationsRequest.page:type_name -> slipway.v1.PageRequest
-	186, // 123: slipway.v1.JobDuration.p50:type_name -> google.protobuf.Duration
-	186, // 124: slipway.v1.JobDuration.p95:type_name -> google.protobuf.Duration
-	186, // 125: slipway.v1.JobDuration.p50_previous:type_name -> google.protobuf.Duration
-	74,  // 126: slipway.v1.ListJobDurationsResponse.items:type_name -> slipway.v1.JobDuration
-	188, // 127: slipway.v1.ListJobDurationsResponse.page:type_name -> slipway.v1.PageResponse
-	187, // 128: slipway.v1.ListCacheStatsRequest.page:type_name -> slipway.v1.PageRequest
-	185, // 129: slipway.v1.CacheStat.last_day:type_name -> google.protobuf.Timestamp
-	77,  // 130: slipway.v1.ListCacheStatsResponse.items:type_name -> slipway.v1.CacheStat
-	188, // 131: slipway.v1.ListCacheStatsResponse.page:type_name -> slipway.v1.PageResponse
-	185, // 132: slipway.v1.HostedSuspension.suspended_at:type_name -> google.protobuf.Timestamp
-	79,  // 133: slipway.v1.GetHostedSuspensionResponse.suspension:type_name -> slipway.v1.HostedSuspension
-	79,  // 134: slipway.v1.SuspendHostedRunnersResponse.suspension:type_name -> slipway.v1.HostedSuspension
-	187, // 135: slipway.v1.ListRunnerPoolsRequest.page:type_name -> slipway.v1.PageRequest
-	24,  // 136: slipway.v1.ListRunnerPoolsResponse.items:type_name -> slipway.v1.RunnerPool
-	188, // 137: slipway.v1.ListRunnerPoolsResponse.page:type_name -> slipway.v1.PageResponse
-	24,  // 138: slipway.v1.GetRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
-	4,   // 139: slipway.v1.CreateRunnerPoolRequest.kind:type_name -> slipway.v1.RunnerPoolKind
-	5,   // 140: slipway.v1.CreateRunnerPoolRequest.executor:type_name -> slipway.v1.RunnerExecutor
-	186, // 141: slipway.v1.CreateRunnerPoolRequest.no_runner_timeout:type_name -> google.protobuf.Duration
-	24,  // 142: slipway.v1.CreateRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
-	186, // 143: slipway.v1.UpdateRunnerPoolRequest.no_runner_timeout:type_name -> google.protobuf.Duration
-	24,  // 144: slipway.v1.UpdateRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
-	186, // 145: slipway.v1.CreateRegistrationTokenRequest.ttl:type_name -> google.protobuf.Duration
-	26,  // 146: slipway.v1.CreateRegistrationTokenResponse.token:type_name -> slipway.v1.RegistrationToken
-	26,  // 147: slipway.v1.ListRegistrationTokensResponse.items:type_name -> slipway.v1.RegistrationToken
-	187, // 148: slipway.v1.ListRunnersRequest.page:type_name -> slipway.v1.PageRequest
-	25,  // 149: slipway.v1.ListRunnersResponse.items:type_name -> slipway.v1.Runner
-	188, // 150: slipway.v1.ListRunnersResponse.page:type_name -> slipway.v1.PageResponse
-	25,  // 151: slipway.v1.GetRunnerResponse.runner:type_name -> slipway.v1.Runner
-	16,  // 152: slipway.v1.GetRunnerResponse.active_jobs:type_name -> slipway.v1.RunJob
-	25,  // 153: slipway.v1.UpdateRunnerResponse.runner:type_name -> slipway.v1.Runner
-	185, // 154: slipway.v1.LogLine.ts:type_name -> google.protobuf.Timestamp
-	6,   // 155: slipway.v1.LogLine.stream:type_name -> slipway.v1.LogStream
-	110, // 156: slipway.v1.LogChunk.lines:type_name -> slipway.v1.LogLine
-	110, // 157: slipway.v1.TailResponse.lines:type_name -> slipway.v1.LogLine
-	110, // 158: slipway.v1.GetLogsResponse.lines:type_name -> slipway.v1.LogLine
-	110, // 159: slipway.v1.LogMatch.line:type_name -> slipway.v1.LogLine
-	110, // 160: slipway.v1.LogMatch.before:type_name -> slipway.v1.LogLine
-	110, // 161: slipway.v1.LogMatch.after:type_name -> slipway.v1.LogLine
-	117, // 162: slipway.v1.SearchLogsResponse.matches:type_name -> slipway.v1.LogMatch
-	185, // 163: slipway.v1.GetLogDownloadResponse.expires_at:type_name -> google.protobuf.Timestamp
-	187, // 164: slipway.v1.ListArtifactsRequest.page:type_name -> slipway.v1.PageRequest
-	18,  // 165: slipway.v1.ListArtifactsResponse.items:type_name -> slipway.v1.RunArtifact
-	188, // 166: slipway.v1.ListArtifactsResponse.page:type_name -> slipway.v1.PageResponse
-	18,  // 167: slipway.v1.GetArtifactResponse.artifact:type_name -> slipway.v1.RunArtifact
-	185, // 168: slipway.v1.GetArtifactDownloadUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
-	187, // 169: slipway.v1.ListCacheEntriesRequest.page:type_name -> slipway.v1.PageRequest
-	19,  // 170: slipway.v1.ListCacheEntriesResponse.items:type_name -> slipway.v1.CacheEntry
-	188, // 171: slipway.v1.ListCacheEntriesResponse.page:type_name -> slipway.v1.PageResponse
-	5,   // 172: slipway.v1.RegisterRequest.executor:type_name -> slipway.v1.RunnerExecutor
-	186, // 173: slipway.v1.RegisterResponse.heartbeat_interval:type_name -> google.protobuf.Duration
-	186, // 174: slipway.v1.RegisterResponse.lease_ttl:type_name -> google.protobuf.Duration
-	142, // 175: slipway.v1.ConnectRequest.hello:type_name -> slipway.v1.Hello
-	143, // 176: slipway.v1.ConnectRequest.heartbeat:type_name -> slipway.v1.Heartbeat
-	144, // 177: slipway.v1.ConnectRequest.accepted:type_name -> slipway.v1.JobAccepted
-	145, // 178: slipway.v1.ConnectRequest.step_update:type_name -> slipway.v1.StepUpdate
-	111, // 179: slipway.v1.ConnectRequest.log_chunk:type_name -> slipway.v1.LogChunk
-	146, // 180: slipway.v1.ConnectRequest.result:type_name -> slipway.v1.JobResult
-	141, // 181: slipway.v1.ConnectRequest.rejected:type_name -> slipway.v1.JobRejected
-	139, // 182: slipway.v1.JobRejected.job:type_name -> slipway.v1.JobRef
-	139, // 183: slipway.v1.Hello.running:type_name -> slipway.v1.JobRef
-	139, // 184: slipway.v1.Heartbeat.running:type_name -> slipway.v1.JobRef
-	139, // 185: slipway.v1.JobAccepted.job:type_name -> slipway.v1.JobRef
-	139, // 186: slipway.v1.StepUpdate.job:type_name -> slipway.v1.JobRef
-	2,   // 187: slipway.v1.StepUpdate.status:type_name -> slipway.v1.RunStepStatus
-	185, // 188: slipway.v1.StepUpdate.started_at:type_name -> google.protobuf.Timestamp
-	185, // 189: slipway.v1.StepUpdate.finished_at:type_name -> google.protobuf.Timestamp
-	182, // 190: slipway.v1.StepUpdate.outputs:type_name -> google.protobuf.Struct
-	139, // 191: slipway.v1.JobResult.job:type_name -> slipway.v1.JobRef
-	1,   // 192: slipway.v1.JobResult.status:type_name -> slipway.v1.RunJobStatus
-	182, // 193: slipway.v1.JobResult.outputs:type_name -> google.protobuf.Struct
-	148, // 194: slipway.v1.ConnectResponse.welcome:type_name -> slipway.v1.Welcome
-	149, // 195: slipway.v1.ConnectResponse.assignment:type_name -> slipway.v1.JobAssignment
-	150, // 196: slipway.v1.ConnectResponse.cancel:type_name -> slipway.v1.CancelJob
-	151, // 197: slipway.v1.ConnectResponse.log_ack:type_name -> slipway.v1.LogAck
-	152, // 198: slipway.v1.ConnectResponse.error:type_name -> slipway.v1.ServerError
-	153, // 199: slipway.v1.ConnectResponse.drain:type_name -> slipway.v1.Drain
-	154, // 200: slipway.v1.ConnectResponse.job_ack:type_name -> slipway.v1.JobAck
-	155, // 201: slipway.v1.ConnectResponse.pong:type_name -> slipway.v1.Pong
-	186, // 202: slipway.v1.Welcome.heartbeat_interval:type_name -> google.protobuf.Duration
-	186, // 203: slipway.v1.Welcome.lease_ttl:type_name -> google.protobuf.Duration
-	185, // 204: slipway.v1.Welcome.server_time:type_name -> google.protobuf.Timestamp
-	139, // 205: slipway.v1.Welcome.revoked:type_name -> slipway.v1.JobRef
-	139, // 206: slipway.v1.JobAssignment.job:type_name -> slipway.v1.JobRef
-	185, // 207: slipway.v1.JobAssignment.lease_expires_at:type_name -> google.protobuf.Timestamp
-	184, // 208: slipway.v1.JobAssignment.git:type_name -> slipway.v1.GitRef
-	182, // 209: slipway.v1.JobAssignment.event:type_name -> google.protobuf.Struct
-	182, // 210: slipway.v1.JobAssignment.inputs:type_name -> google.protobuf.Struct
-	182, // 211: slipway.v1.JobAssignment.matrix:type_name -> google.protobuf.Struct
-	182, // 212: slipway.v1.JobAssignment.needs:type_name -> google.protobuf.Struct
-	182, // 213: slipway.v1.JobAssignment.spec:type_name -> google.protobuf.Struct
-	178, // 214: slipway.v1.JobAssignment.env:type_name -> slipway.v1.JobAssignment.EnvEntry
-	179, // 215: slipway.v1.JobAssignment.secrets:type_name -> slipway.v1.JobAssignment.SecretsEntry
-	186, // 216: slipway.v1.JobAssignment.timeout:type_name -> google.protobuf.Duration
-	182, // 217: slipway.v1.JobAssignment.eval_context:type_name -> google.protobuf.Struct
-	139, // 218: slipway.v1.CancelJob.job:type_name -> slipway.v1.JobRef
-	186, // 219: slipway.v1.CancelJob.grace:type_name -> google.protobuf.Duration
-	139, // 220: slipway.v1.LogAck.job:type_name -> slipway.v1.JobRef
-	139, // 221: slipway.v1.ServerError.job:type_name -> slipway.v1.JobRef
-	139, // 222: slipway.v1.JobAck.job:type_name -> slipway.v1.JobRef
-	2,   // 223: slipway.v1.JobAck.step_status:type_name -> slipway.v1.RunStepStatus
-	185, // 224: slipway.v1.Pong.at:type_name -> google.protobuf.Timestamp
-	139, // 225: slipway.v1.CreateArtifactRequest.job:type_name -> slipway.v1.JobRef
-	186, // 226: slipway.v1.CreateArtifactRequest.retention:type_name -> google.protobuf.Duration
-	180, // 227: slipway.v1.CreateArtifactResponse.upload_headers:type_name -> slipway.v1.CreateArtifactResponse.UploadHeadersEntry
-	185, // 228: slipway.v1.CreateArtifactResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 229: slipway.v1.FinalizeArtifactRequest.job:type_name -> slipway.v1.JobRef
-	18,  // 230: slipway.v1.FinalizeArtifactResponse.artifact:type_name -> slipway.v1.RunArtifact
-	139, // 231: slipway.v1.GetArtifactDownloadRequest.job:type_name -> slipway.v1.JobRef
-	185, // 232: slipway.v1.GetArtifactDownloadResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 233: slipway.v1.ListRunArtifactsRequest.job:type_name -> slipway.v1.JobRef
-	187, // 234: slipway.v1.ListRunArtifactsRequest.page:type_name -> slipway.v1.PageRequest
-	164, // 235: slipway.v1.ListRunArtifactsResponse.items:type_name -> slipway.v1.RunArtifactDownload
-	188, // 236: slipway.v1.ListRunArtifactsResponse.page:type_name -> slipway.v1.PageResponse
-	185, // 237: slipway.v1.RunArtifactDownload.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 238: slipway.v1.LookupCacheRequest.job:type_name -> slipway.v1.JobRef
-	139, // 239: slipway.v1.ReserveCacheRequest.job:type_name -> slipway.v1.JobRef
-	181, // 240: slipway.v1.ReserveCacheResponse.upload_headers:type_name -> slipway.v1.ReserveCacheResponse.UploadHeadersEntry
-	185, // 241: slipway.v1.ReserveCacheResponse.expires_at:type_name -> google.protobuf.Timestamp
-	139, // 242: slipway.v1.CommitCacheRequest.job:type_name -> slipway.v1.JobRef
-	19,  // 243: slipway.v1.CommitCacheResponse.entry:type_name -> slipway.v1.CacheEntry
-	139, // 244: slipway.v1.UploadTestReportRequest.job:type_name -> slipway.v1.JobRef
-	8,   // 245: slipway.v1.UploadTestReportRequest.format:type_name -> slipway.v1.ReportFormat
-	20,  // 246: slipway.v1.UploadTestReportResponse.report:type_name -> slipway.v1.RunTestReport
-	22,  // 247: slipway.v1.UploadTestReportResponse.coverage:type_name -> slipway.v1.RunCoverage
-	9,   // 248: slipway.v1.AnnotationInput.level:type_name -> slipway.v1.AnnotationLevel
-	139, // 249: slipway.v1.AddAnnotationsRequest.job:type_name -> slipway.v1.JobRef
-	173, // 250: slipway.v1.AddAnnotationsRequest.annotations:type_name -> slipway.v1.AnnotationInput
-	139, // 251: slipway.v1.IssueJobTokenRequest.job:type_name -> slipway.v1.JobRef
-	185, // 252: slipway.v1.IssueJobTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
-	27,  // 253: slipway.v1.RunService.ListRuns:input_type -> slipway.v1.ListRunsRequest
-	29,  // 254: slipway.v1.RunService.GetRun:input_type -> slipway.v1.GetRunRequest
-	31,  // 255: slipway.v1.RunService.WatchRun:input_type -> slipway.v1.WatchRunRequest
-	35,  // 256: slipway.v1.RunService.TriggerRun:input_type -> slipway.v1.TriggerRunRequest
-	37,  // 257: slipway.v1.RunService.CancelRun:input_type -> slipway.v1.CancelRunRequest
-	39,  // 258: slipway.v1.RunService.RerunRun:input_type -> slipway.v1.RerunRunRequest
-	41,  // 259: slipway.v1.RunService.CancelJob:input_type -> slipway.v1.CancelJobRequest
-	43,  // 260: slipway.v1.RunService.ListJobs:input_type -> slipway.v1.ListJobsRequest
-	45,  // 261: slipway.v1.RunService.GetJob:input_type -> slipway.v1.GetJobRequest
-	47,  // 262: slipway.v1.RunService.ListTestReports:input_type -> slipway.v1.ListTestReportsRequest
-	49,  // 263: slipway.v1.RunService.ListTestCases:input_type -> slipway.v1.ListTestCasesRequest
-	51,  // 264: slipway.v1.RunService.ListCoverage:input_type -> slipway.v1.ListCoverageRequest
-	53,  // 265: slipway.v1.RunService.ListAnnotations:input_type -> slipway.v1.ListAnnotationsRequest
-	55,  // 266: slipway.v1.RunService.GetBadge:input_type -> slipway.v1.GetBadgeRequest
-	57,  // 267: slipway.v1.RunService.GetStepTimingStats:input_type -> slipway.v1.GetStepTimingStatsRequest
-	60,  // 268: slipway.v1.RunService.GetInsightsSummary:input_type -> slipway.v1.GetInsightsSummaryRequest
-	66,  // 269: slipway.v1.RunService.ListFlakyTests:input_type -> slipway.v1.ListFlakyTestsRequest
-	70,  // 270: slipway.v1.RunService.ListSlowTests:input_type -> slipway.v1.ListSlowTestsRequest
-	73,  // 271: slipway.v1.RunService.ListJobDurations:input_type -> slipway.v1.ListJobDurationsRequest
-	76,  // 272: slipway.v1.RunService.ListCacheStats:input_type -> slipway.v1.ListCacheStatsRequest
-	63,  // 273: slipway.v1.RunService.GetOrgRunOverview:input_type -> slipway.v1.GetOrgRunOverviewRequest
-	86,  // 274: slipway.v1.RunnerPoolService.ListRunnerPools:input_type -> slipway.v1.ListRunnerPoolsRequest
-	88,  // 275: slipway.v1.RunnerPoolService.GetRunnerPool:input_type -> slipway.v1.GetRunnerPoolRequest
-	90,  // 276: slipway.v1.RunnerPoolService.CreateRunnerPool:input_type -> slipway.v1.CreateRunnerPoolRequest
-	92,  // 277: slipway.v1.RunnerPoolService.UpdateRunnerPool:input_type -> slipway.v1.UpdateRunnerPoolRequest
-	94,  // 278: slipway.v1.RunnerPoolService.DeleteRunnerPool:input_type -> slipway.v1.DeleteRunnerPoolRequest
-	96,  // 279: slipway.v1.RunnerPoolService.CreateRegistrationToken:input_type -> slipway.v1.CreateRegistrationTokenRequest
-	98,  // 280: slipway.v1.RunnerPoolService.ListRegistrationTokens:input_type -> slipway.v1.ListRegistrationTokensRequest
-	100, // 281: slipway.v1.RunnerPoolService.RevokeRegistrationToken:input_type -> slipway.v1.RevokeRegistrationTokenRequest
-	102, // 282: slipway.v1.RunnerPoolService.ListRunners:input_type -> slipway.v1.ListRunnersRequest
-	104, // 283: slipway.v1.RunnerPoolService.GetRunner:input_type -> slipway.v1.GetRunnerRequest
-	106, // 284: slipway.v1.RunnerPoolService.UpdateRunner:input_type -> slipway.v1.UpdateRunnerRequest
-	108, // 285: slipway.v1.RunnerPoolService.DeleteRunner:input_type -> slipway.v1.DeleteRunnerRequest
-	80,  // 286: slipway.v1.RunnerPoolService.GetHostedSuspension:input_type -> slipway.v1.GetHostedSuspensionRequest
-	82,  // 287: slipway.v1.RunnerPoolService.SuspendHostedRunners:input_type -> slipway.v1.SuspendHostedRunnersRequest
-	84,  // 288: slipway.v1.RunnerPoolService.ResumeHostedRunners:input_type -> slipway.v1.ResumeHostedRunnersRequest
-	112, // 289: slipway.v1.LogService.Tail:input_type -> slipway.v1.TailRequest
-	114, // 290: slipway.v1.LogService.GetLogs:input_type -> slipway.v1.GetLogsRequest
-	116, // 291: slipway.v1.LogService.SearchLogs:input_type -> slipway.v1.SearchLogsRequest
-	119, // 292: slipway.v1.LogService.GetLogDownload:input_type -> slipway.v1.GetLogDownloadRequest
-	121, // 293: slipway.v1.ArtifactService.ListArtifacts:input_type -> slipway.v1.ListArtifactsRequest
-	123, // 294: slipway.v1.ArtifactService.GetArtifact:input_type -> slipway.v1.GetArtifactRequest
-	125, // 295: slipway.v1.ArtifactService.GetArtifactDownloadUrl:input_type -> slipway.v1.GetArtifactDownloadUrlRequest
-	127, // 296: slipway.v1.ArtifactService.DeleteArtifact:input_type -> slipway.v1.DeleteArtifactRequest
-	129, // 297: slipway.v1.ArtifactService.ListCacheEntries:input_type -> slipway.v1.ListCacheEntriesRequest
-	131, // 298: slipway.v1.ArtifactService.DeleteCacheEntry:input_type -> slipway.v1.DeleteCacheEntryRequest
-	137, // 299: slipway.v1.RunnerService.Register:input_type -> slipway.v1.RegisterRequest
-	140, // 300: slipway.v1.RunnerService.Connect:input_type -> slipway.v1.ConnectRequest
-	156, // 301: slipway.v1.RunnerService.CreateArtifact:input_type -> slipway.v1.CreateArtifactRequest
-	158, // 302: slipway.v1.RunnerService.FinalizeArtifact:input_type -> slipway.v1.FinalizeArtifactRequest
-	160, // 303: slipway.v1.RunnerService.GetArtifactDownload:input_type -> slipway.v1.GetArtifactDownloadRequest
-	162, // 304: slipway.v1.RunnerService.ListRunArtifacts:input_type -> slipway.v1.ListRunArtifactsRequest
-	165, // 305: slipway.v1.RunnerService.LookupCache:input_type -> slipway.v1.LookupCacheRequest
-	167, // 306: slipway.v1.RunnerService.ReserveCache:input_type -> slipway.v1.ReserveCacheRequest
-	169, // 307: slipway.v1.RunnerService.CommitCache:input_type -> slipway.v1.CommitCacheRequest
-	171, // 308: slipway.v1.RunnerService.UploadTestReport:input_type -> slipway.v1.UploadTestReportRequest
-	174, // 309: slipway.v1.RunnerService.AddAnnotations:input_type -> slipway.v1.AddAnnotationsRequest
-	176, // 310: slipway.v1.RunnerService.IssueJobToken:input_type -> slipway.v1.IssueJobTokenRequest
-	135, // 311: slipway.v1.RunnerService.GetRunnerDownload:input_type -> slipway.v1.GetRunnerDownloadRequest
-	133, // 312: slipway.v1.RunnerService.Deregister:input_type -> slipway.v1.DeregisterRequest
-	28,  // 313: slipway.v1.RunService.ListRuns:output_type -> slipway.v1.ListRunsResponse
-	30,  // 314: slipway.v1.RunService.GetRun:output_type -> slipway.v1.GetRunResponse
-	32,  // 315: slipway.v1.RunService.WatchRun:output_type -> slipway.v1.WatchRunResponse
-	36,  // 316: slipway.v1.RunService.TriggerRun:output_type -> slipway.v1.TriggerRunResponse
-	38,  // 317: slipway.v1.RunService.CancelRun:output_type -> slipway.v1.CancelRunResponse
-	40,  // 318: slipway.v1.RunService.RerunRun:output_type -> slipway.v1.RerunRunResponse
-	42,  // 319: slipway.v1.RunService.CancelJob:output_type -> slipway.v1.CancelJobResponse
-	44,  // 320: slipway.v1.RunService.ListJobs:output_type -> slipway.v1.ListJobsResponse
-	46,  // 321: slipway.v1.RunService.GetJob:output_type -> slipway.v1.GetJobResponse
-	48,  // 322: slipway.v1.RunService.ListTestReports:output_type -> slipway.v1.ListTestReportsResponse
-	50,  // 323: slipway.v1.RunService.ListTestCases:output_type -> slipway.v1.ListTestCasesResponse
-	52,  // 324: slipway.v1.RunService.ListCoverage:output_type -> slipway.v1.ListCoverageResponse
-	54,  // 325: slipway.v1.RunService.ListAnnotations:output_type -> slipway.v1.ListAnnotationsResponse
-	56,  // 326: slipway.v1.RunService.GetBadge:output_type -> slipway.v1.GetBadgeResponse
-	59,  // 327: slipway.v1.RunService.GetStepTimingStats:output_type -> slipway.v1.GetStepTimingStatsResponse
-	62,  // 328: slipway.v1.RunService.GetInsightsSummary:output_type -> slipway.v1.GetInsightsSummaryResponse
-	69,  // 329: slipway.v1.RunService.ListFlakyTests:output_type -> slipway.v1.ListFlakyTestsResponse
-	72,  // 330: slipway.v1.RunService.ListSlowTests:output_type -> slipway.v1.ListSlowTestsResponse
-	75,  // 331: slipway.v1.RunService.ListJobDurations:output_type -> slipway.v1.ListJobDurationsResponse
-	78,  // 332: slipway.v1.RunService.ListCacheStats:output_type -> slipway.v1.ListCacheStatsResponse
-	65,  // 333: slipway.v1.RunService.GetOrgRunOverview:output_type -> slipway.v1.GetOrgRunOverviewResponse
-	87,  // 334: slipway.v1.RunnerPoolService.ListRunnerPools:output_type -> slipway.v1.ListRunnerPoolsResponse
-	89,  // 335: slipway.v1.RunnerPoolService.GetRunnerPool:output_type -> slipway.v1.GetRunnerPoolResponse
-	91,  // 336: slipway.v1.RunnerPoolService.CreateRunnerPool:output_type -> slipway.v1.CreateRunnerPoolResponse
-	93,  // 337: slipway.v1.RunnerPoolService.UpdateRunnerPool:output_type -> slipway.v1.UpdateRunnerPoolResponse
-	95,  // 338: slipway.v1.RunnerPoolService.DeleteRunnerPool:output_type -> slipway.v1.DeleteRunnerPoolResponse
-	97,  // 339: slipway.v1.RunnerPoolService.CreateRegistrationToken:output_type -> slipway.v1.CreateRegistrationTokenResponse
-	99,  // 340: slipway.v1.RunnerPoolService.ListRegistrationTokens:output_type -> slipway.v1.ListRegistrationTokensResponse
-	101, // 341: slipway.v1.RunnerPoolService.RevokeRegistrationToken:output_type -> slipway.v1.RevokeRegistrationTokenResponse
-	103, // 342: slipway.v1.RunnerPoolService.ListRunners:output_type -> slipway.v1.ListRunnersResponse
-	105, // 343: slipway.v1.RunnerPoolService.GetRunner:output_type -> slipway.v1.GetRunnerResponse
-	107, // 344: slipway.v1.RunnerPoolService.UpdateRunner:output_type -> slipway.v1.UpdateRunnerResponse
-	109, // 345: slipway.v1.RunnerPoolService.DeleteRunner:output_type -> slipway.v1.DeleteRunnerResponse
-	81,  // 346: slipway.v1.RunnerPoolService.GetHostedSuspension:output_type -> slipway.v1.GetHostedSuspensionResponse
-	83,  // 347: slipway.v1.RunnerPoolService.SuspendHostedRunners:output_type -> slipway.v1.SuspendHostedRunnersResponse
-	85,  // 348: slipway.v1.RunnerPoolService.ResumeHostedRunners:output_type -> slipway.v1.ResumeHostedRunnersResponse
-	113, // 349: slipway.v1.LogService.Tail:output_type -> slipway.v1.TailResponse
-	115, // 350: slipway.v1.LogService.GetLogs:output_type -> slipway.v1.GetLogsResponse
-	118, // 351: slipway.v1.LogService.SearchLogs:output_type -> slipway.v1.SearchLogsResponse
-	120, // 352: slipway.v1.LogService.GetLogDownload:output_type -> slipway.v1.GetLogDownloadResponse
-	122, // 353: slipway.v1.ArtifactService.ListArtifacts:output_type -> slipway.v1.ListArtifactsResponse
-	124, // 354: slipway.v1.ArtifactService.GetArtifact:output_type -> slipway.v1.GetArtifactResponse
-	126, // 355: slipway.v1.ArtifactService.GetArtifactDownloadUrl:output_type -> slipway.v1.GetArtifactDownloadUrlResponse
-	128, // 356: slipway.v1.ArtifactService.DeleteArtifact:output_type -> slipway.v1.DeleteArtifactResponse
-	130, // 357: slipway.v1.ArtifactService.ListCacheEntries:output_type -> slipway.v1.ListCacheEntriesResponse
-	132, // 358: slipway.v1.ArtifactService.DeleteCacheEntry:output_type -> slipway.v1.DeleteCacheEntryResponse
-	138, // 359: slipway.v1.RunnerService.Register:output_type -> slipway.v1.RegisterResponse
-	147, // 360: slipway.v1.RunnerService.Connect:output_type -> slipway.v1.ConnectResponse
-	157, // 361: slipway.v1.RunnerService.CreateArtifact:output_type -> slipway.v1.CreateArtifactResponse
-	159, // 362: slipway.v1.RunnerService.FinalizeArtifact:output_type -> slipway.v1.FinalizeArtifactResponse
-	161, // 363: slipway.v1.RunnerService.GetArtifactDownload:output_type -> slipway.v1.GetArtifactDownloadResponse
-	163, // 364: slipway.v1.RunnerService.ListRunArtifacts:output_type -> slipway.v1.ListRunArtifactsResponse
-	166, // 365: slipway.v1.RunnerService.LookupCache:output_type -> slipway.v1.LookupCacheResponse
-	168, // 366: slipway.v1.RunnerService.ReserveCache:output_type -> slipway.v1.ReserveCacheResponse
-	170, // 367: slipway.v1.RunnerService.CommitCache:output_type -> slipway.v1.CommitCacheResponse
-	172, // 368: slipway.v1.RunnerService.UploadTestReport:output_type -> slipway.v1.UploadTestReportResponse
-	175, // 369: slipway.v1.RunnerService.AddAnnotations:output_type -> slipway.v1.AddAnnotationsResponse
-	177, // 370: slipway.v1.RunnerService.IssueJobToken:output_type -> slipway.v1.IssueJobTokenResponse
-	136, // 371: slipway.v1.RunnerService.GetRunnerDownload:output_type -> slipway.v1.GetRunnerDownloadResponse
-	134, // 372: slipway.v1.RunnerService.Deregister:output_type -> slipway.v1.DeregisterResponse
-	313, // [313:373] is the sub-list for method output_type
-	253, // [253:313] is the sub-list for method input_type
-	253, // [253:253] is the sub-list for extension type_name
-	253, // [253:253] is the sub-list for extension extendee
-	0,   // [0:253] is the sub-list for field type_name
+	207, // 122: slipway.v1.ListJobDurationsRequest.page:type_name -> slipway.v1.PageRequest
+	206, // 123: slipway.v1.JobDuration.p50:type_name -> google.protobuf.Duration
+	206, // 124: slipway.v1.JobDuration.p95:type_name -> google.protobuf.Duration
+	206, // 125: slipway.v1.JobDuration.p50_previous:type_name -> google.protobuf.Duration
+	76,  // 126: slipway.v1.ListJobDurationsResponse.items:type_name -> slipway.v1.JobDuration
+	208, // 127: slipway.v1.ListJobDurationsResponse.page:type_name -> slipway.v1.PageResponse
+	207, // 128: slipway.v1.ListCacheStatsRequest.page:type_name -> slipway.v1.PageRequest
+	205, // 129: slipway.v1.CacheStat.last_day:type_name -> google.protobuf.Timestamp
+	79,  // 130: slipway.v1.ListCacheStatsResponse.items:type_name -> slipway.v1.CacheStat
+	208, // 131: slipway.v1.ListCacheStatsResponse.page:type_name -> slipway.v1.PageResponse
+	205, // 132: slipway.v1.JobTelemetrySample.sampled_at:type_name -> google.protobuf.Timestamp
+	159, // 133: slipway.v1.JobTelemetryBatch.job:type_name -> slipway.v1.JobRef
+	81,  // 134: slipway.v1.JobTelemetryBatch.samples:type_name -> slipway.v1.JobTelemetrySample
+	81,  // 135: slipway.v1.GetJobTelemetryResponse.samples:type_name -> slipway.v1.JobTelemetrySample
+	85,  // 136: slipway.v1.BisectSession.commits:type_name -> slipway.v1.BisectCommit
+	86,  // 137: slipway.v1.BisectSession.probes:type_name -> slipway.v1.BisectProbe
+	14,  // 138: slipway.v1.BisectSession.status:type_name -> slipway.v1.BisectStatus
+	205, // 139: slipway.v1.BisectSession.created_at:type_name -> google.protobuf.Timestamp
+	205, // 140: slipway.v1.BisectSession.updated_at:type_name -> google.protobuf.Timestamp
+	205, // 141: slipway.v1.BisectSession.finished_at:type_name -> google.protobuf.Timestamp
+	87,  // 142: slipway.v1.StartBisectResponse.session:type_name -> slipway.v1.BisectSession
+	87,  // 143: slipway.v1.GetBisectResponse.session:type_name -> slipway.v1.BisectSession
+	207, // 144: slipway.v1.ListBisectsRequest.page:type_name -> slipway.v1.PageRequest
+	87,  // 145: slipway.v1.ListBisectsResponse.items:type_name -> slipway.v1.BisectSession
+	208, // 146: slipway.v1.ListBisectsResponse.page:type_name -> slipway.v1.PageResponse
+	87,  // 147: slipway.v1.CancelBisectResponse.session:type_name -> slipway.v1.BisectSession
+	159, // 148: slipway.v1.DebugTerminalFrame.job:type_name -> slipway.v1.JobRef
+	15,  // 149: slipway.v1.DebugTerminalFrame.kind:type_name -> slipway.v1.DebugFrameKind
+	205, // 150: slipway.v1.HostedSuspension.suspended_at:type_name -> google.protobuf.Timestamp
+	99,  // 151: slipway.v1.GetHostedSuspensionResponse.suspension:type_name -> slipway.v1.HostedSuspension
+	99,  // 152: slipway.v1.SuspendHostedRunnersResponse.suspension:type_name -> slipway.v1.HostedSuspension
+	207, // 153: slipway.v1.ListRunnerPoolsRequest.page:type_name -> slipway.v1.PageRequest
+	26,  // 154: slipway.v1.ListRunnerPoolsResponse.items:type_name -> slipway.v1.RunnerPool
+	208, // 155: slipway.v1.ListRunnerPoolsResponse.page:type_name -> slipway.v1.PageResponse
+	26,  // 156: slipway.v1.GetRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
+	4,   // 157: slipway.v1.CreateRunnerPoolRequest.kind:type_name -> slipway.v1.RunnerPoolKind
+	5,   // 158: slipway.v1.CreateRunnerPoolRequest.executor:type_name -> slipway.v1.RunnerExecutor
+	206, // 159: slipway.v1.CreateRunnerPoolRequest.no_runner_timeout:type_name -> google.protobuf.Duration
+	26,  // 160: slipway.v1.CreateRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
+	206, // 161: slipway.v1.UpdateRunnerPoolRequest.no_runner_timeout:type_name -> google.protobuf.Duration
+	26,  // 162: slipway.v1.UpdateRunnerPoolResponse.pool:type_name -> slipway.v1.RunnerPool
+	206, // 163: slipway.v1.CreateRegistrationTokenRequest.ttl:type_name -> google.protobuf.Duration
+	28,  // 164: slipway.v1.CreateRegistrationTokenResponse.token:type_name -> slipway.v1.RegistrationToken
+	28,  // 165: slipway.v1.ListRegistrationTokensResponse.items:type_name -> slipway.v1.RegistrationToken
+	207, // 166: slipway.v1.ListRunnersRequest.page:type_name -> slipway.v1.PageRequest
+	27,  // 167: slipway.v1.ListRunnersResponse.items:type_name -> slipway.v1.Runner
+	208, // 168: slipway.v1.ListRunnersResponse.page:type_name -> slipway.v1.PageResponse
+	27,  // 169: slipway.v1.GetRunnerResponse.runner:type_name -> slipway.v1.Runner
+	18,  // 170: slipway.v1.GetRunnerResponse.active_jobs:type_name -> slipway.v1.RunJob
+	27,  // 171: slipway.v1.UpdateRunnerResponse.runner:type_name -> slipway.v1.Runner
+	205, // 172: slipway.v1.LogLine.ts:type_name -> google.protobuf.Timestamp
+	6,   // 173: slipway.v1.LogLine.stream:type_name -> slipway.v1.LogStream
+	130, // 174: slipway.v1.LogChunk.lines:type_name -> slipway.v1.LogLine
+	130, // 175: slipway.v1.TailResponse.lines:type_name -> slipway.v1.LogLine
+	130, // 176: slipway.v1.GetLogsResponse.lines:type_name -> slipway.v1.LogLine
+	130, // 177: slipway.v1.LogMatch.line:type_name -> slipway.v1.LogLine
+	130, // 178: slipway.v1.LogMatch.before:type_name -> slipway.v1.LogLine
+	130, // 179: slipway.v1.LogMatch.after:type_name -> slipway.v1.LogLine
+	137, // 180: slipway.v1.SearchLogsResponse.matches:type_name -> slipway.v1.LogMatch
+	205, // 181: slipway.v1.GetLogDownloadResponse.expires_at:type_name -> google.protobuf.Timestamp
+	207, // 182: slipway.v1.ListArtifactsRequest.page:type_name -> slipway.v1.PageRequest
+	20,  // 183: slipway.v1.ListArtifactsResponse.items:type_name -> slipway.v1.RunArtifact
+	208, // 184: slipway.v1.ListArtifactsResponse.page:type_name -> slipway.v1.PageResponse
+	20,  // 185: slipway.v1.GetArtifactResponse.artifact:type_name -> slipway.v1.RunArtifact
+	205, // 186: slipway.v1.GetArtifactDownloadUrlResponse.expires_at:type_name -> google.protobuf.Timestamp
+	207, // 187: slipway.v1.ListCacheEntriesRequest.page:type_name -> slipway.v1.PageRequest
+	21,  // 188: slipway.v1.ListCacheEntriesResponse.items:type_name -> slipway.v1.CacheEntry
+	208, // 189: slipway.v1.ListCacheEntriesResponse.page:type_name -> slipway.v1.PageResponse
+	5,   // 190: slipway.v1.RegisterRequest.executor:type_name -> slipway.v1.RunnerExecutor
+	206, // 191: slipway.v1.RegisterResponse.heartbeat_interval:type_name -> google.protobuf.Duration
+	206, // 192: slipway.v1.RegisterResponse.lease_ttl:type_name -> google.protobuf.Duration
+	162, // 193: slipway.v1.ConnectRequest.hello:type_name -> slipway.v1.Hello
+	163, // 194: slipway.v1.ConnectRequest.heartbeat:type_name -> slipway.v1.Heartbeat
+	164, // 195: slipway.v1.ConnectRequest.accepted:type_name -> slipway.v1.JobAccepted
+	165, // 196: slipway.v1.ConnectRequest.step_update:type_name -> slipway.v1.StepUpdate
+	131, // 197: slipway.v1.ConnectRequest.log_chunk:type_name -> slipway.v1.LogChunk
+	166, // 198: slipway.v1.ConnectRequest.result:type_name -> slipway.v1.JobResult
+	161, // 199: slipway.v1.ConnectRequest.rejected:type_name -> slipway.v1.JobRejected
+	82,  // 200: slipway.v1.ConnectRequest.telemetry:type_name -> slipway.v1.JobTelemetryBatch
+	96,  // 201: slipway.v1.ConnectRequest.debug_frame:type_name -> slipway.v1.DebugTerminalFrame
+	159, // 202: slipway.v1.JobRejected.job:type_name -> slipway.v1.JobRef
+	159, // 203: slipway.v1.Hello.running:type_name -> slipway.v1.JobRef
+	159, // 204: slipway.v1.Heartbeat.running:type_name -> slipway.v1.JobRef
+	159, // 205: slipway.v1.JobAccepted.job:type_name -> slipway.v1.JobRef
+	159, // 206: slipway.v1.StepUpdate.job:type_name -> slipway.v1.JobRef
+	2,   // 207: slipway.v1.StepUpdate.status:type_name -> slipway.v1.RunStepStatus
+	205, // 208: slipway.v1.StepUpdate.started_at:type_name -> google.protobuf.Timestamp
+	205, // 209: slipway.v1.StepUpdate.finished_at:type_name -> google.protobuf.Timestamp
+	202, // 210: slipway.v1.StepUpdate.outputs:type_name -> google.protobuf.Struct
+	159, // 211: slipway.v1.JobResult.job:type_name -> slipway.v1.JobRef
+	1,   // 212: slipway.v1.JobResult.status:type_name -> slipway.v1.RunJobStatus
+	202, // 213: slipway.v1.JobResult.outputs:type_name -> google.protobuf.Struct
+	168, // 214: slipway.v1.ConnectResponse.welcome:type_name -> slipway.v1.Welcome
+	169, // 215: slipway.v1.ConnectResponse.assignment:type_name -> slipway.v1.JobAssignment
+	170, // 216: slipway.v1.ConnectResponse.cancel:type_name -> slipway.v1.CancelJob
+	171, // 217: slipway.v1.ConnectResponse.log_ack:type_name -> slipway.v1.LogAck
+	172, // 218: slipway.v1.ConnectResponse.error:type_name -> slipway.v1.ServerError
+	173, // 219: slipway.v1.ConnectResponse.drain:type_name -> slipway.v1.Drain
+	174, // 220: slipway.v1.ConnectResponse.job_ack:type_name -> slipway.v1.JobAck
+	175, // 221: slipway.v1.ConnectResponse.pong:type_name -> slipway.v1.Pong
+	96,  // 222: slipway.v1.ConnectResponse.debug_frame:type_name -> slipway.v1.DebugTerminalFrame
+	206, // 223: slipway.v1.Welcome.heartbeat_interval:type_name -> google.protobuf.Duration
+	206, // 224: slipway.v1.Welcome.lease_ttl:type_name -> google.protobuf.Duration
+	205, // 225: slipway.v1.Welcome.server_time:type_name -> google.protobuf.Timestamp
+	159, // 226: slipway.v1.Welcome.revoked:type_name -> slipway.v1.JobRef
+	159, // 227: slipway.v1.JobAssignment.job:type_name -> slipway.v1.JobRef
+	205, // 228: slipway.v1.JobAssignment.lease_expires_at:type_name -> google.protobuf.Timestamp
+	204, // 229: slipway.v1.JobAssignment.git:type_name -> slipway.v1.GitRef
+	202, // 230: slipway.v1.JobAssignment.event:type_name -> google.protobuf.Struct
+	202, // 231: slipway.v1.JobAssignment.inputs:type_name -> google.protobuf.Struct
+	202, // 232: slipway.v1.JobAssignment.matrix:type_name -> google.protobuf.Struct
+	202, // 233: slipway.v1.JobAssignment.needs:type_name -> google.protobuf.Struct
+	202, // 234: slipway.v1.JobAssignment.spec:type_name -> google.protobuf.Struct
+	198, // 235: slipway.v1.JobAssignment.env:type_name -> slipway.v1.JobAssignment.EnvEntry
+	199, // 236: slipway.v1.JobAssignment.secrets:type_name -> slipway.v1.JobAssignment.SecretsEntry
+	206, // 237: slipway.v1.JobAssignment.timeout:type_name -> google.protobuf.Duration
+	202, // 238: slipway.v1.JobAssignment.eval_context:type_name -> google.protobuf.Struct
+	159, // 239: slipway.v1.CancelJob.job:type_name -> slipway.v1.JobRef
+	206, // 240: slipway.v1.CancelJob.grace:type_name -> google.protobuf.Duration
+	159, // 241: slipway.v1.LogAck.job:type_name -> slipway.v1.JobRef
+	159, // 242: slipway.v1.ServerError.job:type_name -> slipway.v1.JobRef
+	159, // 243: slipway.v1.JobAck.job:type_name -> slipway.v1.JobRef
+	2,   // 244: slipway.v1.JobAck.step_status:type_name -> slipway.v1.RunStepStatus
+	205, // 245: slipway.v1.Pong.at:type_name -> google.protobuf.Timestamp
+	159, // 246: slipway.v1.CreateArtifactRequest.job:type_name -> slipway.v1.JobRef
+	206, // 247: slipway.v1.CreateArtifactRequest.retention:type_name -> google.protobuf.Duration
+	200, // 248: slipway.v1.CreateArtifactResponse.upload_headers:type_name -> slipway.v1.CreateArtifactResponse.UploadHeadersEntry
+	205, // 249: slipway.v1.CreateArtifactResponse.expires_at:type_name -> google.protobuf.Timestamp
+	159, // 250: slipway.v1.FinalizeArtifactRequest.job:type_name -> slipway.v1.JobRef
+	20,  // 251: slipway.v1.FinalizeArtifactResponse.artifact:type_name -> slipway.v1.RunArtifact
+	159, // 252: slipway.v1.GetArtifactDownloadRequest.job:type_name -> slipway.v1.JobRef
+	205, // 253: slipway.v1.GetArtifactDownloadResponse.expires_at:type_name -> google.protobuf.Timestamp
+	159, // 254: slipway.v1.ListRunArtifactsRequest.job:type_name -> slipway.v1.JobRef
+	207, // 255: slipway.v1.ListRunArtifactsRequest.page:type_name -> slipway.v1.PageRequest
+	184, // 256: slipway.v1.ListRunArtifactsResponse.items:type_name -> slipway.v1.RunArtifactDownload
+	208, // 257: slipway.v1.ListRunArtifactsResponse.page:type_name -> slipway.v1.PageResponse
+	205, // 258: slipway.v1.RunArtifactDownload.expires_at:type_name -> google.protobuf.Timestamp
+	159, // 259: slipway.v1.LookupCacheRequest.job:type_name -> slipway.v1.JobRef
+	159, // 260: slipway.v1.ReserveCacheRequest.job:type_name -> slipway.v1.JobRef
+	201, // 261: slipway.v1.ReserveCacheResponse.upload_headers:type_name -> slipway.v1.ReserveCacheResponse.UploadHeadersEntry
+	205, // 262: slipway.v1.ReserveCacheResponse.expires_at:type_name -> google.protobuf.Timestamp
+	159, // 263: slipway.v1.CommitCacheRequest.job:type_name -> slipway.v1.JobRef
+	21,  // 264: slipway.v1.CommitCacheResponse.entry:type_name -> slipway.v1.CacheEntry
+	159, // 265: slipway.v1.UploadTestReportRequest.job:type_name -> slipway.v1.JobRef
+	8,   // 266: slipway.v1.UploadTestReportRequest.format:type_name -> slipway.v1.ReportFormat
+	22,  // 267: slipway.v1.UploadTestReportResponse.report:type_name -> slipway.v1.RunTestReport
+	24,  // 268: slipway.v1.UploadTestReportResponse.coverage:type_name -> slipway.v1.RunCoverage
+	9,   // 269: slipway.v1.AnnotationInput.level:type_name -> slipway.v1.AnnotationLevel
+	159, // 270: slipway.v1.AddAnnotationsRequest.job:type_name -> slipway.v1.JobRef
+	193, // 271: slipway.v1.AddAnnotationsRequest.annotations:type_name -> slipway.v1.AnnotationInput
+	159, // 272: slipway.v1.IssueJobTokenRequest.job:type_name -> slipway.v1.JobRef
+	205, // 273: slipway.v1.IssueJobTokenResponse.expires_at:type_name -> google.protobuf.Timestamp
+	29,  // 274: slipway.v1.RunService.ListRuns:input_type -> slipway.v1.ListRunsRequest
+	31,  // 275: slipway.v1.RunService.GetRun:input_type -> slipway.v1.GetRunRequest
+	33,  // 276: slipway.v1.RunService.WatchRun:input_type -> slipway.v1.WatchRunRequest
+	37,  // 277: slipway.v1.RunService.TriggerRun:input_type -> slipway.v1.TriggerRunRequest
+	39,  // 278: slipway.v1.RunService.CancelRun:input_type -> slipway.v1.CancelRunRequest
+	41,  // 279: slipway.v1.RunService.RerunRun:input_type -> slipway.v1.RerunRunRequest
+	43,  // 280: slipway.v1.RunService.CancelJob:input_type -> slipway.v1.CancelJobRequest
+	45,  // 281: slipway.v1.RunService.ListJobs:input_type -> slipway.v1.ListJobsRequest
+	47,  // 282: slipway.v1.RunService.GetJob:input_type -> slipway.v1.GetJobRequest
+	49,  // 283: slipway.v1.RunService.ListTestReports:input_type -> slipway.v1.ListTestReportsRequest
+	51,  // 284: slipway.v1.RunService.ListTestCases:input_type -> slipway.v1.ListTestCasesRequest
+	53,  // 285: slipway.v1.RunService.ListCoverage:input_type -> slipway.v1.ListCoverageRequest
+	55,  // 286: slipway.v1.RunService.ListAnnotations:input_type -> slipway.v1.ListAnnotationsRequest
+	57,  // 287: slipway.v1.RunService.GetBadge:input_type -> slipway.v1.GetBadgeRequest
+	59,  // 288: slipway.v1.RunService.GetStepTimingStats:input_type -> slipway.v1.GetStepTimingStatsRequest
+	62,  // 289: slipway.v1.RunService.GetInsightsSummary:input_type -> slipway.v1.GetInsightsSummaryRequest
+	68,  // 290: slipway.v1.RunService.ListFlakyTests:input_type -> slipway.v1.ListFlakyTestsRequest
+	72,  // 291: slipway.v1.RunService.ListSlowTests:input_type -> slipway.v1.ListSlowTestsRequest
+	75,  // 292: slipway.v1.RunService.ListJobDurations:input_type -> slipway.v1.ListJobDurationsRequest
+	78,  // 293: slipway.v1.RunService.ListCacheStats:input_type -> slipway.v1.ListCacheStatsRequest
+	65,  // 294: slipway.v1.RunService.GetOrgRunOverview:input_type -> slipway.v1.GetOrgRunOverviewRequest
+	83,  // 295: slipway.v1.RunService.GetJobTelemetry:input_type -> slipway.v1.GetJobTelemetryRequest
+	88,  // 296: slipway.v1.RunService.StartBisect:input_type -> slipway.v1.StartBisectRequest
+	90,  // 297: slipway.v1.RunService.GetBisect:input_type -> slipway.v1.GetBisectRequest
+	92,  // 298: slipway.v1.RunService.ListBisects:input_type -> slipway.v1.ListBisectsRequest
+	94,  // 299: slipway.v1.RunService.CancelBisect:input_type -> slipway.v1.CancelBisectRequest
+	97,  // 300: slipway.v1.RunService.ReleaseDebugHold:input_type -> slipway.v1.ReleaseDebugHoldRequest
+	106, // 301: slipway.v1.RunnerPoolService.ListRunnerPools:input_type -> slipway.v1.ListRunnerPoolsRequest
+	108, // 302: slipway.v1.RunnerPoolService.GetRunnerPool:input_type -> slipway.v1.GetRunnerPoolRequest
+	110, // 303: slipway.v1.RunnerPoolService.CreateRunnerPool:input_type -> slipway.v1.CreateRunnerPoolRequest
+	112, // 304: slipway.v1.RunnerPoolService.UpdateRunnerPool:input_type -> slipway.v1.UpdateRunnerPoolRequest
+	114, // 305: slipway.v1.RunnerPoolService.DeleteRunnerPool:input_type -> slipway.v1.DeleteRunnerPoolRequest
+	116, // 306: slipway.v1.RunnerPoolService.CreateRegistrationToken:input_type -> slipway.v1.CreateRegistrationTokenRequest
+	118, // 307: slipway.v1.RunnerPoolService.ListRegistrationTokens:input_type -> slipway.v1.ListRegistrationTokensRequest
+	120, // 308: slipway.v1.RunnerPoolService.RevokeRegistrationToken:input_type -> slipway.v1.RevokeRegistrationTokenRequest
+	122, // 309: slipway.v1.RunnerPoolService.ListRunners:input_type -> slipway.v1.ListRunnersRequest
+	124, // 310: slipway.v1.RunnerPoolService.GetRunner:input_type -> slipway.v1.GetRunnerRequest
+	126, // 311: slipway.v1.RunnerPoolService.UpdateRunner:input_type -> slipway.v1.UpdateRunnerRequest
+	128, // 312: slipway.v1.RunnerPoolService.DeleteRunner:input_type -> slipway.v1.DeleteRunnerRequest
+	100, // 313: slipway.v1.RunnerPoolService.GetHostedSuspension:input_type -> slipway.v1.GetHostedSuspensionRequest
+	102, // 314: slipway.v1.RunnerPoolService.SuspendHostedRunners:input_type -> slipway.v1.SuspendHostedRunnersRequest
+	104, // 315: slipway.v1.RunnerPoolService.ResumeHostedRunners:input_type -> slipway.v1.ResumeHostedRunnersRequest
+	132, // 316: slipway.v1.LogService.Tail:input_type -> slipway.v1.TailRequest
+	134, // 317: slipway.v1.LogService.GetLogs:input_type -> slipway.v1.GetLogsRequest
+	136, // 318: slipway.v1.LogService.SearchLogs:input_type -> slipway.v1.SearchLogsRequest
+	139, // 319: slipway.v1.LogService.GetLogDownload:input_type -> slipway.v1.GetLogDownloadRequest
+	141, // 320: slipway.v1.ArtifactService.ListArtifacts:input_type -> slipway.v1.ListArtifactsRequest
+	143, // 321: slipway.v1.ArtifactService.GetArtifact:input_type -> slipway.v1.GetArtifactRequest
+	145, // 322: slipway.v1.ArtifactService.GetArtifactDownloadUrl:input_type -> slipway.v1.GetArtifactDownloadUrlRequest
+	147, // 323: slipway.v1.ArtifactService.DeleteArtifact:input_type -> slipway.v1.DeleteArtifactRequest
+	149, // 324: slipway.v1.ArtifactService.ListCacheEntries:input_type -> slipway.v1.ListCacheEntriesRequest
+	151, // 325: slipway.v1.ArtifactService.DeleteCacheEntry:input_type -> slipway.v1.DeleteCacheEntryRequest
+	157, // 326: slipway.v1.RunnerService.Register:input_type -> slipway.v1.RegisterRequest
+	160, // 327: slipway.v1.RunnerService.Connect:input_type -> slipway.v1.ConnectRequest
+	176, // 328: slipway.v1.RunnerService.CreateArtifact:input_type -> slipway.v1.CreateArtifactRequest
+	178, // 329: slipway.v1.RunnerService.FinalizeArtifact:input_type -> slipway.v1.FinalizeArtifactRequest
+	180, // 330: slipway.v1.RunnerService.GetArtifactDownload:input_type -> slipway.v1.GetArtifactDownloadRequest
+	182, // 331: slipway.v1.RunnerService.ListRunArtifacts:input_type -> slipway.v1.ListRunArtifactsRequest
+	185, // 332: slipway.v1.RunnerService.LookupCache:input_type -> slipway.v1.LookupCacheRequest
+	187, // 333: slipway.v1.RunnerService.ReserveCache:input_type -> slipway.v1.ReserveCacheRequest
+	189, // 334: slipway.v1.RunnerService.CommitCache:input_type -> slipway.v1.CommitCacheRequest
+	191, // 335: slipway.v1.RunnerService.UploadTestReport:input_type -> slipway.v1.UploadTestReportRequest
+	194, // 336: slipway.v1.RunnerService.AddAnnotations:input_type -> slipway.v1.AddAnnotationsRequest
+	196, // 337: slipway.v1.RunnerService.IssueJobToken:input_type -> slipway.v1.IssueJobTokenRequest
+	155, // 338: slipway.v1.RunnerService.GetRunnerDownload:input_type -> slipway.v1.GetRunnerDownloadRequest
+	153, // 339: slipway.v1.RunnerService.Deregister:input_type -> slipway.v1.DeregisterRequest
+	30,  // 340: slipway.v1.RunService.ListRuns:output_type -> slipway.v1.ListRunsResponse
+	32,  // 341: slipway.v1.RunService.GetRun:output_type -> slipway.v1.GetRunResponse
+	34,  // 342: slipway.v1.RunService.WatchRun:output_type -> slipway.v1.WatchRunResponse
+	38,  // 343: slipway.v1.RunService.TriggerRun:output_type -> slipway.v1.TriggerRunResponse
+	40,  // 344: slipway.v1.RunService.CancelRun:output_type -> slipway.v1.CancelRunResponse
+	42,  // 345: slipway.v1.RunService.RerunRun:output_type -> slipway.v1.RerunRunResponse
+	44,  // 346: slipway.v1.RunService.CancelJob:output_type -> slipway.v1.CancelJobResponse
+	46,  // 347: slipway.v1.RunService.ListJobs:output_type -> slipway.v1.ListJobsResponse
+	48,  // 348: slipway.v1.RunService.GetJob:output_type -> slipway.v1.GetJobResponse
+	50,  // 349: slipway.v1.RunService.ListTestReports:output_type -> slipway.v1.ListTestReportsResponse
+	52,  // 350: slipway.v1.RunService.ListTestCases:output_type -> slipway.v1.ListTestCasesResponse
+	54,  // 351: slipway.v1.RunService.ListCoverage:output_type -> slipway.v1.ListCoverageResponse
+	56,  // 352: slipway.v1.RunService.ListAnnotations:output_type -> slipway.v1.ListAnnotationsResponse
+	58,  // 353: slipway.v1.RunService.GetBadge:output_type -> slipway.v1.GetBadgeResponse
+	61,  // 354: slipway.v1.RunService.GetStepTimingStats:output_type -> slipway.v1.GetStepTimingStatsResponse
+	64,  // 355: slipway.v1.RunService.GetInsightsSummary:output_type -> slipway.v1.GetInsightsSummaryResponse
+	71,  // 356: slipway.v1.RunService.ListFlakyTests:output_type -> slipway.v1.ListFlakyTestsResponse
+	74,  // 357: slipway.v1.RunService.ListSlowTests:output_type -> slipway.v1.ListSlowTestsResponse
+	77,  // 358: slipway.v1.RunService.ListJobDurations:output_type -> slipway.v1.ListJobDurationsResponse
+	80,  // 359: slipway.v1.RunService.ListCacheStats:output_type -> slipway.v1.ListCacheStatsResponse
+	67,  // 360: slipway.v1.RunService.GetOrgRunOverview:output_type -> slipway.v1.GetOrgRunOverviewResponse
+	84,  // 361: slipway.v1.RunService.GetJobTelemetry:output_type -> slipway.v1.GetJobTelemetryResponse
+	89,  // 362: slipway.v1.RunService.StartBisect:output_type -> slipway.v1.StartBisectResponse
+	91,  // 363: slipway.v1.RunService.GetBisect:output_type -> slipway.v1.GetBisectResponse
+	93,  // 364: slipway.v1.RunService.ListBisects:output_type -> slipway.v1.ListBisectsResponse
+	95,  // 365: slipway.v1.RunService.CancelBisect:output_type -> slipway.v1.CancelBisectResponse
+	98,  // 366: slipway.v1.RunService.ReleaseDebugHold:output_type -> slipway.v1.ReleaseDebugHoldResponse
+	107, // 367: slipway.v1.RunnerPoolService.ListRunnerPools:output_type -> slipway.v1.ListRunnerPoolsResponse
+	109, // 368: slipway.v1.RunnerPoolService.GetRunnerPool:output_type -> slipway.v1.GetRunnerPoolResponse
+	111, // 369: slipway.v1.RunnerPoolService.CreateRunnerPool:output_type -> slipway.v1.CreateRunnerPoolResponse
+	113, // 370: slipway.v1.RunnerPoolService.UpdateRunnerPool:output_type -> slipway.v1.UpdateRunnerPoolResponse
+	115, // 371: slipway.v1.RunnerPoolService.DeleteRunnerPool:output_type -> slipway.v1.DeleteRunnerPoolResponse
+	117, // 372: slipway.v1.RunnerPoolService.CreateRegistrationToken:output_type -> slipway.v1.CreateRegistrationTokenResponse
+	119, // 373: slipway.v1.RunnerPoolService.ListRegistrationTokens:output_type -> slipway.v1.ListRegistrationTokensResponse
+	121, // 374: slipway.v1.RunnerPoolService.RevokeRegistrationToken:output_type -> slipway.v1.RevokeRegistrationTokenResponse
+	123, // 375: slipway.v1.RunnerPoolService.ListRunners:output_type -> slipway.v1.ListRunnersResponse
+	125, // 376: slipway.v1.RunnerPoolService.GetRunner:output_type -> slipway.v1.GetRunnerResponse
+	127, // 377: slipway.v1.RunnerPoolService.UpdateRunner:output_type -> slipway.v1.UpdateRunnerResponse
+	129, // 378: slipway.v1.RunnerPoolService.DeleteRunner:output_type -> slipway.v1.DeleteRunnerResponse
+	101, // 379: slipway.v1.RunnerPoolService.GetHostedSuspension:output_type -> slipway.v1.GetHostedSuspensionResponse
+	103, // 380: slipway.v1.RunnerPoolService.SuspendHostedRunners:output_type -> slipway.v1.SuspendHostedRunnersResponse
+	105, // 381: slipway.v1.RunnerPoolService.ResumeHostedRunners:output_type -> slipway.v1.ResumeHostedRunnersResponse
+	133, // 382: slipway.v1.LogService.Tail:output_type -> slipway.v1.TailResponse
+	135, // 383: slipway.v1.LogService.GetLogs:output_type -> slipway.v1.GetLogsResponse
+	138, // 384: slipway.v1.LogService.SearchLogs:output_type -> slipway.v1.SearchLogsResponse
+	140, // 385: slipway.v1.LogService.GetLogDownload:output_type -> slipway.v1.GetLogDownloadResponse
+	142, // 386: slipway.v1.ArtifactService.ListArtifacts:output_type -> slipway.v1.ListArtifactsResponse
+	144, // 387: slipway.v1.ArtifactService.GetArtifact:output_type -> slipway.v1.GetArtifactResponse
+	146, // 388: slipway.v1.ArtifactService.GetArtifactDownloadUrl:output_type -> slipway.v1.GetArtifactDownloadUrlResponse
+	148, // 389: slipway.v1.ArtifactService.DeleteArtifact:output_type -> slipway.v1.DeleteArtifactResponse
+	150, // 390: slipway.v1.ArtifactService.ListCacheEntries:output_type -> slipway.v1.ListCacheEntriesResponse
+	152, // 391: slipway.v1.ArtifactService.DeleteCacheEntry:output_type -> slipway.v1.DeleteCacheEntryResponse
+	158, // 392: slipway.v1.RunnerService.Register:output_type -> slipway.v1.RegisterResponse
+	167, // 393: slipway.v1.RunnerService.Connect:output_type -> slipway.v1.ConnectResponse
+	177, // 394: slipway.v1.RunnerService.CreateArtifact:output_type -> slipway.v1.CreateArtifactResponse
+	179, // 395: slipway.v1.RunnerService.FinalizeArtifact:output_type -> slipway.v1.FinalizeArtifactResponse
+	181, // 396: slipway.v1.RunnerService.GetArtifactDownload:output_type -> slipway.v1.GetArtifactDownloadResponse
+	183, // 397: slipway.v1.RunnerService.ListRunArtifacts:output_type -> slipway.v1.ListRunArtifactsResponse
+	186, // 398: slipway.v1.RunnerService.LookupCache:output_type -> slipway.v1.LookupCacheResponse
+	188, // 399: slipway.v1.RunnerService.ReserveCache:output_type -> slipway.v1.ReserveCacheResponse
+	190, // 400: slipway.v1.RunnerService.CommitCache:output_type -> slipway.v1.CommitCacheResponse
+	192, // 401: slipway.v1.RunnerService.UploadTestReport:output_type -> slipway.v1.UploadTestReportResponse
+	195, // 402: slipway.v1.RunnerService.AddAnnotations:output_type -> slipway.v1.AddAnnotationsResponse
+	197, // 403: slipway.v1.RunnerService.IssueJobToken:output_type -> slipway.v1.IssueJobTokenResponse
+	156, // 404: slipway.v1.RunnerService.GetRunnerDownload:output_type -> slipway.v1.GetRunnerDownloadResponse
+	154, // 405: slipway.v1.RunnerService.Deregister:output_type -> slipway.v1.DeregisterResponse
+	340, // [340:406] is the sub-list for method output_type
+	274, // [274:340] is the sub-list for method input_type
+	274, // [274:274] is the sub-list for extension type_name
+	274, // [274:274] is the sub-list for extension extendee
+	0,   // [0:274] is the sub-list for field type_name
 }
 
 func init() { file_slipway_v1_runs_proto_init() }
@@ -14558,9 +16164,9 @@ func file_slipway_v1_runs_proto_init() {
 		(*WatchRunResponse_Snapshot)(nil),
 		(*WatchRunResponse_Diff)(nil),
 	}
-	file_slipway_v1_runs_proto_msgTypes[78].OneofWrappers = []any{}
-	file_slipway_v1_runs_proto_msgTypes[92].OneofWrappers = []any{}
-	file_slipway_v1_runs_proto_msgTypes[126].OneofWrappers = []any{
+	file_slipway_v1_runs_proto_msgTypes[96].OneofWrappers = []any{}
+	file_slipway_v1_runs_proto_msgTypes[110].OneofWrappers = []any{}
+	file_slipway_v1_runs_proto_msgTypes[144].OneofWrappers = []any{
 		(*ConnectRequest_Hello)(nil),
 		(*ConnectRequest_Heartbeat)(nil),
 		(*ConnectRequest_Accepted)(nil),
@@ -14568,8 +16174,10 @@ func file_slipway_v1_runs_proto_init() {
 		(*ConnectRequest_LogChunk)(nil),
 		(*ConnectRequest_Result)(nil),
 		(*ConnectRequest_Rejected)(nil),
+		(*ConnectRequest_Telemetry)(nil),
+		(*ConnectRequest_DebugFrame)(nil),
 	}
-	file_slipway_v1_runs_proto_msgTypes[133].OneofWrappers = []any{
+	file_slipway_v1_runs_proto_msgTypes[151].OneofWrappers = []any{
 		(*ConnectResponse_Welcome)(nil),
 		(*ConnectResponse_Assignment)(nil),
 		(*ConnectResponse_Cancel)(nil),
@@ -14578,14 +16186,15 @@ func file_slipway_v1_runs_proto_init() {
 		(*ConnectResponse_Drain)(nil),
 		(*ConnectResponse_JobAck)(nil),
 		(*ConnectResponse_Pong)(nil),
+		(*ConnectResponse_DebugFrame)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_slipway_v1_runs_proto_rawDesc), len(file_slipway_v1_runs_proto_rawDesc)),
-			NumEnums:      14,
-			NumMessages:   168,
+			NumEnums:      16,
+			NumMessages:   186,
 			NumExtensions: 0,
 			NumServices:   5,
 		},

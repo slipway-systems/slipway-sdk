@@ -178,6 +178,8 @@ message RunJob {
   string matrix_group = 27;    // base job name shared by all matrix siblings
   string waiting_reason = 28;  // why a pending or queued job is not running yet; empty once it runs
   bool runner_ephemeral = 29;  // the runner took only this job (`slipway runner --ephemeral`); it is gone once the job has ended
+  bool debug_hold = 30;        // when true, the runner holds the failed environment open for interactive `slipway debug`
+  bool debug_holding = 31;     // true while the runner is actively holding the failed job open for a debug session
 }
 
 message RunStep {
@@ -381,6 +383,18 @@ service RunService {
   rpc ListCacheStats(ListCacheStatsRequest) returns (ListCacheStatsResponse);
   // GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
   rpc GetOrgRunOverview(GetOrgRunOverviewRequest) returns (GetOrgRunOverviewResponse);
+  // GetJobTelemetry returns time-series CPU, memory, and disk samples collected by the runner for one job attempt.
+  rpc GetJobTelemetry(GetJobTelemetryRequest) returns (GetJobTelemetryResponse);
+  // StartBisect starts an automated binary search between a known good commit and a failing commit/run.
+  rpc StartBisect(StartBisectRequest) returns (StartBisectResponse);
+  // GetBisect fetches a bisect session by id or by the failing run_id it was launched from.
+  rpc GetBisect(GetBisectRequest) returns (GetBisectResponse);
+  // ListBisects lists recent bisect sessions for a project (optionally filtered to one pipeline).
+  rpc ListBisects(ListBisectsRequest) returns (ListBisectsResponse);
+  // CancelBisect cancels an active bisect session and its in-flight probe run if any.
+  rpc CancelBisect(CancelBisectRequest) returns (CancelBisectResponse);
+  // ReleaseDebugHold ends a runner's failed-job debug hold early so the job finishes cleanly.
+  rpc ReleaseDebugHold(ReleaseDebugHoldRequest) returns (ReleaseDebugHoldResponse);
 }
 
 message ListRunsRequest {
@@ -425,6 +439,7 @@ message TriggerRunRequest {
   string sha = 4; // optional, defaults to ref head
   repeated RunInput inputs = 5;
   string idempotency_key = 6;
+  bool debug_hold = 7; // hold failed jobs open for interactive `slipway debug`
 }
 message TriggerRunResponse { Run run = 1; }
 
@@ -444,6 +459,7 @@ message RerunRunRequest {
   string id = 1;
   RerunMode mode = 2;
   string job_id = 3; // required for FROM_JOB
+  bool debug_hold = 4; // hold failed jobs open for interactive `slipway debug`
 }
 message RerunRunResponse { Run run = 1; }
 
@@ -741,6 +757,138 @@ message ListCacheStatsResponse {
   repeated CacheStat items = 1;
   PageResponse page = 2;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Job telemetry, automated bisect & interactive debug hold
+// ---------------------------------------------------------------------------------------------
+
+message JobTelemetrySample {
+  int64 seq = 1;
+  google.protobuf.Timestamp sampled_at = 2;
+  double cpu_pct = 3;
+  int64 mem_used_mb = 4;
+  int64 mem_limit_mb = 5;
+  int64 disk_used_mb = 6;
+  int32 step_index = 7; // -1 when outside a step
+}
+
+message JobTelemetryBatch {
+  JobRef job = 1;
+  repeated JobTelemetrySample samples = 2;
+}
+
+message GetJobTelemetryRequest {
+  string job_id = 1;
+  int32 attempt = 2; // 0 = latest attempt
+}
+
+message GetJobTelemetryResponse {
+  repeated JobTelemetrySample samples = 1;
+}
+
+enum BisectStatus {
+  BISECT_STATUS_UNSPECIFIED = 0;
+  BISECT_STATUS_RUNNING = 1;
+  BISECT_STATUS_FOUND = 2;
+  BISECT_STATUS_INCONCLUSIVE = 3;
+  BISECT_STATUS_CANCELLED = 4;
+  BISECT_STATUS_FAILED = 5;
+}
+
+message BisectCommit {
+  string sha = 1;
+  string message = 2;
+  string author = 3;
+}
+
+message BisectProbe {
+  int32 index = 1;
+  string sha = 2;
+  string run_id = 3;
+  string status = 4; // running | passed | failed | cancelled | errored
+}
+
+message BisectSession {
+  string id = 1; // bsc_…
+  string project_id = 2;
+  string pipeline_id = 3;
+  string branch = 4;
+  string good_sha = 5;
+  string bad_sha = 6;
+  string good_run_id = 7;
+  string bad_run_id = 8;
+  repeated BisectCommit commits = 9;
+  repeated BisectProbe probes = 10;
+  int32 low_idx = 11;
+  int32 high_idx = 12;
+  int32 current_idx = 13;
+  string current_run_id = 14;
+  string culprit_sha = 15;
+  string culprit_message = 16;
+  BisectStatus status = 17;
+  string error_message = 18;
+  string created_by = 19;
+  google.protobuf.Timestamp created_at = 20;
+  google.protobuf.Timestamp updated_at = 21;
+  google.protobuf.Timestamp finished_at = 22;
+}
+
+message StartBisectRequest {
+  string project_id = 1;
+  string pipeline_id = 2;
+  string good_sha = 3;    // optional if bad_run_id is provided and an earlier green run exists
+  string bad_sha = 4;     // optional if bad_run_id is provided
+  string bad_run_id = 5;  // optional failing run id; auto-fills pipeline_id, branch, bad_sha, and default good_sha
+  string good_run_id = 6; // optional known-good run id
+  string branch = 7;
+}
+message StartBisectResponse { BisectSession session = 1; }
+
+message GetBisectRequest {
+  string id = 1;     // bsc_…
+  string run_id = 2; // optional: look up the latest bisect session launched for this bad run_id
+}
+message GetBisectResponse { BisectSession session = 1; }
+
+message ListBisectsRequest {
+  string project_id = 1;
+  string pipeline_id = 2;
+  PageRequest page = 3;
+}
+message ListBisectsResponse {
+  repeated BisectSession items = 1;
+  PageResponse page = 2;
+}
+
+message CancelBisectRequest { string id = 1; }
+message CancelBisectResponse { BisectSession session = 1; }
+
+enum DebugFrameKind {
+  DEBUG_FRAME_KIND_UNSPECIFIED = 0;
+  DEBUG_FRAME_KIND_OPEN = 1;
+  DEBUG_FRAME_KIND_READY = 2;
+  DEBUG_FRAME_KIND_STDIN = 3;
+  DEBUG_FRAME_KIND_STDOUT = 4;
+  DEBUG_FRAME_KIND_RESIZE = 5;
+  DEBUG_FRAME_KIND_CLOSE = 6;
+  DEBUG_FRAME_KIND_ERROR = 7;
+  DEBUG_FRAME_KIND_RELEASE = 8;
+  DEBUG_FRAME_KIND_HOLDING = 9;
+}
+
+message DebugTerminalFrame {
+  string session_id = 1;
+  JobRef job = 2;
+  DebugFrameKind kind = 3;
+  bytes data = 4;
+  uint32 cols = 5;
+  uint32 rows = 6;
+  int32 exit_code = 7;
+  string message = 8;
+}
+
+message ReleaseDebugHoldRequest { string job_id = 1; }
+message ReleaseDebugHoldResponse {}
 
 // ---------------------------------------------------------------------------------------------
 // RunnerPoolService (admin: pools, registration tokens, runner inventory)
@@ -1059,6 +1207,8 @@ message ConnectRequest {
     LogChunk log_chunk = 5;
     JobResult result = 6;
     JobRejected rejected = 7;
+    JobTelemetryBatch telemetry = 8;
+    DebugTerminalFrame debug_frame = 9;
   }
 }
 
@@ -1114,6 +1264,7 @@ message ConnectResponse {
     Drain drain = 6;
     JobAck job_ack = 7;
     Pong pong = 8;
+    DebugTerminalFrame debug_frame = 9;
   }
 }
 message Welcome {
@@ -1170,6 +1321,7 @@ message JobAssignment {
   // only SLIPWAY_RUN_ATTEMPT in env, because a job's own env can shadow that variable on the runner. 0 from a control
   // plane older than this field: the runner reads the server's env instead.
   int32 run_attempt = 29;
+  bool debug_hold = 30; // hold failed job environment open for interactive `slipway debug`
 }
 message CancelJob {
   JobRef job = 1;

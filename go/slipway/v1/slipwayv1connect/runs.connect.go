@@ -78,6 +78,19 @@ const (
 	// RunServiceGetOrgRunOverviewProcedure is the procedure name of the RunService's GetOrgRunOverview
 	// RPC.
 	RunServiceGetOrgRunOverviewProcedure = "/slipway.v1.RunService/GetOrgRunOverview"
+	// RunServiceGetJobTelemetryProcedure is the procedure name of the RunService's GetJobTelemetry RPC.
+	RunServiceGetJobTelemetryProcedure = "/slipway.v1.RunService/GetJobTelemetry"
+	// RunServiceStartBisectProcedure is the procedure name of the RunService's StartBisect RPC.
+	RunServiceStartBisectProcedure = "/slipway.v1.RunService/StartBisect"
+	// RunServiceGetBisectProcedure is the procedure name of the RunService's GetBisect RPC.
+	RunServiceGetBisectProcedure = "/slipway.v1.RunService/GetBisect"
+	// RunServiceListBisectsProcedure is the procedure name of the RunService's ListBisects RPC.
+	RunServiceListBisectsProcedure = "/slipway.v1.RunService/ListBisects"
+	// RunServiceCancelBisectProcedure is the procedure name of the RunService's CancelBisect RPC.
+	RunServiceCancelBisectProcedure = "/slipway.v1.RunService/CancelBisect"
+	// RunServiceReleaseDebugHoldProcedure is the procedure name of the RunService's ReleaseDebugHold
+	// RPC.
+	RunServiceReleaseDebugHoldProcedure = "/slipway.v1.RunService/ReleaseDebugHold"
 	// RunnerPoolServiceListRunnerPoolsProcedure is the procedure name of the RunnerPoolService's
 	// ListRunnerPools RPC.
 	RunnerPoolServiceListRunnerPoolsProcedure = "/slipway.v1.RunnerPoolService/ListRunnerPools"
@@ -335,6 +348,48 @@ var (
 			Procedure:  RunServiceGetOrgRunOverviewProcedure,
 		}
 	})
+	runServiceGetJobTelemetrySpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("GetJobTelemetry"),
+			Procedure:  RunServiceGetJobTelemetryProcedure,
+		}
+	})
+	runServiceStartBisectSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("StartBisect"),
+			Procedure:  RunServiceStartBisectProcedure,
+		}
+	})
+	runServiceGetBisectSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("GetBisect"),
+			Procedure:  RunServiceGetBisectProcedure,
+		}
+	})
+	runServiceListBisectsSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("ListBisects"),
+			Procedure:  RunServiceListBisectsProcedure,
+		}
+	})
+	runServiceCancelBisectSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("CancelBisect"),
+			Procedure:  RunServiceCancelBisectProcedure,
+		}
+	})
+	runServiceReleaseDebugHoldSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v1.File_slipway_v1_runs_proto.Services().ByName("RunService").Methods().ByName("ReleaseDebugHold"),
+			Procedure:  RunServiceReleaseDebugHoldProcedure,
+		}
+	})
 )
 
 // RunServiceClient is a client for the slipway.v1.RunService service.
@@ -375,6 +430,18 @@ type RunServiceClient interface {
 	ListCacheStats(context.Context, *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error)
 	// GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
 	GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error)
+	// GetJobTelemetry returns time-series CPU, memory, and disk samples collected by the runner for one job attempt.
+	GetJobTelemetry(context.Context, *v1.GetJobTelemetryRequest) (*v1.GetJobTelemetryResponse, error)
+	// StartBisect starts an automated binary search between a known good commit and a failing commit/run.
+	StartBisect(context.Context, *v1.StartBisectRequest) (*v1.StartBisectResponse, error)
+	// GetBisect fetches a bisect session by id or by the failing run_id it was launched from.
+	GetBisect(context.Context, *v1.GetBisectRequest) (*v1.GetBisectResponse, error)
+	// ListBisects lists recent bisect sessions for a project (optionally filtered to one pipeline).
+	ListBisects(context.Context, *v1.ListBisectsRequest) (*v1.ListBisectsResponse, error)
+	// CancelBisect cancels an active bisect session and its in-flight probe run if any.
+	CancelBisect(context.Context, *v1.CancelBisectRequest) (*v1.CancelBisectResponse, error)
+	// ReleaseDebugHold ends a runner's failed-job debug hold early so the job finishes cleanly.
+	ReleaseDebugHold(context.Context, *v1.ReleaseDebugHoldRequest) (*v1.ReleaseDebugHoldResponse, error)
 }
 
 // NewRunServiceClient constructs a client for the slipway.v1.RunService service. Multiple service
@@ -441,6 +508,18 @@ type RunServiceHandler interface {
 	ListCacheStats(context.Context, *v1.ListCacheStatsRequest) (*v1.ListCacheStatsResponse, error)
 	// GetOrgRunOverview returns org-wide CI run metrics and a per-project health summary across the window.
 	GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error)
+	// GetJobTelemetry returns time-series CPU, memory, and disk samples collected by the runner for one job attempt.
+	GetJobTelemetry(context.Context, *v1.GetJobTelemetryRequest) (*v1.GetJobTelemetryResponse, error)
+	// StartBisect starts an automated binary search between a known good commit and a failing commit/run.
+	StartBisect(context.Context, *v1.StartBisectRequest) (*v1.StartBisectResponse, error)
+	// GetBisect fetches a bisect session by id or by the failing run_id it was launched from.
+	GetBisect(context.Context, *v1.GetBisectRequest) (*v1.GetBisectResponse, error)
+	// ListBisects lists recent bisect sessions for a project (optionally filtered to one pipeline).
+	ListBisects(context.Context, *v1.ListBisectsRequest) (*v1.ListBisectsResponse, error)
+	// CancelBisect cancels an active bisect session and its in-flight probe run if any.
+	CancelBisect(context.Context, *v1.CancelBisectRequest) (*v1.CancelBisectResponse, error)
+	// ReleaseDebugHold ends a runner's failed-job debug hold early so the job finishes cleanly.
+	ReleaseDebugHold(context.Context, *v1.ReleaseDebugHoldRequest) (*v1.ReleaseDebugHoldResponse, error)
 }
 
 // RegisterRunServiceHandler registers svc as the slipway.v1.RunService implementation on server.
@@ -468,6 +547,12 @@ func RegisterRunServiceHandler(server *connect.Server, svc RunServiceHandler) {
 		connect.Method{Spec: runServiceListJobDurationsSpec(), Handler: adapter.listJobDurations},
 		connect.Method{Spec: runServiceListCacheStatsSpec(), Handler: adapter.listCacheStats},
 		connect.Method{Spec: runServiceGetOrgRunOverviewSpec(), Handler: adapter.getOrgRunOverview},
+		connect.Method{Spec: runServiceGetJobTelemetrySpec(), Handler: adapter.getJobTelemetry},
+		connect.Method{Spec: runServiceStartBisectSpec(), Handler: adapter.startBisect},
+		connect.Method{Spec: runServiceGetBisectSpec(), Handler: adapter.getBisect},
+		connect.Method{Spec: runServiceListBisectsSpec(), Handler: adapter.listBisects},
+		connect.Method{Spec: runServiceCancelBisectSpec(), Handler: adapter.cancelBisect},
+		connect.Method{Spec: runServiceReleaseDebugHoldSpec(), Handler: adapter.releaseDebugHold},
 	)
 }
 
@@ -571,6 +656,30 @@ func (UnimplementedRunServiceHandler) ListCacheStats(context.Context, *v1.ListCa
 
 func (UnimplementedRunServiceHandler) GetOrgRunOverview(context.Context, *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.GetOrgRunOverview is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) GetJobTelemetry(context.Context, *v1.GetJobTelemetryRequest) (*v1.GetJobTelemetryResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.GetJobTelemetry is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) StartBisect(context.Context, *v1.StartBisectRequest) (*v1.StartBisectResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.StartBisect is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) GetBisect(context.Context, *v1.GetBisectRequest) (*v1.GetBisectResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.GetBisect is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) ListBisects(context.Context, *v1.ListBisectsRequest) (*v1.ListBisectsResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.ListBisects is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) CancelBisect(context.Context, *v1.CancelBisectRequest) (*v1.CancelBisectResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.CancelBisect is not implemented")
+}
+
+func (UnimplementedRunServiceHandler) ReleaseDebugHold(context.Context, *v1.ReleaseDebugHoldRequest) (*v1.ReleaseDebugHoldResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "slipway.v1.RunService.ReleaseDebugHold is not implemented")
 }
 
 type runServiceClient struct {
@@ -740,6 +849,54 @@ func (c *runServiceClient) ListCacheStats(ctx context.Context, req *v1.ListCache
 func (c *runServiceClient) GetOrgRunOverview(ctx context.Context, req *v1.GetOrgRunOverviewRequest) (*v1.GetOrgRunOverviewResponse, error) {
 	var res v1.GetOrgRunOverviewResponse
 	if err := c.client.CallUnary(ctx, runServiceGetOrgRunOverviewSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) GetJobTelemetry(ctx context.Context, req *v1.GetJobTelemetryRequest) (*v1.GetJobTelemetryResponse, error) {
+	var res v1.GetJobTelemetryResponse
+	if err := c.client.CallUnary(ctx, runServiceGetJobTelemetrySpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) StartBisect(ctx context.Context, req *v1.StartBisectRequest) (*v1.StartBisectResponse, error) {
+	var res v1.StartBisectResponse
+	if err := c.client.CallUnary(ctx, runServiceStartBisectSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) GetBisect(ctx context.Context, req *v1.GetBisectRequest) (*v1.GetBisectResponse, error) {
+	var res v1.GetBisectResponse
+	if err := c.client.CallUnary(ctx, runServiceGetBisectSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) ListBisects(ctx context.Context, req *v1.ListBisectsRequest) (*v1.ListBisectsResponse, error) {
+	var res v1.ListBisectsResponse
+	if err := c.client.CallUnary(ctx, runServiceListBisectsSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) CancelBisect(ctx context.Context, req *v1.CancelBisectRequest) (*v1.CancelBisectResponse, error) {
+	var res v1.CancelBisectResponse
+	if err := c.client.CallUnary(ctx, runServiceCancelBisectSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *runServiceClient) ReleaseDebugHold(ctx context.Context, req *v1.ReleaseDebugHoldRequest) (*v1.ReleaseDebugHoldResponse, error) {
+	var res v1.ReleaseDebugHoldResponse
+	if err := c.client.CallUnary(ctx, runServiceReleaseDebugHoldSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -989,6 +1146,78 @@ func (h runServiceHandler) getOrgRunOverview(ctx context.Context, _ connect.Spec
 		return err
 	}
 	res, err := h.svc.GetOrgRunOverview(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) getJobTelemetry(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetJobTelemetryRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetJobTelemetry(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) startBisect(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.StartBisectRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.StartBisect(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) getBisect(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.GetBisectRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.GetBisect(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) listBisects(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ListBisectsRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ListBisects(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) cancelBisect(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.CancelBisectRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.CancelBisect(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h runServiceHandler) releaseDebugHold(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v1.ReleaseDebugHoldRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.ReleaseDebugHold(ctx, &req)
 	if err != nil {
 		return err
 	}
